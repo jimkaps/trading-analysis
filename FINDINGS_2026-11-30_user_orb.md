@@ -65,3 +65,27 @@ Averaged over all other settings:
 - **Pre-2020 data:** none here. E lost money in 2013–19 (`FINDINGS_orb_prop.md`), and the user's ORB is the same idea.
 - **E's 2024–26 result is not fully out-of-sample.** E's settings were chosen on 2020–26 by earlier sessions.
 - **Stop size:** E's stop has been 291 pts typically, 484 in 2026, and up to 1,000 (about $1.9k per MNQ). Check it against the Lucid drawdown room before each trade.
+
+## 3. ORB on BTC at every hour of the day (`btc_orb_all_hours.py`)
+
+- **Data:** Binance BTCUSDT spot, 5-minute bars, Jan 2020 – Oct 2026.
+- **Cost:** 0.10% round trip.
+- **Grid (1,746 versions):**
+  - range start every hour (London) plus the user's 07:30;
+  - 30 / 60-minute range (45 for 07:30);
+  - entry on touch or on a 5-minute close;
+  - stop 0.5× or 1× the 14-day average range, or the opposite side of the range;
+  - TP none / 2R / 0.5× the stop (the user's 205/411 ratio);
+  - exit 4 or 8 hours after the range.
+- **Method:** picked on 2020–23, checked on 2024–26.
+
+**Result: every version lost money in both periods.**
+
+- **The user's ORB (07:30–08:15, close entry):** about −0.1% per trade, every variant. The best, with a 1× range stop, lost −0.03R.
+- **By start hour, average over all settings:**
+  - least bad: 14:00–15:00 London (US open) and 01:00–02:00, −0.05 to −0.07R in 2020–23 and −0.08 to −0.12R in 2024–26;
+  - London morning: about −0.10R.
+- **Against chance:** 0 of 1,746 had t above 2 in 2020–23, and none were profitable in 2024–26.
+- **Before costs:** breakouts are about break-even (best hours about +0.05% a trade), less than the fee.
+
+This matches `FINDINGS_orb_prop.md`, where presets D and E lost on BTC at every fee level. **Keep the London ORB on NQ only.**
