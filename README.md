@@ -16,6 +16,7 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 |---|---|
 | [STRATEGIES.md](STRATEGIES.md) | The three strategies in use, how each one alerts, and what was retired |
 | [FINDINGS_2026-11-24.md](FINDINGS_2026-11-24.md) | TradingView script check and fixes, ORB vs IBS, app IBS vs TradingView IBS, ORB combo vs E, combined P&L, Lucid |
+| [FINDINGS_2026-11-30_user_orb.md](FINDINGS_2026-11-30_user_orb.md) | The user's own London ORB (07:30–08:15, 411 SL / 205 TP) vs preset E, and 432 blends of the two: none beats E |
 | [FINDINGS_orb_prop.md](FINDINGS_orb_prop.md) | NQ opening range breakout (presets A–E), everything tested on top of it, ES/BTC/gold, prop-firm and own-account simulations |
 | [FINDINGS_bollinger.md](FINDINGS_bollinger.md) | Bollinger Band scalps, confluence filters and breakouts on BTC, NQ, ES, gold; BTC 60-minute breakout stress test |
 
