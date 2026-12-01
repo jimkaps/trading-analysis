@@ -60,6 +60,10 @@ case the user has changed something since this was written.
     0.39%, t = 3.4. It had 3 losing years (2016, 2018, 2026) and lost about $1k in 2026,
     mostly on the 17–20 Nov trade.
   - At £2,000 a trade that is about £135/yr after costs and financing.
+  - Second 15:50 check, 1 Dec 2026 (ibs-trader, Nasdaq-100 1-minute, 2013–26): 0.35% a trade, t = 3.9,
+    £182/yr at £2,000, worst drop −£180, one losing year (2026, −£50); 16:00 gives £195/yr. The first
+    re-run's script isn't in any repo, so the two can't be reconciled. Best of 7 IBS methods
+    (`FINDINGS_2026-12-01_ibs_methods.md`).
 - **Not for prop accounts:** it holds overnight, and those accounts must be flat each day.
 - **Open items:**
   - The app's signing key is committed publicly; move it to a GitHub secret.

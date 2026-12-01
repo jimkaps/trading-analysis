@@ -32,6 +32,10 @@ Planned changes: [ACTION_PLAN_2026-12-01.md](ACTION_PLAN_2026-12-01.md).
   < 0.1 or RSI(2) < 10; never buy on a Friday; exit at the next close unless the signal fires again; no stop.
 - **Size:** £500 per trade for a 30-day trial, then £2,000 if real costs are ≤ 0.05% per trade (≈ +£180/yr).
 - **Backtest, 1 MNQ equivalent:** +$33.4k over 2013–26 (+$2,487/yr), max drawdown $3.0k, no losing year.
+- **At the real 15:50 decision time (1 Dec 2026, Nasdaq-100 1-minute, CFD costs):** £182/yr at £2,000 a trade,
+  worst drop −£180, 13 of 14 years positive (2026 −£50), t = 3.9. Best of 7 IBS methods compared
+  ([FINDINGS_2026-12-01_ibs_methods.md](FINDINGS_2026-12-01_ibs_methods.md)). Bot + backtester: `ibs-trader/` in
+  `jimkaps/android_kernel_samsung_crespo`, branch `ccr-3c4dd6ba-sxhvbp` (can't place CFD orders: keep the app).
 - **Not for Lucid:** it holds overnight, and prop accounts must be flat each day.
 - **Open items:** the app's signing key is committed publicly (move it to a GitHub secret); confirm whether
   Trading 212's £ order box is position value or margin before the first trade.
