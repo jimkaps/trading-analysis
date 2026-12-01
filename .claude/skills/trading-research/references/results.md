@@ -48,6 +48,8 @@ Robustness checks on E:
 | QQQ shares, $2k, 2005–26 | +9.7%/yr, DD −17% | Chosen rule (as CFD) |
 | App rule (adds RSI(2) < 10 and no Fridays) vs TradingView IBS rule (IBS < 0.2, 0.75 ATR stop) | App: $2,487/yr, DD $3.0k, no losing year; TV: $1,768/yr, DD $5.3k | App rule kept |
 | App rule with real 15:50 timing (1 Dec) | 0.32%/trade vs 0.39%, t = 3.4, 3 losing years | Still real, smaller |
+| Same, second check with ibs-trader (1 Dec, Nasdaq-100 1-min 2013–26) | 0.35%/trade, t = 3.9, £182/yr at £2k, DD −£180, 2026 only losing year; random entries 0.02% | Edge is real |
+| App rule vs textbook IBS (IBS<.2 → IBS>.8 / close>prev high), band rule, IBS<.2 next close, RSI(2)<10 alone, old app rule, at 15:50 (`FINDINGS_2026-12-01_ibs_methods.md`) | App: score 1,013 (£/yr per £1k DD); next best 688. Textbook won only on QQQ 2015–26 filled at the 16:00 close | Keep the app rule |
 | Improvements (vol sizing, exit at open, Friday entries, shorts, Bollinger, 3-down-day, turn of month, 200-day filter, VIX filters, looser thresholds) | None beat the rule in both 2001–14 and 2015–26 | Keep the rule |
 | SPY / IWM / DIA | +£183 / +£150 / +£111 a year at £2k (QQQ +£214) | Works on US indices |
 | DAX, FTSE, Euro Stoxx, Hang Seng | Lose | Rejected |

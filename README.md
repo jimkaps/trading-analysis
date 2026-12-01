@@ -19,6 +19,7 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 | [FINDINGS_2026-11-24.md](FINDINGS_2026-11-24.md) | TradingView script check and fixes, ORB vs IBS, app IBS vs TradingView IBS, ORB combo vs E, combined P&L, Lucid |
 | [FINDINGS_2026-11-30_user_orb.md](FINDINGS_2026-11-30_user_orb.md) | The user's own London ORB (07:30–08:15, 411 SL / 205 TP) vs preset E, 432 blends (none beats E), and ORB on BTC at every hour (all lose) |
 | [FINDINGS_2026-11_patterns_ibs.md](FINDINGS_2026-11_patterns_ibs.md) | The Strat, Trader Kane, ICT, fibs and 80k-strategy searches on NQ and BTC (no edge), and IBS improvement tests (keep the app rule) |
+| [FINDINGS_2026-12-01_ibs_methods.md](FINDINGS_2026-12-01_ibs_methods.md) | Which IBS method is best (app rule vs 6 textbook/published rules, at the real 15:50 decision time): keep the app rule; the ibs-trader bot and backtester |
 | [FINDINGS_orb_prop.md](FINDINGS_orb_prop.md) | NQ opening range breakout (presets A–E), everything tested on top of it, ES/BTC/gold, prop-firm and own-account simulations |
 | [FINDINGS_bollinger.md](FINDINGS_bollinger.md) | Bollinger Band scalps, confluence filters and breakouts on BTC, NQ, ES, gold; BTC 60-minute breakout stress test |
 | [ACTION_PLAN_2026-12-01.md](ACTION_PLAN_2026-12-01.md) | What to do differently after the execution research, in order |
@@ -45,6 +46,10 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 7. **Short-term BTC edges at retail speed:** carry, hour of day, funding times, order flow, bar-close flow and
    Phemex–Binance gaps all fail after costs or out of sample. Only the **wick catcher** (resting buys 1.5% below,
    exit after 15 min) held in 2020–22, 2023–24, 2025–26 and on Phemex, but it is small, lumpy and getting rarer.
+8. **The app's IBS rule is the best IBS method tested** (1 Dec 2026): at the real 15:50 decision time on
+   Nasdaq-100 1-minute data, 2013–26, £182/yr at £2,000 a trade after CFD costs, worst drop −£180, 13 of 14 years
+   positive, t = 3.9, and no random-entry set matched it. Six textbook/published IBS rules made at most £10/yr more
+   (band rule £192, textbook £187) with 1.5–3× the drawdown.
 
 ## TradingView scripts
 
