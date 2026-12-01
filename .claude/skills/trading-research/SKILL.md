@@ -81,7 +81,7 @@ not taken.
 | What | Where |
 |---|---|
 | Research code, findings, TradingView scripts | `jimkaps/trading-analysis` (main) |
-| Execution research, maker-entry bot, action plan | `jimkaps/trading-analysis`, branch `ccr-503af036-gy6phq` (not merged yet) |
+| Execution research, maker-entry bot, action plan | `jimkaps/trading-analysis` main: `execution/`, `ACTION_PLAN_2026-12-01.md` |
 | IBS app, desktop assistant, IBS / trend / pattern research | `jimkaps/android_kernel_samsung_crespo`, branch `ccr-8e1b69d6-fr2870` (`HANDOFF_FOR_AI_AGENT.md` is the IBS brief) |
 
 - If `trading-analysis` isn't attached to the session, attach it (push access is needed to

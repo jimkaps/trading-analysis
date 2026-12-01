@@ -1,7 +1,7 @@
 # Execution: Phemex fees, maker entries and the bot
 
-Source: `execution/` and `ACTION_PLAN_2026-12-01.md` on `jimkaps/trading-analysis` branch
-`ccr-503af036-gy6phq`. The research used Binance BTCUSDT perp trades (Dec 2022 – Oct 2026,
+Source: `execution/` and `ACTION_PLAN_2026-12-01.md` on `jimkaps/trading-analysis` main.
+The research used Binance BTCUSDT perp trades (Dec 2022 – Oct 2026,
 about 2 billion, as 1-second bars) and Phemex 1-minute bars.
 
 ## The headline

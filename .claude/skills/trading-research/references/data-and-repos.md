@@ -5,7 +5,7 @@
 | Repo / branch | What's there |
 |---|---|
 | `jimkaps/trading-analysis` main | ORB (`FINDINGS_orb_prop.md`), Bollinger (`FINDINGS_bollinger.md`), 24 Nov and 30 Nov findings, pattern/IBS summary, `STRATEGIES.md`, TradingView scripts (`nq_orb_strategy.pine`, `nq_orb_prop.pine`, `btc_bb_breakout.pine`, `ibs_long_strategy.pine`, `nq_bb_ema_strategy.pine`, `tv_fixed/`), all research scripts |
-| `jimkaps/trading-analysis` branch `ccr-503af036-gy6phq` | `ACTION_PLAN_2026-12-01.md`, `execution/` (maker vs taker, deep search, wick catcher, `bot/maker_entry.py`, `bot/sfp_vol_bot.py`, tests); updated README and STRATEGIES. **Not merged into main yet** |
+| `jimkaps/trading-analysis` main, `execution/` | `ACTION_PLAN_2026-12-01.md`, `execution/` (maker vs taker, deep search, wick catcher, `bot/maker_entry.py`, `bot/sfp_vol_bot.py`, tests); merged from branch `ccr-503af036-gy6phq` on 1 Dec 2026 |
 | `jimkaps/android_kernel_samsung_crespo` branch `ccr-8e1b69d6-fr2870` | Latest IBS project: `HANDOFF_FOR_AI_AGENT.md` (full IBS brief), `HOW_TO_USE.md`, `ibs_assistant/` (desktop app, Raspberry Pi service), `android_app/` (Kotlin app, GitHub Actions build `build-ibs-app.yml`, releases `ibs-app-build-N`), `qqq_ibs_bot/`, `research/` (IBS, trend, Chart Champions, pattern tests) |
 | `jimkaps/android_kernel_samsung_crespo` branch `claude/sharp-franklin-o9bmsa` | Same IBS project up to 23 Nov, plus BTC versions of the intraday pattern tests (`research/intraday/btc/`) |
 | `jimkaps/trading-research` | **Does not exist on GitHub.** A bundle with code and data (`trading-research-with-data.bundle`) was sent to the user to push themselves |
@@ -61,7 +61,6 @@ Do now:
 Decide:
 - Sizes for IBS and BTC trend (needs account sizes and the biggest acceptable drop).
 - Whether to start the T3 trend sleeve (half size or paper).
-- Merge `ccr-503af036-gy6phq` into trading-analysis main.
 - Whether to remove the Polymarket hosts from the Default environment.
 
 Optional:
