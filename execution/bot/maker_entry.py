@@ -8,10 +8,16 @@ This is the execution rule tested in FINDINGS_2026-11-30_execution.md ("maker th
      bid/ask; if that is rejected too, go to step 4.
   3. Wait up to `timeout` seconds (default 60) for a fill. No re-quoting: chasing the price with limits
      is what the backtest showed to lose.
-  4. Cancel whatever is left and send a market order for the remainder. A trade is never skipped.
+  4. Cancel whatever is left, wait until Phemex confirms the limit order is finished (so its filled
+     quantity is final), then send a market order for the remainder and wait for its fill. A trade is
+     never skipped.
 
 Returns an EntryResult with the average fill price (use it to place the stop), the quantity filled as
 maker / taker, and a log of what happened, so you can check maker savings live.
+
+If Phemex will not confirm that the limit order is finished (or that the market order filled) within
+~30 s, enter() raises EntryUnsettled instead of guessing: sending the market order on an out-of-date
+read could double the position. `err.result` holds what was confirmed; check the account by hand.
 
 Paper mode (`paper=True`) needs no API keys: it reads Phemex's public order book and trades and fills
 the limit only once a trade prints 1 tick through it (same rule as the backtest).
@@ -35,6 +41,18 @@ from dataclasses import dataclass, field
 import ccxt
 
 log = logging.getLogger("maker_entry")
+
+TERMINAL = ("closed", "canceled", "rejected", "expired")     # ccxt order statuses that won't change again
+DEAD = ("canceled", "rejected", "expired")                  # finished without (necessarily) filling
+
+
+class EntryUnsettled(RuntimeError):
+    """Phemex didn't confirm that an entry order is finished, so its fill is unknown. The market order for
+    the rest was not sent (it could double the position). `result` holds what was confirmed so far."""
+
+    def __init__(self, msg: str, result: "EntryResult"):
+        super().__init__(msg)
+        self.result = result
 
 
 def make_exchange(api_key: str | None = None, secret: str | None = None, testnet: bool = False) -> ccxt.phemex:
@@ -118,6 +136,42 @@ class MakerEntry:
                     raise
                 time.sleep(0.5 * (k + 1))
 
+    def wait_done(self, oid: str, max_wait: float = 10.0) -> dict:
+        """Poll an order until Phemex reports it finished (filled, cancelled, rejected or expired), for up
+        to `max_wait` seconds. Returns the last state seen: check `status in TERMINAL` before trusting
+        its `filled`. A fresh order or a just-sent cancel can show an out-of-date state for ~1 s."""
+        t_end = time.time() + max_wait
+        o = self._fetch(oid)
+        while o["status"] not in TERMINAL and time.time() < t_end:
+            time.sleep(0.5)
+            o = self._fetch(oid)
+        return o
+
+    def _cancel_and_settle(self, oid: str, res: EntryResult) -> dict:
+        """Cancel a resting order and wait until Phemex confirms it is finished. Only then is its filled
+        quantity final: acting on an earlier read can miss a last-moment fill and double the position."""
+        o = None
+        for attempt in range(3):
+            try:
+                self.ex.cancel_order(oid, self.symbol)
+            except ccxt.OrderNotFound:
+                pass                                   # already filled or cancelled
+            except (ccxt.NetworkError, ccxt.ExchangeError) as e:
+                res.events.append(f"cancel attempt {attempt + 1} failed: {e}")
+            o = self.wait_done(oid)
+            if o["status"] in TERMINAL:
+                return o
+            res.events.append(f"order {oid} still '{o['status']}' after cancel attempt {attempt + 1}")
+        res.maker_qty, px = self._filled(o)
+        self._finish(res, px, float("nan"))
+        raise EntryUnsettled(f"limit order {oid} not confirmed finished; market order NOT sent", res)
+
+    def _finish(self, res: EntryResult, maker_px: float, taker_px: float):
+        res.filled = res.maker_qty + res.taker_qty
+        if res.filled:
+            parts = [(q, p) for q, p in ((res.maker_qty, maker_px), (res.taker_qty, taker_px)) if q]
+            res.avg_price = sum(q * p for q, p in parts) / res.filled
+
     def _post(self, side: str, qty: float, price: float) -> dict:
         params = {**self.params, "timeInForce": "PostOnly"}
         return self.ex.create_order(self.symbol, "limit", side, qty, price, params)
@@ -146,8 +200,8 @@ class MakerEntry:
                 order = None
                 continue
             order = self._fetch(order["id"])
-            if order["status"] == "canceled" and not float(order.get("filled") or 0):
-                res.events.append(f"post-only cancelled by exchange at {price} (would take)")
+            if order["status"] in DEAD and not float(order.get("filled") or 0):
+                res.events.append(f"post-only {order['status']} by exchange at {price} (would take)")
                 order = None
                 continue
             res.events.append(f"resting {side} {qty} @ {price}")
@@ -155,15 +209,11 @@ class MakerEntry:
 
         maker_px = float("nan")
         if order is not None:
-            while time.time() - t0 < self.timeout and order["status"] not in ("closed", "canceled"):
+            while time.time() - t0 < self.timeout and order["status"] not in TERMINAL:
                 time.sleep(self.poll)
                 order = self._fetch(order["id"])
-            if order["status"] != "closed":
-                try:
-                    self.ex.cancel_order(order["id"], self.symbol)
-                except ccxt.OrderNotFound:
-                    pass                               # filled while cancelling
-                order = self._fetch(order["id"])
+            if order["status"] not in TERMINAL:
+                order = self._cancel_and_settle(order["id"], res)      # raises EntryUnsettled if unconfirmed
             res.maker_qty, maker_px = self._filled(order)
             res.events.append(f"maker filled {res.maker_qty} @ {maker_px}")
 
@@ -171,13 +221,14 @@ class MakerEntry:
         taker_px = float("nan")
         if remaining >= max(self.min_qty, 1e-12):
             mo = self.ex.create_order(self.symbol, "market", side, remaining, None, dict(self.params))
-            mo = self._fetch(mo["id"])
+            mo = self.wait_done(mo["id"])
             res.taker_qty, taker_px = self._filled(mo)
+            if mo["status"] not in TERMINAL:
+                self._finish(res, maker_px, taker_px)
+                res.events.append(f"market order {mo['id']} still '{mo['status']}' after 10 s")
+                raise EntryUnsettled(f"market order {mo['id']} not confirmed filled", res)
             res.events.append(f"market fallback {res.taker_qty} @ {taker_px}")
-        res.filled = res.maker_qty + res.taker_qty
-        if res.filled:
-            parts = [(q, p) for q, p in ((res.maker_qty, maker_px), (res.taker_qty, taker_px)) if q]
-            res.avg_price = sum(q * p for q, p in parts) / res.filled
+        self._finish(res, maker_px, taker_px)
         res.seconds = time.time() - t0
         log.info("entry %s %s: %s", side, qty, "; ".join(res.events))
         return res

@@ -15,9 +15,11 @@ speed: 9 more ideas were tested and only one (the wick catcher) survived, and it
 - **Change:** replace the market entry with `MakerEntry.enter()` from `execution/bot/maker_entry.py`: a
   post-only limit 1 tick better than the 4h close; if it hasn't filled after 60 s, send a market order
   for the rest. Never skip a trade. Keep the stops and exits as they are.
-- **Two checks in the bot while you're there:**
+- **Three checks in the bot while you're there:**
   - set the stop from the **actual average fill price**, not the signal close;
-  - stops should trigger on **last price** (Phemex defaults to mark price; the backtest uses last).
+  - stops should trigger on **last price** (Phemex defaults to mark price; the backtest uses last);
+  - if it trails the stop, it should place the new stop **before** cancelling the old one; the other way
+    round, one failed request leaves the position with no stop (the reference bot had this bug until 1 Dec).
 - **Worth:** +$1.33 a trade (0.034%), positive in every year 2023–26. On your TradingView trades,
   $7,970 → about $8,370 over Dec 2022 – Nov 2026 (+5%). Scales with account size.
 - **Before real money:** run a few entries with `--live --testnet` and check the journal: orders show as

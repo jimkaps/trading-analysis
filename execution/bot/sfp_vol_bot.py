@@ -6,10 +6,16 @@ Strategy rules as written in STRATEGIES.md (strategy 3), rebuilt in execution/st
   VOL : 4h volume > 2 x its prior 50-bar average, body > 0.8 x ATR14, bar in the trend direction.
         Chandelier stop 2.5 x ATR14(4h).
   Both: risk 1% of equity per half, max 3x leverage, time exit after 60 bars (10 days).
-Execution: entries through MakerEntry (post-only, market fallback after 60 s); stops are stop-market
-orders triggered on last price, placed from the real fill price and trailed every minute; time exits are
-market orders. Your production bot may differ in details (e.g. "smaller in volatile markets"): if so,
-keep your bot and only swap its entry call for MakerEntry.enter() (see README.md).
+Execution: entries through MakerEntry (post-only, market fallback after 60 s), 3 s after each 4h close;
+stops are stop-market orders triggered on last price, placed from the real fill price and trailed every
+minute; time exits are market orders. Your production bot may differ in details (e.g. "smaller in
+volatile markets"): if so, keep your bot and only swap its entry call for MakerEntry.enter() (see README.md).
+
+Safety (live mode): a trailed stop is placed before the old one is cancelled, so a failed request never
+leaves the position without a stop; every minute the bot checks that each open position has a live stop
+on Phemex and re-places it if not (or exits at market if price is already through it); a position is only
+dropped from the bot's state once its exit order has gone through, and failed time exits are retried
+every minute.
 
 Modes:  --paper  (default) no keys, simulated fills on live public data, state in paper_state.json
         --live   real orders; needs PHEMEX_API_KEY / PHEMEX_API_SECRET; hedge mode on the account
@@ -26,14 +32,17 @@ import os
 import time
 from dataclasses import asdict, dataclass
 
+import ccxt
 import numpy as np
 import pandas as pd
 
-from maker_entry import MakerEntry, make_exchange
+from maker_entry import DEAD, EntryUnsettled, MakerEntry, make_exchange
 
 SYMBOL = "BTC/USDT:USDT"
 HALVES = {"SFP": 2.0, "VOL": 2.5}          # ATR multiple of the chandelier stop
 RISK, LEV_CAP, TIME_BARS = 0.01, 3.0, 60
+H4 = 4 * 3600_000                          # 4h in ms
+BAR_DELAY_S = 3                            # act this many seconds after each 4h close
 log = logging.getLogger("sfp_vol")
 
 
@@ -105,55 +114,121 @@ class Bot:
     def bars(self, tf: str, n: int) -> pd.DataFrame:
         raw = self.ex.fetch_ohlcv(SYMBOL, tf, limit=n)
         df = pd.DataFrame(raw, columns=["t", "open", "high", "low", "close", "volume"]).set_index("t")
-        step = {"4h": 4 * 3600_000, "1m": 60_000}[tf]
+        step = {"4h": H4, "1m": 60_000}[tf]
         return df[df.index + step <= self.ex.milliseconds()]           # closed bars only
+
+    def last_price(self, fallback: float) -> float:
+        if self.paper:
+            return fallback
+        return float(self.ex.fetch_ticker(SYMBOL)["last"])
 
     def pos_side(self, side):
         return "Long" if side == "buy" else "Short"
 
-    def place_stop(self, p: Position):
+    # ---------------------------------------------------------------- stops
+    def place_stop(self, p: Position, price: float | None = None):
         if self.paper:
             return None
         close_side = "sell" if p.side == "buy" else "buy"
         o = self.ex.create_order(SYMBOL, "market", close_side, p.qty, None, {
-            "triggerPrice": self.ex.price_to_precision(SYMBOL, p.stop),
+            "triggerPrice": self.ex.price_to_precision(SYMBOL, p.stop if price is None else price),
             "triggerDirection": "descending" if p.side == "buy" else "ascending",
             "triggerType": "ByLastPrice", "reduceOnly": True, "posSide": self.pos_side(p.side)})
         return o["id"]
 
-    def cancel_stop(self, p: Position):
-        if self.paper or not p.stop_id:
+    def cancel_order_id(self, oid: str | None):
+        if self.paper or not oid:
             return
         try:
-            self.ex.cancel_order(p.stop_id, SYMBOL)
+            self.ex.cancel_order(oid, SYMBOL)
         except Exception as e:                       # already triggered / gone
-            log.warning("cancel stop %s: %s", p.stop_id, e)
+            log.warning("cancel stop %s: %s", oid, e)
 
-    def stop_triggered(self, p: Position, last_bar) -> bool:
-        if self.paper:
-            return (last_bar.low <= p.stop) if p.side == "buy" else (last_bar.high >= p.stop)
+    def stop_state(self, p: Position) -> tuple[str, dict | None]:
+        """Live mode: 'triggered', 'ok', 'missing' (cancelled, rejected or never placed) or 'unknown'
+        (the query failed: try again next minute)."""
+        if not p.stop_id:
+            return "missing", None
         try:
             o = self.ex.fetch_order(p.stop_id, SYMBOL)
-            return o["status"] == "closed"
-        except Exception:
+        except Exception as e:
+            log.warning("%s: could not check stop %s: %s", p.half, p.stop_id, e)
+            return "unknown", None
+        if o.get("status") == "closed":
+            return "triggered", o
+        if o.get("status") in DEAD:
+            return "missing", o
+        return "ok", o
+
+    def protect(self, half: str, p: Position, level: float, px: float) -> bool:
+        """Put a stop at `level` (live). If price `px` is already through it, exit at market instead, as
+        the backtest would. Returns False if the position was closed."""
+        d = 1 if p.side == "buy" else -1
+        if d * (px - level) <= 0:
+            log.warning("%s: price %.1f already through stop %.1f: exiting at market", half, px, level)
+            self.close(half, "stop")
             return False
+        p.stop_id, p.stop = self.place_stop(p, level), level
+        self.save()
+        return True
+
+    def move_stop(self, half: str, p: Position, new: float, px: float):
+        """Trail the stop to `new`. The new stop goes in before the old one is cancelled, so the position is
+        never without a stop. If Phemex refuses the new order outright (InvalidOrder, e.g. it won't hold two
+        reduce-only stops), swap them instead; on a network error keep the old stop and retry next minute."""
+        if self.paper:
+            p.stop = new
+            return
+        d = 1 if p.side == "buy" else -1
+        if d * (px - new) <= 0:
+            log.warning("%s: price %.1f already through trailed stop %.1f: exiting at market", half, px, new)
+            self.close(half, "stop")
+            return
+        old_id, old_stop = p.stop_id, p.stop
+        try:
+            new_id = self.place_stop(p, new)
+        except ccxt.InvalidOrder as e:
+            log.warning("%s: Phemex refused a second stop (%s): cancelling the old one first", half, e)
+            self.cancel_order_id(old_id)
+            p.stop_id = None
+            self.save()
+            try:
+                self.protect(half, p, new, px)
+            except Exception:
+                log.exception("%s: placing stop at %.1f failed: putting back %.1f", half, new, old_stop)
+                self.protect(half, p, old_stop, px)   # if this raises too, the minute check retries
+            return
+        except Exception as e:
+            log.warning("%s: could not place trailed stop at %.1f (%s): old stop at %.1f stays", half, new, e, old_stop)
+            return
+        p.stop, p.stop_id = new, new_id
+        self.save()
+        self.cancel_order_id(old_id)
 
     # ---------------------------------------------------------------- strategy
     def on_bar_close(self, force: str | None = None):
-        df = self.bars("4h", 500)
+        expected = self.ex.milliseconds() // H4 * H4                  # the 4h close we are acting on
+        for _ in range(5):                                             # wait for Phemex to publish that bar
+            df = self.bars("4h", 500)
+            if int(df.index[-1]) + H4 >= expected:
+                break
+            time.sleep(2)
         sig = signals(df)
         if force:
             half, side = force.split(":")
             sig[half] = (side, signals_atr(df))
-        close, t_close = float(df.close.iloc[-1]), int(df.index[-1] + 4 * 3600_000)
+        close, t_close = float(df.close.iloc[-1]), int(df.index[-1] + H4)
         late = (self.ex.milliseconds() - t_close) / 60_000
         if late > 10 and not force:
             log.warning("last 4h close was %.0f min ago: not acting on its signals (bot started late?)", late)
             sig = {}
-        # time exits first
+        # time exits first; a failure keeps the position (and its stop) and is retried every minute
         for half, p in list(self.pos.items()):
-            if (t_close - p.opened) / (4 * 3600_000) >= TIME_BARS:
-                self.close(half, "time")
+            if (t_close - p.opened) / H4 >= TIME_BARS:
+                try:
+                    self.close(half, "time")
+                except Exception:
+                    log.exception("%s: time exit failed; position and stop kept, retrying every minute", half)
         eq = self.equity()
         for half, (side, atr) in sig.items():
             if half in self.pos or not atr > 0:
@@ -168,12 +243,31 @@ class Bot:
             if qty < self.entry.min_qty:
                 log.info("%s %s: size %.4f below minimum", half, side, qty); continue
             self.entry.params = {"posSide": self.pos_side(side)} if not self.paper else {}
-            r = self.entry.enter(side, qty, ref_price=close)
+            try:
+                r = self.entry.enter(side, qty, ref_price=close)
+            except EntryUnsettled as e:
+                r = e.result
+                log.error("%s %s: %s. CHECK THE PHEMEX ACCOUNT BY HAND; tracking only the confirmed %.4f",
+                          half, side, e, r.filled)
+                self.record(event="entry_unsettled", half=half, side=side, qty=qty, confirmed=r.filled,
+                            error=str(e), log=r.events)
+            except Exception as e:
+                log.exception("%s %s: entry failed. CHECK THE PHEMEX ACCOUNT BY HAND", half, side)
+                self.record(event="entry_error", half=half, side=side, qty=qty, error=repr(e))
+                continue
+            if not r.filled > 0:
+                log.error("%s %s: nothing filled", half, side)
+                self.record(event="entry_failed", half=half, side=side, qty=qty, log=r.events)
+                continue
             d = 1 if side == "buy" else -1
             p = Position(half, side, r.filled, r.avg_price, dist, r.avg_price - d * dist, r.avg_price,
                          t_close, maker_share=r.maker_share, entry_bp_vs_close=r.improvement_bp())
-            p.stop_id = self.place_stop(p)
-            self.pos[half] = p
+            self.pos[half] = p                     # track it before the stop, so a failure there isn't lost
+            self.save()
+            try:
+                p.stop_id = self.place_stop(p)
+            except Exception:
+                log.exception("%s: initial stop failed; retrying every minute", half)
             self.save()
             self.record(event="entry", half=half, side=side, qty=r.filled, signal_close=close,
                         fill=r.avg_price, maker_qty=r.maker_qty, taker_qty=r.taker_qty,
@@ -186,32 +280,62 @@ class Bot:
             return
         m1 = self.bars("1m", 5)
         last = m1.iloc[-1]
+        now = self.ex.milliseconds()
         for half, p in list(self.pos.items()):
-            if self.stop_triggered(p, last):
-                self.record(event="exit", half=half, kind="stop", px=p.stop, entry=p.entry, side=p.side, qty=p.qty)
-                log.info("%s stopped at ~%.1f", half, p.stop)
-                del self.pos[half]; self.save(); continue
             d = 1 if p.side == "buy" else -1
+            if self.paper:
+                if (last.low <= p.stop) if d > 0 else (last.high >= p.stop):
+                    self.record(event="exit", half=half, kind="stop", px=p.stop, entry=p.entry, side=p.side, qty=p.qty)
+                    log.info("%s stopped at ~%.1f", half, p.stop)
+                    del self.pos[half]; self.save(); continue
+            else:
+                state, o = self.stop_state(p)
+                if state == "triggered":
+                    px = float(o.get("average") or p.stop)
+                    self.record(event="exit", half=half, kind="stop", px=px, stop=p.stop, entry=p.entry,
+                                side=p.side, qty=p.qty)
+                    log.info("%s stopped at %.1f (stop %.1f)", half, px, p.stop)
+                    del self.pos[half]; self.save(); continue
+                if state == "missing":
+                    log.error("%s: no live stop on Phemex (%s): placing it at %.1f", half,
+                              o and o.get("status"), p.stop)
+                    try:
+                        if not self.protect(half, p, p.stop, self.last_price(float(last.close))):
+                            continue
+                    except Exception:
+                        log.exception("%s: re-placing the stop failed; retrying next minute", half)
+            if now - p.opened >= TIME_BARS * H4:                       # a time exit that failed earlier
+                try:
+                    self.close(half, "time")
+                except Exception:
+                    log.exception("%s: time exit failed again; retrying next minute", half)
+                continue
             p.ext = max(p.ext, last.high) if d > 0 else min(p.ext, last.low)
             new = p.ext - d * p.dist
             if d * (new - p.stop) >= self.entry.tick:
-                self.cancel_stop(p)
-                p.stop = float(self.ex.price_to_precision(SYMBOL, new))
-                p.stop_id = self.place_stop(p)
+                new = float(self.ex.price_to_precision(SYMBOL, new))
+                self.move_stop(half, p, new, self.last_price(float(last.close)))
                 self.save()
 
     def close(self, half: str, kind: str):
-        p = self.pos.pop(half)
-        self.cancel_stop(p)
+        """Exit at market. The position is dropped from the state (and its stop cancelled) only after the
+        exit order has gone through; if sending it raises, nothing changes and the caller can retry."""
+        p = self.pos[half]
         side = "sell" if p.side == "buy" else "buy"
         if self.paper:
             px = float(self.ex.fetch_ticker(SYMBOL)["last"])
         else:
             o = self.ex.create_order(SYMBOL, "market", side, p.qty, None,
                                      {"reduceOnly": True, "posSide": self.pos_side(p.side)})
+            try:
+                o = self.entry.wait_done(o["id"])
+            except Exception as e:
+                log.warning("%s: exit sent but its fill couldn't be read: %s", half, e)
             px = float(o.get("average") or self.ex.fetch_ticker(SYMBOL)["last"])
-        self.record(event="exit", half=half, kind=kind, px=px, entry=p.entry, side=p.side, qty=p.qty)
+        del self.pos[half]
         self.save()
+        self.cancel_order_id(p.stop_id)
+        self.record(event="exit", half=half, kind=kind, px=px, entry=p.entry, side=p.side, qty=p.qty)
 
     def run(self):
         log.info("mode=%s state=%s open=%s", "paper" if self.paper else "LIVE", self.state_file, list(self.pos))
@@ -220,8 +344,9 @@ class Bot:
         last_bar = None
         while True:
             now = self.ex.milliseconds()
-            bar = now // (4 * 3600_000)
-            if bar != last_bar and now % (4 * 3600_000) >= 3000:       # 3 s after each 4h close
+            bar = now // H4
+            # wakes BAR_DELAY_S after each minute; the 1 s margin stops clock jitter pushing it a minute late
+            if bar != last_bar and now % H4 >= (BAR_DELAY_S - 1) * 1000:
                 if last_bar is not None:
                     try:
                         self.on_bar_close()
@@ -232,7 +357,7 @@ class Bot:
                 self.trail()
             except Exception:
                 log.exception("trail")
-            time.sleep(60 - (time.time() % 60) + 1)                     # once a minute, after the close
+            time.sleep(60 - (time.time() % 60) + BAR_DELAY_S)          # once a minute, 3 s after the close
 
 
 def signals_atr(df):
