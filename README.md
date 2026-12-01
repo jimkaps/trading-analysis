@@ -22,6 +22,7 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 | [FINDINGS_orb_prop.md](FINDINGS_orb_prop.md) | NQ opening range breakout (presets A–E), everything tested on top of it, ES/BTC/gold, prop-firm and own-account simulations |
 | [FINDINGS_bollinger.md](FINDINGS_bollinger.md) | Bollinger Band scalps, confluence filters and breakouts on BTC, NQ, ES, gold; BTC 60-minute breakout stress test |
 | [ACTION_PLAN_2026-12-01.md](ACTION_PLAN_2026-12-01.md) | What to do differently after the execution research, in order |
+| [LUCID_AUTOMATION.md](LUCID_AUTOMATION.md) | Automating the Lucid prop trades (strategy 4) with TradingView alerts and TradersPost: setup, paper test, contract rolls, risks |
 | [execution/](execution/README.md) | BTC execution and microstructure research on Binance/Phemex tick data: maker vs taker entries, 9 small-trade ideas, the wick catcher, and the maker-entry bot for Phemex |
 
 ## Headline results
@@ -54,6 +55,8 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 - `nq_bb_ema_strategy.pine`: NQ Bollinger + EMA200 strategy.
 - `btc_bb_breakout.pine`: BTC 60-minute Bollinger breakout (use on a 1-hour BTC chart).
 - `nq_orb_prop.pine`: preset E in Lucid prop mode (2 MNQ; $1,200 daily cap in the evaluation). See STRATEGIES.md, strategy 4.
+  Pine version 6; optional "Send orders to TradersPost" mode automates the orders ([LUCID_AUTOMATION.md](LUCID_AUTOMATION.md));
+  `test_nq_orb_prop_json.py` checks its order messages against TradersPost's webhook spec.
 
 ## Re-running
 

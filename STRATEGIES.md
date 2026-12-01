@@ -75,7 +75,12 @@ Preset E with the account management optimized for Lucid Flex 50K (`prop_optimiz
 Part of the gain is Lucid's pricing rather than E: with random trade direction the same plan still nets about
 +$2.2k/yr in the model ($88 resets, 90% payouts). That holds only while Lucid keeps these rules.
 
-**Process**
+**Automated option (1 Dec 2026, not live yet):** the same script can send the orders itself through
+TradersPost (market entry with the stop-loss and target attached at the broker, flatten at 15:55 New York),
+so the daily steps below happen without you. Input "Send orders to TradersPost" (default off). Setup,
+paper test, roll dates and what can go wrong: [LUCID_AUTOMATION.md](LUCID_AUTOMATION.md).
+
+**Process (by hand)**
 
 *Set up (once)*
 1. In TradingView, add `nq_orb_prop.pine` ("NQ ORB E - Lucid prop") to an MNQ1! 5-minute chart. Inputs:

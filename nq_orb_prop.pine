@@ -1,4 +1,4 @@
-//@version=5
+//@version=6
 // NQ ORB E - Lucid Flex prop mode (STRATEGIES.md, strategy 4; research: prop_optimize.py).
 // Same trades as preset E of nq_orb_strategy.pine; only the account management differs:
 //   * Evaluation: 2 MNQ and a $1,200 daily profit cap (take profit once the day's trade is up $1,200
@@ -6,11 +6,22 @@
 //   * Funded: 2 MNQ, no cap (Lucid Flex has no consistency rule once funded).
 // Rules of E: range 07:30-08:30 London; buy-stop at the range high, sell-stop at the low, first fill only;
 // stop 1 x 14-day average daily range; flat at 15:55 New York.
-// Use on CME_MINI:MNQ1! (or the front MNQ contract), 5-minute chart.
+// Use on a 5-minute chart of the MNQ contract being traded (e.g. CME_MINI:MNQH2027), or CME_MINI:MNQ1!.
+//
+// Automation (optional; setup in LUCID_AUTOMATION.md). With "Send orders to TradersPost" on, the alert
+// messages become TradersPost webhook orders for the Lucid account:
+//   * when TradingView fills the breakout: a market order for the contracts, with the stop-loss (and, in the
+//     evaluation, the take-profit at the daily cap) attached at the broker as a bracket;
+//   * at 15:55 New York on a day with a trade: cancel open orders and exit any position;
+//   * everything else (range set, TradingView's own stop/target fills) is sent as plain text starting with
+//     "INFO", which TradersPost rejects as not-JSON: no order. The broker's bracket handles stops and targets.
+// It pauses itself (plain-text alerts only) if the contract is within a few days of expiry, the contract
+// can't be identified, or the chart data is delayed. Off = the original plain-text alerts for trading by hand.
 strategy("NQ ORB E - Lucid prop", shorttitle="ORB E prop", overlay=true,
      initial_capital=50000, default_qty_type=strategy.fixed, default_qty_value=2,
      commission_type=strategy.commission.cash_per_contract, commission_value=0.62,
-     slippage=2, calc_on_every_tick=false, process_orders_on_close=false)
+     slippage=2, calc_on_every_tick=false, process_orders_on_close=false,
+     margin_long=0, margin_short=0)
 
 // ---------- Inputs ----------
 phase    = input.string("Evaluation", "Account phase", options=["Evaluation", "Funded"],
@@ -21,6 +32,14 @@ capUsd   = input.float(1200, "Evaluation daily profit cap ($)", minval=0, step=1
      tooltip="40% of the evaluation's profit target. Lucid Flex 50K: target $3,000 -> 1200. 150K: target $9,000 -> 3600.")
 showLvls = input.bool(true, "Plot range high/low")
 showTrade = input.bool(true, "Plot entry, SL and TP of the open trade")
+
+auto     = input.bool(false, "Send orders to TradersPost", group="Automation",
+     tooltip="On: the alert messages are TradersPost orders (give the alert your TradersPost webhook URL). Off: plain-text alerts for trading by hand. Recreate the alert after changing any input.")
+tickerIn = input.string("", "Contract to trade (blank = automatic)", group="Automation",
+     tooltip="Blank: the contract on the chart (e.g. MNQH2027), or the one behind MNQ1!. Only type one if the automatic one is wrong.")
+rollDays = input.int(8, "Pause this many days before the contract expires", minval=0, group="Automation",
+     tooltip="CME rolls equity futures 8 days before expiry. Switch the chart to the next contract and recreate the alert.")
+maxDelay = input.int(120, "Pause if chart data is late by more than (seconds)", minval=10, group="Automation")
 
 isEval = phase == "Evaluation"
 qty    = isEval ? evalQty : fundQty
@@ -55,6 +74,8 @@ var float rl = na
 var bool  traded = false
 var bool  ready  = false
 var int   closedAtStart = 0
+var bool  lateData = false
+var bool  sentToday = false          // an automated (JSON) entry order was armed today
 
 if inRange and not inRange[1]
     rh := high
@@ -62,6 +83,8 @@ if inRange and not inRange[1]
     traded := false
     ready := false
     closedAtStart := strategy.closedtrades
+    lateData := false
+    sentToday := false
 else if inRange
     rh := math.max(rh, high)
     rl := math.min(rl, low)
@@ -80,11 +103,86 @@ capPts  = cap > 0 ? cap / (qty * syminfo.pointvalue) + 4 * syminfo.mintick + 2 *
 longTP  = cap > 0 ? rh + capPts : na
 shortTP = cap > 0 ? rl - capPts : na
 
-// ---------- Alerts ----------
+// ---------- Automation: which contract, and is it safe to send orders? ----------
+lastPart(s) =>
+    parts = str.split(s, ":")
+    array.size(parts) > 0 ? array.get(parts, array.size(parts) - 1) : s
+
+// Expiry of a contract like MNQH2027: third Friday of the month, 09:30 New York
+expiryOf(c) =>
+    float result = na
+    n = str.length(c)
+    if n >= 6
+        mIdx = str.pos("FGHJKMNQUVXZ", str.substring(c, n - 5, n - 4))
+        yr = str.tonumber(str.substring(c, n - 4, n))
+        if not na(mIdx) and not na(yr)
+            y = int(yr)
+            mo = mIdx + 1
+            dow1 = dayofweek(timestamp("America/New_York", y, mo, 1, 12, 0), "America/New_York")
+            firstFri = 1 + (dayofweek.friday - dow1 + 7) % 7
+            result := timestamp("America/New_York", y, mo, firstFri + 14, 9, 30)
+    result
+
+// The next quarterly contract after `c` (MNQZ2026 -> MNQH2027), for the roll reminder
+nextOf(c) =>
+    n = str.length(c)
+    string result = ""
+    if n >= 6
+        mIdx = str.pos("FGHJKMNQUVXZ", str.substring(c, n - 5, n - 4))
+        yr = str.tonumber(str.substring(c, n - 4, n))
+        if not na(mIdx) and not na(yr)
+            q = math.floor(mIdx / 3) + 1                     // H=2 -> 1, M=5 -> 2, U=8 -> 3, Z=11 -> 4
+            nm = q >= 4 ? "H" : str.substring("HMUZ", q, q + 1)
+            ny = q >= 4 ? int(yr) + 1 : int(yr)
+            result := str.substring(c, 0, n - 5) + nm + str.tostring(ny)
+    result
+
+contract = str.length(str.trim(tickerIn)) > 0 ? str.upper(str.trim(tickerIn)) :
+     not na(syminfo.current_contract) ? lastPart(syminfo.current_contract) : syminfo.ticker
+contractKnown = str.length(contract) >= 6 and not str.contains(contract, "!")
+expiry   = contractKnown ? expiryOf(contract) : na
+daysLeft = na(expiry) ? na : (expiry - time) / 86400000.0
+
+// realtime bar closes that arrive late mean delayed data (e.g. no real-time CME data on TradingView)
+if barstate.isrealtime and barstate.isconfirmed and (timenow - time_close) > maxDelay * 1000
+    lateData := true
+
+string pauseWhy = ""
+if auto
+    if not contractKnown
+        pauseWhy := "can't tell which contract to trade: put the chart on the contract itself (e.g. MNQH2027)"
+    else if na(daysLeft)
+        pauseWhy := "can't read the expiry of " + contract
+    else if daysLeft <= rollDays
+        pauseWhy := contract + " expires in " + str.tostring(math.max(0, math.floor(daysLeft))) +
+             " days: switch the chart to " + nextOf(contract) + " and recreate the alert"
+    else if lateData
+        pauseWhy := "chart data is delayed: TradingView needs real-time CME data"
+    else if na(dRange)
+        pauseWhy := "not enough history for the 14-day average range"
+sendOrders = auto and pauseWhy == ""
+
+// ---------- Alert messages ----------
 // Create one alert on this strategy: condition "Order fills and alert() function calls",
-// message {{strategy.order.alert_message}}.
+// message {{strategy.order.alert_message}} (plus the TradersPost webhook URL when automation is on).
 px(v) => na(v) ? "none" : str.tostring(v, format.mintick)
 tag = "ORB E prop (" + phase + ", " + str.tostring(qty) + " MNQ) | "
+infoNoOrder = "INFO (no order sent: the broker's bracket handles it) "
+infoPaused  = auto ? "AUTOMATION PAUSED (" + pauseWhy + "), trade by hand | " : ""
+
+// JSON-BEGIN (checked by test_nq_orb_prop_json.py)
+num(v) => str.tostring(v, format.mintick)
+orderJson(action, stopLvl, sl, tp, note) =>
+    tpPart = na(tp) ? "" : ', "takeProfit": {"limitPrice": ' + num(tp) + '}'
+    '{"ticker": "' + contract + '", "action": "' + action + '", "orderType": "market", "quantityType": "fixed_quantity", "quantity": ' + str.tostring(qty) + ', "signalPrice": ' + num(stopLvl) + ', "cancel": true, "stopLoss": {"type": "stop", "stopPrice": ' + num(sl) + '}' + tpPart + ', "extras": {"strategy": "ORB E prop", "phase": "' + phase + '", "note": "' + note + '"}}'
+exitJson = '{"ticker": "' + contract + '", "action": "exit", "cancel": true, "ignoreTradingWindows": true, "extras": {"strategy": "ORB E prop", "note": "time exit 15:55 New York"}}'
+// JSON-END
+
+longText  = tag + "LONG ENTRY filled, buy stop " + px(rh) + " | SL " + px(longSL) + " | TP " + px(longTP)
+shortText = tag + "SHORT ENTRY filled, sell stop " + px(rl) + " | SL " + px(shortSL) + " | TP " + px(shortTP)
+longMsg   = sendOrders ? orderJson("buy",  rh, longSL,  longTP,  "LONG " + str.tostring(qty) + " MNQ, SL " + px(longSL) + ", TP " + px(longTP))   : infoPaused + longText
+shortMsg  = sendOrders ? orderJson("sell", rl, shortSL, shortTP, "SHORT " + str.tostring(qty) + " MNQ, SL " + px(shortSL) + ", TP " + px(shortTP)) : infoPaused + shortText
+exitInfo  = sendOrders ? infoNoOrder : ""
 
 var float lTP = na
 var float lSL = na
@@ -96,22 +194,30 @@ if ready and not traded and (lastRangeBar or inWindow) and strategy.position_siz
     lSL := longSL
     sTP := shortTP
     sSL := shortSL
-    strategy.entry("Long",  strategy.long,  qty=qty, stop=rh, oca_name="orb", oca_type=strategy.oca.cancel,
-         alert_message=tag + "LONG ENTRY filled, buy stop " + px(rh) + " | SL " + px(longSL) + " | TP " + px(longTP))
-    strategy.entry("Short", strategy.short, qty=qty, stop=rl, oca_name="orb", oca_type=strategy.oca.cancel,
-         alert_message=tag + "SHORT ENTRY filled, sell stop " + px(rl) + " | SL " + px(shortSL) + " | TP " + px(shortTP))
+    if sendOrders
+        sentToday := true
+    strategy.entry("Long",  strategy.long,  qty=qty, stop=rh, oca_name="orb", oca_type=strategy.oca.cancel, alert_message=longMsg)
+    strategy.entry("Short", strategy.short, qty=qty, stop=rl, oca_name="orb", oca_type=strategy.oca.cancel, alert_message=shortMsg)
     strategy.exit("Long exit",  from_entry="Long",  limit=longTP,  stop=longSL,
-         alert_profit=tag + "LONG EXIT: daily cap reached " + px(longTP), alert_loss=tag + "LONG EXIT: stop-loss " + px(longSL))
+         alert_profit=exitInfo + tag + "LONG EXIT: daily cap reached " + px(longTP), alert_loss=exitInfo + tag + "LONG EXIT: stop-loss " + px(longSL))
     strategy.exit("Short exit", from_entry="Short", limit=shortTP, stop=shortSL,
-         alert_profit=tag + "SHORT EXIT: daily cap reached " + px(shortTP), alert_loss=tag + "SHORT EXIT: stop-loss " + px(shortSL))
+         alert_profit=exitInfo + tag + "SHORT EXIT: daily cap reached " + px(shortTP), alert_loss=exitInfo + tag + "SHORT EXIT: stop-loss " + px(shortSL))
 
 if lastRangeBar
-    alert(tag + "range set " + px(rl) + " - " + px(rh) + " | buy stop " + px(rh) + " (SL " + px(longSL) + ", TP " + px(longTP) +
+    autoNote = sendOrders ? "INFO (automation ON: " + contract + ") " : infoPaused
+    alert(autoNote + tag + "range set " + px(rl) + " - " + px(rh) + " | buy stop " + px(rh) + " (SL " + px(longSL) + ", TP " + px(longTP) +
          ") | sell stop " + px(rl) + " (SL " + px(shortSL) + ", TP " + px(shortTP) + ")", alert.freq_once_per_bar_close)
 
 if ready and pastExit
+    // The order to flatten goes out on every day with an automated trade, even if TradingView already shows
+    // it as closed: its data and the broker's can differ by a tick. With nothing open it does nothing.
+    // On days the automation was paused you trade by hand, including this exit.
+    flatten = auto and contractKnown and traded and sentToday
+    if flatten
+        alert(exitJson, alert.freq_once_per_bar_close)
     strategy.cancel_all()
-    strategy.close_all(comment="Time exit", alert_message=tag + (strategy.position_size > 0 ? "LONG" : "SHORT") + " EXIT: time exit (flat for the day)")
+    strategy.close_all(comment="Time exit", alert_message=(flatten ? "INFO (flatten order sent separately) " : "") + tag +
+         (strategy.position_size > 0 ? "LONG" : "SHORT") + " EXIT: time exit (flat for the day)")
     ready := false
     traded := true
 
@@ -125,3 +231,13 @@ inPos   = showTrade and (isLong or isShort)
 plot(inPos ? strategy.position_avg_price : na, "Entry", color=color.new(color.gray, 0), style=plot.style_linebr, linewidth=1)
 plot(inPos ? (isLong ? lSL : sSL) : na, "Stop-loss",   color=color.new(color.red, 0),  style=plot.style_linebr, linewidth=2)
 plot(inPos ? (isLong ? lTP : sTP) : na, "Take-profit (cap)", color=color.new(color.lime, 0), style=plot.style_linebr, linewidth=2)
+
+// Automation status, top right: check it says ON and names the right contract before relying on it
+var table status = table.new(position.top_right, 1, 1)
+if barstate.islast
+    stTxt = not auto ? "Automation OFF (alerts only)" :
+         sendOrders ? "Automation ON: " + contract + ", " + phase + ", " + str.tostring(qty) + " MNQ" +
+         (na(daysLeft) ? "" : " (expires in " + str.tostring(math.floor(daysLeft)) + " days)") :
+         "Automation PAUSED: " + pauseWhy
+    stCol = not auto ? color.gray : sendOrders ? color.new(color.green, 0) : color.new(color.orange, 0)
+    table.cell(status, 0, 0, stTxt, text_color=color.white, bgcolor=stCol, text_size=size.small)
