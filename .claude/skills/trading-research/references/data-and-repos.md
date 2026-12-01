@@ -8,7 +8,7 @@
 | `jimkaps/trading-analysis` main, `execution/` | `ACTION_PLAN_2026-12-01.md`, `execution/` (maker vs taker, deep search, wick catcher, `bot/maker_entry.py`, `bot/sfp_vol_bot.py`, tests); merged from branch `ccr-503af036-gy6phq` on 1 Dec 2026 |
 | `jimkaps/android_kernel_samsung_crespo` branch `ccr-8e1b69d6-fr2870` | Latest IBS project: `HANDOFF_FOR_AI_AGENT.md` (full IBS brief), `HOW_TO_USE.md`, `ibs_assistant/` (desktop app, Raspberry Pi service), `android_app/` (Kotlin app, GitHub Actions build `build-ibs-app.yml`, releases `ibs-app-build-N`), `qqq_ibs_bot/`, `research/` (IBS, trend, Chart Champions, pattern tests) |
 | `jimkaps/android_kernel_samsung_crespo` branch `claude/sharp-franklin-o9bmsa` | Same IBS project up to 23 Nov, plus BTC versions of the intraday pattern tests (`research/intraday/btc/`) |
-| `jimkaps/android_kernel_samsung_crespo` branch `ccr-3c4dd6ba-sxhvbp` | `ibs-trader/`: Trading 212 IBS bot (app rule, verified against the app's test fixture; manual/CFD, paper and Invest/ISA API modes) and the 15:50 decision-time backtester (`backtest --minute-data`) |
+| `jimkaps/trading-analysis` main, `ibs-trader/` | Trading 212 IBS bot (app rule, verified against the app's test fixture; manual/CFD, paper and Invest/ISA API modes) and the 15:50 decision-time backtester (`backtest --minute-data`) |
 | `jimkaps/trading-research` | **Does not exist on GitHub.** A bundle with code and data (`trading-research-with-data.bundle`) was sent to the user to push themselves |
 
 The kernel repo is the user's default session repo. The trading work there lives only on
