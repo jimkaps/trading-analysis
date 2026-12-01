@@ -1,7 +1,8 @@
-# Strategies in use (as of 24 Nov 2026)
+# Strategies in use (as of 24 Nov 2026, execution notes 1 Dec 2026)
 
 Four strategies are live or being set up. Everything else has been retired (list at the end).
 Backtest details and the tests behind each decision are in [FINDINGS_2026-11-24.md](FINDINGS_2026-11-24.md).
+Planned changes: [ACTION_PLAN_2026-12-01.md](ACTION_PLAN_2026-12-01.md).
 
 | Strategy | Market / account | Code | Alerts |
 |---|---|---|---|
@@ -42,6 +43,12 @@ Backtest details and the tests behind each decision are in [FINDINGS_2026-11-24.
   (2 × and 2.5 ×), 60-bar time exit, 1% risk, max 3× leverage, smaller in volatile markets.
 - **Backtest ($10k, Dec 2022 – Nov 2026, TradingView):** 298 trades, +$7,970, profit factor 1.87,
   max drawdown $822, every year positive. Live since 7 Nov 2026: one trade, −$13.
+- **Execution (planned, 1 Dec 2026):** switch entries to maker first: post-only limit 1 tick better than the 4h
+  close, market order for the rest after 60 s, never skip a trade (`execution/bot/maker_entry.py`, drop-in;
+  `execution/bot/sfp_vol_bot.py` is a full reference bot). Set the stop from the actual fill price; trigger
+  stops on last price. Replayed on 1-second data: +$1.33 a trade (0.034%) at 1% risk on $10k, positive every
+  year 2023–26; on the TradingView trades $7,970 → ~$8,370. Test on Phemex testnet first, then check after
+  ~30 live entries ([execution/bot/README.md](execution/bot/README.md)).
 
 ## 4. NQ ORB E, Lucid prop mode
 
@@ -100,6 +107,14 @@ Part of the gain is Lucid's pricing rather than E: with random trade direction t
 *When to stop*
 13. Stop buying evaluations after 5–6 in a row without a payout, and review if 12 months of results are negative
     (a losing year happens ~8% of the time if the edge is real, ~57% if it isn't).
+
+## Candidate under test (not live)
+
+**BTC wick catcher** (`execution/wick_catcher.py`): every minute, a post-only buy 1.5% below the previous
+1-minute close; sell at market 15 minutes after a fill; no stop. Positive in 2020–22, 2023–24, 2025–26 and on
+Phemex's own data, but lumpy, getting rarer, and single trades have lost 12–17% on crash days. Only as a small
+forward test (e.g. $1–2k per trade); stop after ~30 fills averaging under +10 bp. Details in
+[execution/FINDINGS_2026-11-30_deep_search.md](execution/FINDINGS_2026-11-30_deep_search.md).
 
 ## All three together
 

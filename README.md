@@ -9,6 +9,7 @@ Backtests on Dukascopy 1-minute data (NQ, ES, BTC, gold; Jan 2020 – Nov 2026).
 3. **BTC 4h SFP + VOL** on Phemex (automated bot): TradingView alert as a cross-check.
 
 Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
+**What to change next: [ACTION_PLAN_2026-12-01.md](ACTION_PLAN_2026-12-01.md)** (maker-first entries on the BTC bot, fill logging, what not to build).
 
 ## Start here
 
@@ -20,6 +21,8 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 | [FINDINGS_2026-11_patterns_ibs.md](FINDINGS_2026-11_patterns_ibs.md) | The Strat, Trader Kane, ICT, fibs and 80k-strategy searches on NQ and BTC (no edge), and IBS improvement tests (keep the app rule) |
 | [FINDINGS_orb_prop.md](FINDINGS_orb_prop.md) | NQ opening range breakout (presets A–E), everything tested on top of it, ES/BTC/gold, prop-firm and own-account simulations |
 | [FINDINGS_bollinger.md](FINDINGS_bollinger.md) | Bollinger Band scalps, confluence filters and breakouts on BTC, NQ, ES, gold; BTC 60-minute breakout stress test |
+| [ACTION_PLAN_2026-12-01.md](ACTION_PLAN_2026-12-01.md) | What to do differently after the execution research, in order |
+| [execution/](execution/README.md) | BTC execution and microstructure research on Binance/Phemex tick data: maker vs taker entries, 9 small-trade ideas, the wick catcher, and the maker-entry bot for Phemex |
 
 ## Headline results
 
@@ -36,6 +39,12 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 5. **Slippage / Monte Carlo:** slippage is not the risk (break-even ~17 pts round trip in 2020–26). The risk is
    the edge itself: if it is weaker than 2020–26, 1 MNQ needs $15–20k to survive, and a year of results
    is weak evidence either way (a positive year happens 43% of the time even with no edge).
+6. **Maker-first entries on the BTC bot** (post-only, market fallback after 60 s): +0.02–0.05% a trade in every
+   strategy and period, about +5% on SFP+VOL ($7,970 → ~$8,370 on the TradingView trades). Skipping unfilled
+   entries instead loses. Code in `execution/bot/`.
+7. **Short-term BTC edges at retail speed:** carry, hour of day, funding times, order flow, bar-close flow and
+   Phemex–Binance gaps all fail after costs or out of sample. Only the **wick catcher** (resting buys 1.5% below,
+   exit after 15 min) held in 2020–22, 2023–24, 2025–26 and on Phemex, but it is small, lumpy and getting rarer.
 
 ## TradingView scripts
 
