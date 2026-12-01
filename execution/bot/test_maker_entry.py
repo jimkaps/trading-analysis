@@ -143,6 +143,104 @@ def test_stale_reference_ignored():
     assert r.limit_price == 100.0, r.limit_price          # joins the best bid instead
 
 
+# ---- fixes of 1 Dec 2026 ----------------------------------------------------------------------------
+
+def test_stale_read_after_cancel_does_not_double():
+    class Lag(FakeEx):                               # fills in full as the cancel lands; the cancel returns OK,
+        reads_after_cancel = None                    # and the next order query still shows the old state
+        def cancel_order(self, oid, s):
+            self.orders[oid].update(status="closed", filled=1.0)
+            self.reads_after_cancel = 0
+        def fetch_order(self, oid, s):
+            if self.reads_after_cancel == 0:
+                self.reads_after_cancel = 1
+                o = self.orders[oid]
+                return {"id": oid, "status": "open", "filled": 0, "price": o["price"], "average": o["price"]}
+            return super().fetch_order(oid, s)
+    ex = Lag([0] * 100)
+    r = run(ex)
+    assert r.maker_qty == 1.0 and r.taker_qty == 0 and r.filled == 1.0, r
+    assert not [c for c in ex.calls if c[0] == "market"], "must not market-buy what already filled"
+
+
+def test_market_fill_waited_for():
+    class SlowMarket(FakeEx):                        # market order shows as unfilled on the first read
+        def create_order(self, s, typ, side, qty, price, params):
+            out = super().create_order(s, typ, side, qty, price, params)
+            if typ == "market":
+                self.orders[out["id"]].update(status="open", filled=0, price=None, amount=qty, slow=2)
+            return out
+        def fetch_order(self, oid, s):
+            o = self.orders[oid]
+            if o.get("slow"):
+                o["slow"] -= 1
+                Clock.t += 1
+                if not o["slow"]:
+                    o.update(status="closed", filled=o["amount"], average=100.1)
+                return dict(o)
+            return super().fetch_order(oid, s)
+    ex = SlowMarket([0] * 100)
+    r = run(ex)
+    assert r.taker_qty == 1.0 and r.filled == 1.0 and r.avg_price == 100.1, r
+
+
+def test_rejected_post_only_reprices_without_waiting():
+    class Rej(FakeEx):
+        def create_order(self, s, typ, side, qty, price, params):
+            out = super().create_order(s, typ, side, qty, price, params)
+            if typ == "limit" and len(self.calls) == 1:
+                self.orders[out["id"]]["status"] = "rejected"
+            return out
+    ex = Rej([1.0])
+    r = run(ex)
+    assert ex.calls[1][3] == 100.0 and ex.calls[1][4] == "PostOnly"    # re-priced at the best bid
+    assert r.maker_qty == 1.0 and r.taker_qty == 0
+    assert r.seconds < 5, r.seconds                                    # no 60 s wait on a dead order
+
+
+def test_cancel_network_error_is_retried():
+    class Flaky(FakeEx):
+        fails = 1
+        def cancel_order(self, oid, s):
+            if self.fails:
+                self.fails -= 1
+                raise ccxt.NetworkError("timeout")
+            super().cancel_order(oid, s)
+    ex = Flaky([0.4] * 100)
+    r = run(ex)
+    assert abs(r.maker_qty - 0.4) < 1e-9 and abs(r.taker_qty - 0.6) < 1e-9
+
+
+def test_unconfirmed_cancel_raises_and_sends_no_market_order():
+    class Stuck(FakeEx):                             # the cancel never takes effect
+        def cancel_order(self, oid, s):
+            pass
+    ex = Stuck([0.3] * 1000)
+    try:
+        run(ex)
+    except me.EntryUnsettled as e:
+        assert abs(e.result.filled - 0.3) < 1e-9 and e.result.avg_price == 99.9
+    else:
+        raise AssertionError("expected EntryUnsettled")
+    assert not [c for c in ex.calls if c[0] == "market"]
+
+
+def test_unconfirmed_market_order_raises():
+    class StuckMarket(FakeEx):
+        def create_order(self, s, typ, side, qty, price, params):
+            out = super().create_order(s, typ, side, qty, price, params)
+            if typ == "market":
+                self.orders[out["id"]].update(status="open", filled=0, price=None, amount=qty)
+            return out
+    ex = StuckMarket([0] * 1000)
+    try:
+        run(ex)
+    except me.EntryUnsettled as e:
+        assert e.result.filled == 0
+    else:
+        raise AssertionError("expected EntryUnsettled")
+
+
 if __name__ == "__main__":
     n = 0
     for name, f in list(globals().items()):

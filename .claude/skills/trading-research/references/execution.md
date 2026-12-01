@@ -40,9 +40,12 @@ worth building; execution and sizing are the levers.
 | Stop placement | From the actual average fill (`res.avg_price`), not the signal close |
 | Stop trigger | Last price (`triggerType: ByLastPrice`); Phemex defaults to mark price |
 | Partial fills | The unfilled rest goes as one market order |
+| Fill confirmation | After the cancel, wait until Phemex confirms the limit order is finished before the market order (an out-of-date read could double the position); wait for the market fill too. Unconfirmed after ~30 s → `EntryUnsettled`, check by hand |
 | Stale reference price | > 30 bp from mid → join the best bid/ask instead |
-| Post-only rejection | Re-price once at best bid/ask, then market |
+| Post-only rejection | Re-price once at best bid/ask, then market ("cancelled" or "rejected" status) |
 | Order-query lag | Retry `fetch_order` for about 10 s |
+| Trailing stops | Place the new stop before cancelling the old one; check every minute that a live stop exists and re-place it if not |
+| Exits | Drop a position from the bot's state only after its exit order went through; retry failed time exits |
 | Account mode | Hedge mode (posSide Long/Short), so SFP and VOL halves don't net off |
 | Logging | `trades_journal.jsonl`: maker qty, taker qty, `bp_vs_close`, events |
 | Leverage | 3× or lower (the live bot runs at about 5×) |
@@ -55,6 +58,12 @@ authenticated account.
 
 `sfp_vol_bot.py` is a full reference bot (paper mode by default). It is a rebuild, not the
 user's production bot, so prefer swapping the one entry call in their own bot.
+
+On 1 Dec 2026 a review fixed six order-handling bugs (merged to main from `ccr-1177ec3b-z5h09d`): a possible
+double entry after a cancel, an unconfirmed market fill, a "rejected" order costing a 60 s wait
+(all in `maker_entry.py`), and, in the reference bot only, a stop lost after one failed trail, a
+failed time exit leaving an unprotected, untracked position, and entries 61 s late instead of 3 s.
+Tests: `test_maker_entry.py` (15) and `test_sfp_vol_bot.py` (13).
 
 ## Funding
 

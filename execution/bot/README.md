@@ -4,7 +4,10 @@
 |---|---|
 | `maker_entry.py` | The execution module: post-only limit 1 tick better than the signal close, market fallback after 60 s, never skips a trade. Drop-in for any ccxt Phemex bot. |
 | `sfp_vol_bot.py` | A complete SFP+VOL bot using it (rules from STRATEGIES.md, as rebuilt in `../strategies.py`). Paper mode by default. |
-| `test_maker_entry.py` | 9 unit tests (fake exchange): full / partial / no fill, post-only rejection, fetch lag, fill during cancel, stale price. |
+| `test_maker_entry.py` | 15 unit tests (fake exchange): full / partial / no fill, post-only rejection, fetch lag, fill during cancel, stale price, out-of-date read after cancel, slow market fill, "rejected" status, cancel errors, unconfirmed orders. |
+| `test_sfp_vol_bot.py` | 13 unit tests of the reference bot (fake Phemex): stop trailing and its failures, missing-stop watchdog, stop fill logging, failed time exits, zero / unconfirmed fills, timing after the 4h close. |
+
+Run the tests with `python test_maker_entry.py` and `python test_sfp_vol_bot.py` (or `pytest`).
 | `../pnl_curves.py` | The backtest P&L curves (`../pnl_rebuild.png`, `../pnl_tradingview.png`). |
 
 `pip install ccxt pandas numpy`
@@ -12,12 +15,16 @@
 ## Option A: keep your bot, swap one call (recommended)
 
 ```python
-from maker_entry import MakerEntry
+from maker_entry import MakerEntry, EntryUnsettled
 entry = MakerEntry(exchange, "BTC/USDT:USDT", timeout=60,
                    params={"posSide": "Long"})            # hedge mode only; omit in one-way mode
-res = entry.enter("buy", qty, ref_price=signal_bar_close)   # was: exchange.create_market_order(...)
-stop = res.avg_price - k * atr                               # stop from the real fill, not the close
-qty_open = res.filled
+try:
+    res = entry.enter("buy", qty, ref_price=signal_bar_close)   # was: exchange.create_market_order(...)
+except EntryUnsettled as e:            # Phemex wouldn't confirm an order within ~30 s: rare, check by hand
+    res = e.result                     # what was confirmed filled; alert yourself
+if res.filled > 0:
+    stop = res.avg_price - k * atr     # stop from the real fill, not the close
+    qty_open = res.filled
 ```
 
 Log `res.maker_qty`, `res.taker_qty`, `res.improvement_bp()` and `res.events` for every entry.
@@ -39,19 +46,25 @@ survive a restart. Signals from a bar that closed more than 10 minutes before th
 
 | Point | Status |
 |---|---|
-| Entry timing | Strategy enters at the 4h close; maker entry adds at most 60 s (median fill 3–4 s in the replay). Tested on 414 rebuilt SFP/VOL entries: fine. |
+| Entry timing | Strategy enters at the 4h close; maker entry adds at most 60 s (median fill 3–4 s in the replay). Tested on 414 rebuilt SFP/VOL entries: fine. The reference bot places the order 3 s after the close (before the 1 Dec fix it was 61 s). |
 | Stop placement | **Must use the actual average fill price** (`res.avg_price`), not the signal close. The reference bot does. |
 | Position size | Computed from the close before entry; fills are at the close or better, so risk is the same or slightly lower. |
 | Partial fills | Handled: the unfilled rest goes as one market order; `res.filled` is the total. |
+| Fill confirmation | Handled: after the cancel, waits until Phemex confirms the limit order is finished before sending the market order (an out-of-date read could double the position), and waits for the market order's fill. If Phemex won't confirm within ~30 s, `enter()` raises `EntryUnsettled` (no guessing); `err.result` holds what was confirmed. |
 | Stale price after a restart or fast market | Handled: a reference > 30 bp from the mid is ignored and the order joins the best bid/ask instead. |
-| Post-only rejection | Handled: re-prices once at the best bid/ask, then market. |
+| Post-only rejection | Handled: re-prices once at the best bid/ask, then market. Both "cancelled" and "rejected" order statuses count. |
 | Phemex order-query lag | Handled: `fetch_order` retried for ~10 s. |
 | Stops | Stop-market, triggered on **last price** (`triggerType: ByLastPrice`) like the backtest. Phemex's default is mark price, so check this in your bot. |
+| Trailing the stop (reference bot) | The new stop is placed **before** the old one is cancelled, so a failed request never leaves the position unprotected; on a network error the old stop stays and the move is retried next minute. If Phemex refuses a second reduce-only stop, the bot swaps them instead. If price is already through the new level, it exits at market, as the backtest would. Do the same in your bot. |
+| Stop watchdog (reference bot) | Every minute it checks each open position has a live stop on Phemex and re-places it if it was cancelled, rejected or never placed. Stop exits are logged at the actual fill price. |
+| Exits (reference bot) | A position is dropped from the state, and its stop cancelled, only after the exit order has gone through. A failed time exit keeps the position and its stop and is retried every minute; it no longer blocks new entries on that bar. |
 | TradingView cross-check alert | Unchanged; live fills will be ~0.03% better than the TradingView backtest assumes. |
 | Rebuilt rules vs your bot | Signals in `sfp_vol_bot.py` match the backtest code on 16,798 of 16,800 bar checks (2023–26), but the rebuild is not your production bot: 108 trades/yr vs 75 in your TradingView export, and it doesn't have "smaller in volatile markets". Prefer option A. |
 
 **Before real money:** run `--live --testnet` for a few entries and check in the journal that orders show
-as post-only, fallbacks fire after 60 s, and stops appear with the right trigger and direction. Phemex
+as post-only, fallbacks fire after 60 s, and stops appear with the right trigger and direction. With the
+reference bot, also let a stop trail once and check the log: a "Phemex refused a second stop" warning means
+Phemex won't hold two reduce-only stops, so each trail briefly swaps them (safe, but worth knowing). Phemex
 parameter names (`timeInForce: PostOnly`, `triggerPrice`/`triggerDirection`, `posSide`) were taken from ccxt
 4.5's Phemex adapter source; they couldn't be tested here against an authenticated account.
 
