@@ -59,7 +59,7 @@ authenticated account.
 `sfp_vol_bot.py` is a full reference bot (paper mode by default). It is a rebuild, not the
 user's production bot, so prefer swapping the one entry call in their own bot.
 
-On 1 Dec 2026 a review fixed six order-handling bugs on branch `ccr-1177ec3b-z5h09d`: a possible
+On 1 Dec 2026 a review fixed six order-handling bugs (merged to main from `ccr-1177ec3b-z5h09d`): a possible
 double entry after a cancel, an unconfirmed market fill, a "rejected" order costing a 60 s wait
 (all in `maker_entry.py`), and, in the reference bot only, a stop lost after one failed trail, a
 failed time exit leaving an unprotected, untracked position, and entries 61 s late instead of 3 s.
