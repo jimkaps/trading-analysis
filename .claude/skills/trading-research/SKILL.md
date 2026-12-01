@@ -1,0 +1,107 @@
+---
+name: trading-research
+description: Full context, rules and working method for the user's own trading research and live strategies. That covers the NQ/MNQ opening range breakout (preset E, Lucid prop mode), the IBS mean-reversion rule on the US Tech 100 CFD (Trading 212, IBS Assistant Android app), the BTC 4h SFP+VOL bot on Phemex, prop-firm accounts (Lucid Flex, MyFundedFutures), their TradingView Pine scripts and alerts, and the jimkaps/trading-analysis repo. Use this skill whenever the user asks about any of their strategies, bots, backtests, live trade results, position sizing, prop-firm payouts or drawdown, Phemex fees or execution, TradingView scripts, historical market data, or wants a new strategy tested or "something better" found, on NQ, ES, BTC, gold, QQQ, other crypto or prediction markets. Use it even if they don't name the skill, the repo or the strategy.
+---
+
+# Trading research
+
+This skill holds everything learned across the user's trading sessions up to 1 Dec 2026. Read
+this file first, then only the reference file the task needs. The human-readable summary is the
+user's doc "Trading Research — Consolidated Analysis"
+(https://claude.ai/artifact/SxrHCUjB211pgMSHM45xf2). The repos listed below hold the code and
+findings files and are the source of truth.
+
+## Working with this user
+
+- They are a UK retail trader who thinks in £ for Trading 212 and in $ for futures and crypto.
+  They are not a programmer, so use plain language and give steps one at a time.
+- Lead with the verdict, then a small table of the key numbers, then honest caveats. They
+  respond well to blunt findings like "this loses money because of the FX fee".
+- Confirm before anything that places real orders, changes a live bot or spends money.
+- Never ask for TradingView, exchange or prop-firm passwords. Instead, ask for exports (CSV,
+  screenshots), or suggest Claude in Chrome or desktop computer use in their own browser.
+- Account sizes and balances change, so ask for current figures rather than reusing old ones.
+
+## Current lineup (1 Dec 2026)
+
+| # | Strategy | Market / account | How it runs | Evidence |
+|---|---|---|---|---|
+| 1 | NQ ORB preset E | MNQ, own account / reference | TradingView alert "NQ ORB E" | Weak: +$58.5k on 1 MNQ in 2020–26, but failed on 2014–19 |
+| 2 | IBS, phone-app rule | US Tech 100 CFD, Trading 212 | By hand, IBS Assistant Android app | Strongest: held 2001–26 and on SPY/IWM/DIA |
+| 3 | BTC 4h SFP+VOL | BTCUSDT perp, Phemex | Automated bot (code not in any repo) at 0.001 BTC | Real, but it is a trend-following bet |
+| 4 | NQ ORB E, Lucid prop mode | Lucid Flex 50K, 2 MNQ | TradingView alert "ORB E prop" | Profit depends on Lucid's pricing |
+
+Candidates: the IBS + T3 trend sleeve in an ISA, a BTC wick catcher forward test, and a QQQ
+opening-range fake-breakout fade (paper only). The exact rules, sizes and alert setup for each
+are in `references/strategies.md`.
+
+## Before proposing or testing anything new
+
+About 80,000 strategies have already been tested (`references/results.md`). Read that file
+before suggesting an idea, so you don't re-run a search that already failed. When the user
+asks for "something better" or "faster money", give the honest answer the evidence supports.
+No short-term signal beat chance after costs. The levers that remain are better execution,
+logging fills, sizing up the two robust edges (IBS and BTC trend) in steps, and the T3 trend
+sleeve. If they still want a new idea tested, test it to the standards below and report it
+plainly, including when it fails.
+
+## Backtest standards
+
+These rules come from real mistakes caught in earlier sessions. Follow them on every test; the
+full checklist and the cost model for each market are in `references/backtest-standards.md`.
+
+1. **Only use information that exists at decision time.** The IBS backtest that bought at the
+   16:00 close using the 16:00 bar overstated profit by 25%, because the app decides at 15:50.
+2. **Include realistic costs for the market**, including financing and FX where they apply.
+3. **Choose settings on one period and check them on another.** Where possible, also check a
+   third, untouched period. Preset E looked great on 2020–26 and failed on 2014–19.
+4. **Compare against luck.** Use random entries with the same filters and exits, or scrambled
+   outcomes for large searches. ICT setups and the SFP/VOL triggers only matched random entries.
+5. **When stop and target fall in the same bar, count the stop first.** Count trades from
+   entry to exit, not nights held.
+6. **Report:** profit per trade, year by year, worst drawdown, t-stat, years positive, and
+   how nearby settings did. Say how many variants were tried.
+
+## Checking live results against the backtest
+
+Ask for the real fills: Phemex order history or closed positions, the bot's
+`trades_journal.jsonl`, Lucid trade history, or Trading 212 history. Rebuild the expected
+trades from the written rules for the same dates and match them one by one:
+
+- entry candle and price;
+- exit reason (stop, trail, time exit) and exit price;
+- fees and funding.
+
+A trade that doesn't match points to a bug, a missed signal or a rule difference, so name it.
+An example is the Nov 2026 check, where both bot trades matched and a 9 Nov VOL short was
+not taken.
+
+## Where things live, and saving work
+
+| What | Where |
+|---|---|
+| Research code, findings, TradingView scripts | `jimkaps/trading-analysis` (main) |
+| Execution research, maker-entry bot, action plan | `jimkaps/trading-analysis`, branch `ccr-503af036-gy6phq` (not merged yet) |
+| IBS app, desktop assistant, IBS / trend / pattern research | `jimkaps/android_kernel_samsung_crespo`, branch `ccr-8e1b69d6-fr2870` (`HANDOFF_FOR_AI_AGENT.md` is the IBS brief) |
+
+- If `trading-analysis` isn't attached to the session, attach it (push access is needed to
+  commit). It is public, so a read-only clone works for reading.
+- Save each piece of work as `FINDINGS_YYYY-MM-DD_<topic>.md` plus its scripts in
+  `trading-analysis`. Update `README.md` ("Start here" and the headline results) and
+  `STRATEGIES.md` whenever the lineup changes.
+- Never leave results only in the session scratchpad. Three sessions' findings were lost when
+  they were archived.
+- Market data is git-ignored, so re-download it with the fetch scripts
+  (`references/data-and-repos.md`).
+
+## Reference files
+
+| File | Read it when |
+|---|---|
+| `references/strategies.md` | Explaining, sizing, alerting or checking any live strategy or candidate |
+| `references/results.md` | Before proposing or testing an idea; when asked what has been tried |
+| `references/backtest-standards.md` | Writing or reviewing any backtest; cost assumptions per market |
+| `references/prop-firms.md` | Lucid or MFF rules, payouts, drawdown, evaluations, prop simulations |
+| `references/execution.md` | Phemex fees, maker entries, the bot's order and stop handling |
+| `references/data-and-repos.md` | Finding or re-downloading data; repos and branches; the open-items list |
+| `scripts/lucidflex_sim.py` | Simulating a Lucid Flex 50K evaluation and funded account from daily P&L |
