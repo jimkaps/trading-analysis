@@ -1,7 +1,7 @@
 """Checks behind FINDINGS_2026-12-01_ibs_methods.md: the ibs-trader bot vs the earlier QQQ numbers,
 the app rule at the real 15:50 decision time by period, and a random-entry luck benchmark.
 
-Usage: pip install -e /path/to/android_kernel_samsung_crespo/ibs-trader   (branch ccr-3c4dd6ba-sxhvbp)
+Usage: pip install -e ibs-trader
        python ibs_bot_validate.py ndx_1m.parquet                          (from fetch_data.py)
 """
 import sys

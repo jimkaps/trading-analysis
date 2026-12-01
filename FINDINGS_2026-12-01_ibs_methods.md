@@ -5,8 +5,8 @@ Nasdaq-100 data for 2013–26, it makes about the same money as the best alterna
 £2,000 a trade) with the smallest drawdown (−£180), 13 of 14 years positive, and the least time in the
 market. No published IBS rule beat it on risk-adjusted return over 2013–26.
 
-Work done in the kernel repo session that built **ibs-trader** (`jimkaps/android_kernel_samsung_crespo`,
-branch `ccr-3c4dd6ba-sxhvbp`, folder `ibs-trader/`). That is a Trading 212 IBS bot and backtester whose
+Done with **ibs-trader** (folder `ibs-trader/` in this repo; first built on kernel repo branch
+`ccr-3c4dd6ba-sxhvbp`). That is a Trading 212 IBS bot and backtester whose
 default rule is the app rule. Its signal matches the Android app's own test fixture (same IBS today,
 IBS yesterday and RSI(2)). Scripts here: `ibs_method_compare.py` (results in
 `ibs_method_compare_results.txt`) and `ibs_bot_validate.py`.

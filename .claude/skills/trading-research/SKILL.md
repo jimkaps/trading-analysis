@@ -83,6 +83,7 @@ not taken.
 | Research code, findings, TradingView scripts | `jimkaps/trading-analysis` (main) |
 | Execution research, maker-entry bot, action plan | `jimkaps/trading-analysis` main: `execution/`, `ACTION_PLAN_2026-12-01.md` |
 | IBS app, desktop assistant, IBS / trend / pattern research | `jimkaps/android_kernel_samsung_crespo`, branch `ccr-8e1b69d6-fr2870` (`HANDOFF_FOR_AI_AGENT.md` is the IBS brief) |
+| IBS bot (Trading 212 API / manual CFD / paper) and 15:50 decision-time backtester | `jimkaps/trading-analysis` main: `ibs-trader/` (FINDINGS_2026-12-01_ibs_methods.md) |
 
 - If `trading-analysis` isn't attached to the session, attach it (push access is needed to
   commit). It is public, so a read-only clone works for reading.

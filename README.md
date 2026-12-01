@@ -20,6 +20,7 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 | [FINDINGS_2026-11-30_user_orb.md](FINDINGS_2026-11-30_user_orb.md) | The user's own London ORB (07:30–08:15, 411 SL / 205 TP) vs preset E, 432 blends (none beats E), and ORB on BTC at every hour (all lose) |
 | [FINDINGS_2026-11_patterns_ibs.md](FINDINGS_2026-11_patterns_ibs.md) | The Strat, Trader Kane, ICT, fibs and 80k-strategy searches on NQ and BTC (no edge), and IBS improvement tests (keep the app rule) |
 | [FINDINGS_2026-12-01_ibs_methods.md](FINDINGS_2026-12-01_ibs_methods.md) | Which IBS method is best (app rule vs 6 textbook/published rules, at the real 15:50 decision time): keep the app rule; the ibs-trader bot and backtester |
+| [ibs-trader/](ibs-trader/README.md) | IBS bot for Trading 212 (the app rule; Invest/ISA API, manual CFD instructions, paper) and the 15:50 decision-time backtester |
 | [FINDINGS_orb_prop.md](FINDINGS_orb_prop.md) | NQ opening range breakout (presets A–E), everything tested on top of it, ES/BTC/gold, prop-firm and own-account simulations |
 | [FINDINGS_bollinger.md](FINDINGS_bollinger.md) | Bollinger Band scalps, confluence filters and breakouts on BTC, NQ, ES, gold; BTC 60-minute breakout stress test |
 | [ACTION_PLAN_2026-12-01.md](ACTION_PLAN_2026-12-01.md) | What to do differently after the execution research, in order |

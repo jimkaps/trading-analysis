@@ -8,11 +8,11 @@ Two data sets:
   B. Nasdaq-100 1-minute (Dukascopy, fetch_data.py), decide and fill at 15:50 New York like the app;
      2013-19 / 2020-26.
 
-Rules are replayed by ibs-trader (kernel repo branch ccr-3c4dd6ba-sxhvbp, folder ibs-trader/), the same code
+Rules are replayed by ibs-trader (folder ibs-trader/ in this repo), the same code
 that runs live, whose app rule is checked against the Android app's test fixture.
 
 Usage:
-  pip install -e /path/to/android_kernel_samsung_crespo/ibs-trader
+  pip install -e ibs-trader
   python ibs_method_compare.py ndx_1m.parquet      # python fetch_data.py 2012-12-01 2026-11-30 ndx_1m.parquet
 """
 import logging
