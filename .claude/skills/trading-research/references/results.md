@@ -96,6 +96,7 @@ Score = £ a year per £1,000 of worst drawdown. Train 2006–14 / test 2015–2
 | Chart Champions: Monday range deviation, naked POCs, order-flow delta, funding extremes (QQQ and BTC, daily to 5m) | None beat chance after costs; naked POCs are revisited less than control levels | Same |
 
 | Market Profile / TPO (3 Dec 2026, `FINDINGS_2026-12-03_market_profile.md`): 80% rule (1 and 2 periods), inside-value rotation VAL/VAH → POC, acceptance outside value; 2013–19 and 2020–26 | 80% rule loses 6/7 years in 2013–19, t ≈ 1 after; far side reached 46–59% not 80%; random entries did better. Rotation loses every year | Not tested (futures-session concept) |
+| 80% rule grid (3 Dec 2026, `FINDINGS_2026-12-03_80pct_rule_grid.md`): 6,048 day versions (touch or 1–2 × 5/15/30/60-min closes, 6 targets, 5 stops, RTH/24h, 70/80% VA) on NQ, ES, gold + 108 weekly; fake-value-area control | Best t on 2013–19: NQ 1.42, ES 0.69, gold −0.35, no better than fake VAs; 2023–26 winners lost in 2013–19; far side reached 15–57% | Not tested |
 
 Don't re-run these hoping for a different answer.
 

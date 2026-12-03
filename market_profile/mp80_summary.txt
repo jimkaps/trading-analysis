@@ -1,0 +1,125 @@
+=== Real value areas vs fake value areas (luck control), variants with >= 100 trades in 2013-19 ===
+mkt   kind  variants  best_tA  tA_over_2  of_those_pos_B  of_those_pos_B_and_C  all_variants_pos_A_B_C  share_pos_A  share_pos_C
+ NQ   real      1950     1.42          0               0                     0                     269         0.31         0.53
+ NQ fake 0      1899     0.81          0               0                     0                      41         0.03         0.69
+ NQ fake 1      1904     1.15          0               0                     0                       3         0.04         0.68
+ NQ fake 2      1917     1.56          0               0                     0                      90         0.18         0.53
+ ES   real      1950     0.69          0               0                     0                      12         0.02         0.34
+ ES fake 0      1889     0.40          0               0                     0                       3         0.01         0.20
+ ES fake 1      1894     0.48          0               0                     0                       3         0.01         0.22
+ ES fake 2      1904     1.61          0               0                     0                      10         0.04         0.24
+ GC   real      1894    -0.35          0               0                     0                       0         0.00         0.32
+ GC fake 0      1899    -0.12          0               0                     0                       0         0.00         0.12
+ GC fake 1      1894     0.32          0               0                     0                       0         0.00         0.05
+ GC fake 2      1904     0.57          0               0                     0                       0         0.00         0.03
+
+=== NQ: top 8 by t in 2013-19 (chosen), then 2020-22 and 2023-26 ===
+   prof        trig            dead  tgt  stop  n_A  pts_A  t_A  pts_B   t_B  pts_C   t_C  usd_yr_C
+ETH 80% 1x15m close   2h after open none  1.0w  362   2.68 1.42  20.94  1.80  -7.79 -0.84   -864.74
+ETH 70% 2x15m close 1h before close none 0.25w  381   2.01 1.32  18.91  2.28   9.94  0.95   1128.14
+ETH 70% 2x30m close 1h before close  poc 0.25w  209   1.57 1.27   1.10  0.20  -8.21 -1.21   -472.36
+ETH 80% 1x15m close   2h after open half  1.0w  359   1.56 1.24  -0.01 -0.00   5.39  0.78    598.54
+ETH 70% 2x15m close   2h after open none 0.25w  256   2.53 1.21  29.25  2.59   5.74  0.61    436.57
+RTH 70% 1x15m close   2h after open none  1.0w  403   2.24 1.20  14.01  1.55  -2.18 -0.23   -252.67
+ETH 80%  1x5m close   2h after open none  1.0w  435   1.94 1.16  16.15  1.61  -0.84 -0.08   -113.11
+ETH 80% 2x30m close   2h after open  poc 0.25w  119   2.27 1.16  12.76  1.34 -16.62 -2.28   -756.23
+--- NQ: top 5 by t in 2023-26 only (what a recent backtest/video shows), and how they did before ---
+   prof        trig            dead tgt    stop  n_A  pts_A   t_A  pts_B   t_B  pts_C  t_C  usd_yr_C
+RTH 70% 2x15m close   2h after open poc    none  171  -0.03 -0.02   6.98  1.09  12.24 2.28    569.12
+ETH 70%  2x5m close   2h after open poc   0.25w  270  -0.75 -0.62  -1.25 -0.21  12.43 2.02    975.81
+RTH 70% 1x30m close   2h after open poc    none  241  -0.24 -0.19   4.88  0.84   9.24 2.02    642.09
+ETH 70% 1x15m close   2h after open poc   0.25w  299  -0.51 -0.47  -1.74 -0.32  10.61 1.93    922.74
+RTH 80%       touch 1h before close  1R extreme  681  -1.63 -1.91  -6.61 -1.37  10.41 1.90   2112.78
+
+=== ES: top 8 by t in 2013-19 (chosen), then 2020-22 and 2023-26 ===
+   prof        trig          dead  tgt    stop  n_A  pts_A  t_A  pts_B  t_B  pts_C   t_C  usd_yr_C
+ETH 80% 2x30m close 2h after open   2R extreme  184   0.55 0.69   5.62 1.75  -1.26 -0.49   -157.66
+ETH 80% 1x60m close 2h after open   2R    1.0w  253   0.50 0.66   2.99 0.91  -0.33 -0.15    -61.43
+ETH 80% 2x30m close 2h after open none    0.5w  184   0.57 0.66   2.61 0.75  -1.90 -0.75   -237.59
+ETH 80% 1x60m close 2h after open none    0.5w  253   0.44 0.63   3.87 1.30  -1.76 -0.87   -327.91
+ETH 80%       touch 2h after open none    1.0w  492   0.31 0.60   3.52 1.59   0.33  0.16    133.86
+ETH 80% 1x60m close 2h after open none    1.0w  253   0.46 0.60   2.72 0.83  -0.23 -0.10    -42.51
+ETH 80% 2x30m close 2h after open   2R    1.0w  184   0.57 0.60   1.54 0.39  -0.65 -0.24    -80.68
+ETH 80% 2x30m close 2h after open none    1.0w  184   0.56 0.59   1.29 0.33  -0.98 -0.38   -122.92
+--- ES: top 5 by t in 2023-26 only (what a recent backtest/video shows), and how they did before ---
+   prof        trig            dead  tgt stop  n_A  pts_A   t_A  pts_B   t_B  pts_C  t_C  usd_yr_C
+RTH 80% 1x60m close 1h before close  far 0.5w  388  -0.95 -2.57   0.33  0.19   2.54 2.12    695.32
+RTH 80% 1x60m close 1h before close   2R 0.5w  393  -0.52 -1.14  -0.76 -0.37   3.72 2.08   1026.90
+RTH 80% 2x30m close 1h before close  far 0.5w  331  -1.09 -2.73   1.19  0.70   2.92 2.07    632.05
+RTH 80% 1x60m close   2h after open  far 0.5w  280  -0.78 -1.69   1.68  0.74   2.90 1.99    539.99
+RTH 80% 1x60m close 1h before close none 0.5w  393  -0.47 -0.97  -1.40 -0.68   3.67 1.99   1014.53
+
+=== GC: top 8 by t in 2013-19 (chosen), then 2020-22 and 2023-26 ===
+   prof        trig          dead  tgt  stop  n_A  pts_A   t_A  pts_B   t_B  pts_C   t_C  usd_yr_C
+RTH 70% 1x60m close 2h after open  poc  none  158  -0.07 -0.35  -0.87 -1.40  -1.39 -1.60   -339.70
+RTH 70% 2x30m close 2h after open   2R 0.25w  144  -0.11 -0.35  -0.96 -1.38  -1.31 -1.24   -285.15
+RTH 70% 2x30m close 2h after open   1R  1.0w  144  -0.21 -0.57  -1.06 -1.19  -1.76 -1.25   -381.75
+RTH 80% 2x15m close 2h after open none  none  208  -0.23 -0.60  -1.55 -1.57  -1.05 -0.64   -288.90
+RTH 80% 2x15m close 2h after open   2R  1.0w  208  -0.22 -0.63  -2.33 -2.66  -1.29 -0.76   -354.43
+RTH 80% 1x60m close 2h after open  poc  1.0w  158  -0.12 -0.65  -1.47 -2.21  -1.49 -1.45   -342.73
+RTH 70% 2x30m close 2h after open none  none  144  -0.27 -0.68  -0.53 -0.50  -0.81 -0.59   -175.36
+RTH 70% 2x30m close 2h after open   2R  0.5w  144  -0.24 -0.69  -0.86 -1.03  -1.80 -1.39   -391.47
+--- GC: top 5 by t in 2023-26 only (what a recent backtest/video shows), and how they did before ---
+   prof        trig            dead  tgt    stop  n_A  pts_A   t_A  pts_B   t_B  pts_C  t_C  usd_yr_C
+ETH 70% 1x30m close   2h after open half   0.25w  280  -0.71 -4.32  -1.12 -2.29   2.36 2.35    849.08
+ETH 80% 2x60m close 1h before close half    0.5w  170  -0.74 -3.07   0.66  1.52   3.35 2.33    627.20
+ETH 80% 2x60m close 1h before close half    1.0w  170  -0.77 -2.97   0.66  1.49   3.33 2.31    624.77
+ETH 80% 2x60m close 1h before close half    none  170  -0.81 -2.69   0.70  1.64   3.33 2.31    624.77
+ETH 80% 2x60m close 1h before close half extreme  170  -0.67 -2.99   0.29  0.71   3.02 2.05    565.48
+
+=== Average points/trade over all variants, by component (A / B / C) ===
+            pts_A             pts_B             pts_C             
+mkt            ES    GC    NQ    ES    GC    NQ    ES    GC     NQ
+trig                                                              
+1x15m close -0.77 -0.71 -0.25  1.07 -1.02  6.38 -0.71 -0.66   1.51
+1x30m close -0.78 -0.68 -0.31  1.82 -1.18  6.44 -0.43 -0.33   1.43
+1x5m close  -0.90 -0.70 -0.64  0.69 -1.09  2.94 -0.80 -0.68   2.45
+1x60m close -0.61 -0.58 -0.20  1.15 -0.87  2.59  0.03 -0.39  -0.36
+2x15m close -0.70 -0.66  0.01  1.29 -1.20  7.47 -0.60 -0.45  -0.69
+2x30m close -0.67 -0.68 -0.55  0.75 -0.76  5.86 -0.72 -0.47  -3.29
+2x5m close  -0.71 -0.68 -0.44  1.15 -1.07  5.33 -0.70 -0.62   0.96
+2x60m close -1.69 -0.71 -0.98  0.64 -0.33  7.10 -2.06  0.29 -13.34
+touch       -0.77 -0.55 -1.03  0.43 -0.82  0.30 -0.98 -0.55   1.82 
+
+     pts_A             pts_B              pts_C            
+mkt     ES    GC    NQ    ES    GC     NQ    ES    GC    NQ
+tgt                                                        
+1R   -0.82 -0.64 -0.73  1.05 -0.93   4.79 -0.26 -0.61 -1.47
+2R   -0.69 -0.65 -0.18  1.77 -0.92   8.91  0.22 -0.64 -1.17
+far  -0.97 -0.71 -1.01  1.49 -1.05   4.31 -0.99 -0.16  0.28
+half -0.94 -0.67 -0.83  0.32 -0.90   0.92 -1.58 -0.02 -1.23
+none -0.61 -0.66  0.44  1.67 -0.80  10.67  0.30 -0.86 -0.43
+poc  -1.00 -0.64 -0.60 -0.13 -0.96   0.78 -2.04 -0.35 -2.42 
+
+        pts_A             pts_B             pts_C            
+mkt        ES    GC    NQ    ES    GC    NQ    ES    GC    NQ
+stop                                                         
+0.25w   -0.93 -0.66 -0.70  0.83 -1.09  4.96 -0.79 -0.18 -1.47
+0.5w    -0.85 -0.66 -0.35  1.27 -1.02  5.60 -0.75 -0.34 -2.02
+1.0w    -0.74 -0.66 -0.10  0.75 -0.95  6.79 -0.53 -0.72 -0.69
+extreme -0.84 -0.65 -0.78  1.45 -0.74  3.81 -0.70 -0.46  0.89
+none    -0.88 -0.70 -0.49  0.55 -0.80  2.80 -1.29 -0.44 -2.48 
+
+        pts_A             pts_B             pts_C            
+mkt        ES    GC    NQ    ES    GC    NQ    ES    GC    NQ
+prof                                                         
+ETH 70% -0.96 -0.81 -0.17  2.88 -0.61  6.64 -1.85  0.17  1.57
+ETH 80% -0.88 -0.71 -0.15  1.73 -0.91  4.40 -1.53  0.30 -4.46
+RTH 70% -0.81 -0.53 -0.76 -0.44 -0.90  4.36  0.02 -0.90 -1.32
+RTH 80% -0.73 -0.60 -0.87 -0.17 -1.29  4.34  0.26 -1.29 -0.02 
+
+=== How often price reaches the far side of the value area after the trigger (the '80%') ===
+trig         1x15m close  1x30m close  1x5m close  1x60m close  2x15m close  2x30m close  2x5m close  2x60m close  touch
+mkt prof                                                                                                                
+ES  ETH 70%         0.51         0.51        0.51         0.50         0.49         0.47        0.50         0.43   0.51
+    ETH 80%         0.44         0.43        0.45         0.42         0.40         0.39        0.42         0.33   0.45
+    RTH 70%         0.57         0.57        0.56         0.55         0.56         0.53        0.56         0.47   0.55
+    RTH 80%         0.50         0.50        0.50         0.48         0.48         0.46        0.49         0.41   0.50
+GC  ETH 70%         0.35         0.33        0.38         0.30         0.30         0.27        0.35         0.21   0.39
+    ETH 80%         0.33         0.29        0.36         0.26         0.24         0.20        0.32         0.15   0.37
+    RTH 70%         0.51         0.49        0.53         0.48         0.49         0.46        0.52         0.40   0.50
+    RTH 80%         0.44         0.42        0.45         0.39         0.40         0.37        0.44         0.31   0.44
+NQ  ETH 70%         0.50         0.49        0.51         0.45         0.47         0.42        0.48         0.38   0.50
+    ETH 80%         0.44         0.43        0.46         0.38         0.39         0.36        0.42         0.30   0.45
+    RTH 70%         0.57         0.56        0.57         0.52         0.55         0.49        0.55         0.43   0.56
+    RTH 80%         0.49         0.48        0.51         0.44         0.45         0.41        0.48         0.36   0.50
