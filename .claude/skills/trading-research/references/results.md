@@ -95,6 +95,8 @@ Score = £ a year per £1,000 of worst drawdown. Train 2006–14 / test 2015–2
 | Fibs as confluence | No improvement | Same |
 | Chart Champions: Monday range deviation, naked POCs, order-flow delta, funding extremes (QQQ and BTC, daily to 5m) | None beat chance after costs; naked POCs are revisited less than control levels | Same |
 
+| Market Profile / TPO (3 Dec 2026, `FINDINGS_2026-12-03_market_profile.md`): 80% rule (1 and 2 periods), inside-value rotation VAL/VAH → POC, acceptance outside value; 2013–19 and 2020–26 | 80% rule loses 6/7 years in 2013–19, t ≈ 1 after; far side reached 46–59% not 80%; random entries did better. Rotation loses every year | Same rules not applicable |
+
 Don't re-run these hoping for a different answer.
 
 ## 6. BTC microstructure and execution (`execution/FINDINGS_2026-11-30_*.md`)

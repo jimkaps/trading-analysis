@@ -1,0 +1,20 @@
+== bin 0.00025
+                       rule  period  trades  far_side_hit     pts  rand_pts      t    usd_yr yrs_pos
+    S1 80% rule (2 periods) 2013-19     307         0.440  -3.203     2.483 -2.523  -280.947     1/7
+    S1 80% rule (2 periods) 2020-26     315         0.505  -0.721    19.984 -0.155   -64.887     3/7
+    S1b 80% rule (1 period) 2013-19     451         0.563  -1.620     2.127 -1.607  -208.759     0/7
+    S1b 80% rule (1 period) 2020-26     473         0.560   4.219    15.943  0.952   570.176     6/7
+   S2 inside-value rotation 2013-19     448         0.502  -4.638    -2.691 -6.257  -593.704     0/7
+   S2 inside-value rotation 2020-26     453         0.554 -13.696    -6.754 -4.057 -1772.608     0/7
+S3 acceptance outside value 2013-19    1135           NaN  -1.471    -2.356 -1.561  -476.880     1/7
+S3 acceptance outside value 2020-26    1221           NaN   0.771    -4.667  0.212   268.869     5/7
+== bin 0.001
+                       rule  period  trades  far_side_hit     pts  rand_pts      t    usd_yr yrs_pos
+    S1 80% rule (2 periods) 2013-19     366         0.473  -2.884     2.261 -2.622  -301.557     0/7
+    S1 80% rule (2 periods) 2020-26     354         0.511  -1.705    17.286 -0.416  -172.440     3/7
+    S1b 80% rule (1 period) 2013-19     500         0.518  -1.329     2.155 -1.396  -189.873     0/7
+    S1b 80% rule (1 period) 2020-26     513         0.561   2.970    15.710  0.722   435.288     5/7
+   S2 inside-value rotation 2013-19     504         0.524  -4.047    -2.724 -5.667  -582.818     0/7
+   S2 inside-value rotation 2020-26     511         0.523 -15.233    -4.688 -4.776 -2223.956     0/7
+S3 acceptance outside value 2013-19    1046           NaN  -1.303    -2.485 -1.310  -389.493     1/7
+S3 acceptance outside value 2020-26    1166           NaN   0.293    -4.918  0.079    97.767     5/7
