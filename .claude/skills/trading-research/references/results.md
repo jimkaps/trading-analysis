@@ -133,6 +133,13 @@ Every coin is weaker than BTC. The coins crash together (monthly correlation wit
 strategy 0.06–0.43), so an 11-coin basket scaled to BTC's drawdown made 10.5%/yr vs 11.5%
 for BTC alone. Rejected.
 
+**Re-run 3 Dec 2026 on 31 coins** (`FINDINGS_2026-12-03_altcoins.md`, `altcoins/`; Binance perps
+2020–26, 15-min bars, fees + slippage + funding; SFP+VOL and BB60, unchanged rules). Coins picked on
+2020–22 did no better than BTC alone on 2023–26 (SFP+VOL 0.033R vs 0.042R; BB60 ETH 0.097R vs BTC
+0.109R); all coins together made about zero. BTC-trend filter on alts: worse. BB60 on coins listed
+2023–25 (PEPE, WIF, HYPE, TIA, SEI, ARB) made +0.16R (t 2.5), but the same idea on coins listed
+2020–22 made −0.05R: seen after the fact, rejected (paper forward test at most). Don't re-run alts.
+
 ## 8. Polymarket 15-minute BTC up/down markets (30 Nov – 1 Dec 2026)
 
 - **The "pair ladder" from a social-media post** (buy one side, then the other, to lock a
