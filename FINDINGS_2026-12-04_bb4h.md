@@ -206,4 +206,4 @@ Scaling (risk per long trade; shorts get half; compounding, marked to market):
   (2021, 2022) are normal and no parameter choice removed them without curve-fitting.
 - The half-size-shorts rule was found after looking at per-direction results over the whole period; it helps in both
   halves, but treat it as likely, not proven.
-- Chart: `research_2026-12_orderflow_bb4h/smooth_curves_1000.png`.
+- Charts: `research_2026-12_orderflow_bb4h/smooth_curves_1000.png` (before vs half-size shorts) and `smooth_risk_levels_1000.png` (each risk level; 0.75% suggested for a $1,000 account wanting a smooth curve).
