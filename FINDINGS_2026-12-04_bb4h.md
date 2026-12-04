@@ -138,3 +138,23 @@ can't be merged) plus BB-B. $1,000, 1% risk per trade, compounding, Binance perp
 - Caveat: the rebuild is an approximation (108 trades/yr vs 75 in the TradingView export). The real bot's SFP leg
   may differ. Next step: export the TradingView "BTC 4h SFP+VOL" trade list **with signal names** (SFP / VOL) and
   check the SFP leg on its own; if it is flat there too, BB-B + VOL is the better pair.
+
+## BB-B + VOL without SFP, $1,000 (`bbvol.py`)
+
+Rebuilt VOL (no SFP) and BB-B, 1% risk per trade, compounding, Binance perp. **SFP was dropped after seeing the merge
+results, so treat this as a hypothesis to confirm with the TradingView trade list split by signal.**
+
+| | Sep 2020 – Oct 2026: end | Per year | Worst DD | Dec 2022 – Oct 2026: end | Per year | Worst DD |
+|---|---|---|---|---|---|---|
+| VOL alone | $1,522 | 7.0% | 6.0% | $1,534 | 11.6% | 5.5% |
+| BB-B alone | $3,812 | 24.2% | 10.7% | $2,746 | 29.7% | 10.7% |
+| **BB-B + VOL, one account** | **$5,800** | **33.0%** | **13.8%** | **$4,212** | **44.8%** | **13.8%** |
+| BB-B + VOL, $500 / $500 | $2,522 | 16.2% | 7.1% | $2,138 | 21.6% | 7.1% |
+| BB-B + SFP + VOL, one account (rebuilt) | $5,197 | 30.6% | 19.4% | $3,424 | 37.2% | 19.4% |
+
+- BB-B + VOL by year (one account): 2020 +$210 · 2021 +$58 · 2022 +$125 · 2023 +$1,807 · 2024 +$824 · **2025 +$257** ·
+  2026 +$1,520. Positive every year; with SFP, 2025 was −$254.
+- VOL: 231 trades, +0.19R; lost in 2021 (−0.22R), positive every other year.
+- Daily-return correlation BB-B vs VOL ≈ 0.00 (weekly +0.13), but 156 of 231 VOL trades overlap a BB-B trade, almost
+  all in the same direction: when both are open the account carries ~2% risk on one direction.
+- Chart: `research_2026-12_orderflow_bb4h/bbvol_curves_1000.png`.
