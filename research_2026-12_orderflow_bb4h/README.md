@@ -34,4 +34,4 @@ python fetch_fp.py DATA/fp    # Binance spot 1s klines -> hourly footprints (5 b
 | `smooth_grid.py`, `smooth_pick.py` | Smooth-curve search: 450 BB × 288 VOL settings (trade lists), plateau picks, 648 combinations, in vs out of sample |
 | `smooth_ens.py`, `smooth_risk.py`, `smooth_final.py`, `smooth_scale_chart.py` | Ensembles, risk rules (overlap cap, vol target, drawdown brake, short size), marked to market; scaling table and chart; curves by risk level |
 
-Results: `results/*.csv` (`bbopt_spot.csv` is the full grid), `equity_curves_1000.png` / `.csv`.
+Results: `results/*.csv` (`bbopt_spot.csv` is the full grid; `smooth_*_settings.csv`, `smooth_combos.csv` the smooth-curve search), `equity_curves_1000.png` / `.csv`.

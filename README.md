@@ -15,6 +15,7 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 
 | Document | What it covers |
 |---|---|
+| [HANDOFF_2026-12-04.md](HANDOFF_2026-12-04.md) | **Latest state (4 Dec 2026):** BTC research conclusions, the suggested BB-B + VOL setup for $1,000, open items |
 | [STRATEGIES.md](STRATEGIES.md) | The three strategies in use, how each one alerts, and what was retired |
 | [FINDINGS_2026-11-24.md](FINDINGS_2026-11-24.md) | TradingView script check and fixes, ORB vs IBS, app IBS vs TradingView IBS, ORB combo vs E, combined P&L, Lucid |
 | [FINDINGS_2026-11-30_user_orb.md](FINDINGS_2026-11-30_user_orb.md) | The user's own London ORB (07:30–08:15, 411 SL / 205 TP) vs preset E, 432 blends (none beats E), and ORB on BTC at every hour (all lose) |
