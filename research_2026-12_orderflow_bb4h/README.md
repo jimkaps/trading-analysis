@@ -31,5 +31,7 @@ python fetch_fp.py DATA/fp    # Binance spot 1s klines -> hourly footprints (5 b
 | `combo1k.py`, `curves.py` | $1,000 account, compounding, each alone / together; the equity-curve chart |
 | `merge.py`, `merge_check.py` | SFP+VOL and BB-B merged into one strategy (one position, reversal, confluence filters) |
 | `bbvol.py` | BB-B + VOL without SFP on $1,000, and its equity-curve chart |
+| `smooth_grid.py`, `smooth_pick.py` | Smooth-curve search: 450 BB × 288 VOL settings (trade lists), plateau picks, 648 combinations, in vs out of sample |
+| `smooth_ens.py`, `smooth_risk.py`, `smooth_final.py` | Ensembles, risk rules (overlap cap, vol target, drawdown brake, short size), marked to market; scaling table and chart |
 
 Results: `results/*.csv` (`bbopt_spot.csv` is the full grid), `equity_curves_1000.png` / `.csv`.

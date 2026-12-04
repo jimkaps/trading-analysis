@@ -84,6 +84,7 @@ Score = £ a year per £1,000 of worst drawdown. Train 2006–14 / test 2015–2
 | Market-structure filters (HH/HL, BOS, squeeze) | No consistent help | Rejected |
 | BB Breakout on Bybit BTC (the user's old alerts), with 0.06% fees | PF 1.06–1.07; DD ≈ the whole gain | Retired |
 | BB breakout grid, 11,520 settings (30m–4h, length 10–50, 2–3.5σ, stop 1–3 ATR, mid-band vs chandelier, EMA200, limit entry), 2018–21 → 2022–26 (`FINDINGS_2026-12-04_bb4h.md`) | 4h + mid-band exit + EMA200 is a broad plateau; plateau picks ranked 82–100th percentile out of sample; walk-forward 99R / DD 10.8R vs BB60 123R / DD ~27R | **BB-B (4h, 30, 2.5σ, 1.5 ATR, EMA200, limit) = candidate**: smoother, not more profitable |
+| BB-B + VOL smooth-curve search: 450 BB × 288 VOL settings, 648 combos, ensembles, risk rules, Sep 2020–Jun 2023 → Jul 2023–Oct 2026, marked to market (`FINDINGS_2026-12-04_bb4h.md`) | Smoothness picks don't hold (rank corr −0.16 / +0.08 / −0.10); ensembles, overlap cap, vol target, DD brake no better; shorts at half size: Sharpe 1.33 → 1.48 out, DD 17.7% → 14.4% | **Keep settings; shorts half size**; scale by risk per trade (DD ≈ 14% per 1%) |
 | BB60 entries: limit 0.1% for 15 min then market | R +0.19 → +0.20 (in), +0.16 → +0.22 (out) | Small gain; order-flow entries no better |
 
 ## 5. Chart-pattern and course methods (kernel repo `research/FINDINGS_2026-11.md`, `FINDINGS_2026-11_chart_champions.md`)

@@ -158,3 +158,52 @@ results, so treat this as a hypothesis to confirm with the TradingView trade lis
 - Daily-return correlation BB-B vs VOL ≈ 0.00 (weekly +0.13), but 156 of 231 VOL trades overlap a BB-B trade, almost
   all in the same direction: when both are open the account carries ~2% risk on one direction.
 - Chart: `research_2026-12_orderflow_bb4h/bbvol_curves_1000.png`.
+
+## Optimising BB-B + VOL for a smooth, scalable curve (`smooth_grid.py` → `smooth_final.py`)
+
+Goal: settings for both legs (and the risk split) that give the smoothest combined curve. Settings judged on
+Sep 2020 – Jun 2023, checked on Jul 2023 – Oct 2026. Smoothness = Sharpe of daily account returns, plus Ulcer index,
+R² of log equity, % positive months. From step 3 on, open trades are **marked to market daily** (this raises the
+worst drawdown of BB-B + VOL from 13.8% to 17.7%; earlier tables counted P&L only at exit).
+
+1. **Picking the smoothest single settings is curve-fitting.** 450 BB and 288 VOL settings
+   (2h/4h, length/width/trend/stop; volume multiple/body/trend/trail). Rank correlation of Sharpe in vs out of sample:
+   BB −0.16, VOL +0.08. The top-10 plateau picks of each landed at the **27th percentile** out of sample.
+   648 BB × VOL × risk-split combinations: rank correlation −0.10. The best in-sample combination (Sharpe 2.2) fell to
+   0.3–0.9 out of sample; the existing pair (BB-B 4h 30/2.5/EMA200/1.5 ATR + VOL 2×/0.8/EMA50-200/2.5 ATR) kept 1.33.
+2. **Averaging neighbouring settings (ensembles)** smooths in-sample (BB core 36 settings: DD 6.6% vs 9.9%) but was
+   not better out of sample (Sharpe 1.03 vs 1.14; wide 300-setting ensemble 0.73). Worth it only as insurance.
+3. **Risk rules on the existing pair:** halving a trade that stacks on the other leg's same-direction trade cut return
+   and drawdown together (Sharpe out 1.33 → 1.25). Volatility targeting: mixed (30-day worse drawdown, 90-day ≈ same).
+   Drawdown brakes (half size below −5% / −10%) hurt in both periods.
+4. **Shorts at half size helped in both periods.** Shorts carry almost no edge (BB-B +0.08R, VOL +0.04R; longs +1.25R
+   and +0.34R) but paid in the 2022 bear (BB-B +10R), so they are kept small as a hedge, not removed.
+
+| BB-B + VOL, marked to market | Sharpe in | Sharpe out | DD in | DD out | Per yr out |
+|---|---|---|---|---|---|
+| Shorts full size (before) | 1.44 | 1.33 | 12.2% | 17.7% | 36.3% |
+| **Shorts half size** | **1.52** | **1.48** | **8.9%** | **14.4%** | **36.9%** |
+| No shorts | 1.48 | 1.54 | 11.4% | 11.3% | 36.8% |
+
+**Recommended:** keep both legs' current settings; risk 1 unit on longs and ½ unit on shorts. Sep 2020 – Oct 2026, $1,000:
+$5,822 (33.1%/yr, worst DD 14.4%, worst month −4.5%, worst quarter −5.3%; by year +28% · −1% · +3% · +129% · +33% · +10% · +34%).
+Before: $6,011 (33.8%/yr, DD 17.7%, worst month −6.2%).
+
+Scaling (risk per long trade; shorts get half; compounding, marked to market):
+
+| Risk per trade | $1,000 → | Per year | Worst DD | Worst month |
+|---|---|---|---|---|
+| 0.5% | $2,488 | 15.9% | 7.3% | −2.3% |
+| 0.75% | $3,835 | 24.4% | 10.9% | −3.4% |
+| 1.0% | $5,822 | 33.1% | 14.4% | −4.5% |
+| 1.25% | $8,713 | 42.1% | 17.8% | −5.6% |
+| 1.5% | $12,857 | 51.3% | 21.1% | −6.6% |
+| 2.0% | $26,877 | 70.5% | 27.6% | −8.8% |
+
+- Drawdown scales roughly linearly with risk: pick the risk from the drawdown you can sit through, and expect live
+  drawdowns worse than the backtest's (plan for ~1.5×).
+- The curve is a trend-follower's: only ~54% of months are up, and 2023 alone made most of the money. Flat years
+  (2021, 2022) are normal and no parameter choice removed them without curve-fitting.
+- The half-size-shorts rule was found after looking at per-direction results over the whole period; it helps in both
+  halves, but treat it as likely, not proven.
+- Chart: `research_2026-12_orderflow_bb4h/smooth_curves_1000.png`.

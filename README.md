@@ -62,6 +62,10 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
    on 2018–21 by plateau score; out-of-sample 2022–26 MAR 1.8 vs 0.8 for BB60. With SFP+VOL on $1,000 (compounding,
    Dec 2022 – Oct 2026): $4,893 end, worst drawdown 13.9%, correlation +0.07. Walk-forward: smoother than BB60, not
    more profitable. Candidate for a small forward test.
+11. **BB-B + VOL for a smooth, scalable curve** (4 Dec 2026): re-optimising either leg for smoothness is curve-fitting
+   (in- vs out-of-sample rank correlation −0.16 / +0.08; picks at the 27th percentile). Keep current settings; **shorts at
+   half size** improved Sharpe and drawdown in both periods. $1,000 → $5,822 (33%/yr, worst DD 14.4% marked to market),
+   drawdown scales ~linearly with risk per trade (0.5% → 7%, 1.5% → 21%).
 
 ## TradingView scripts
 
