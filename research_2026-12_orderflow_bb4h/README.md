@@ -29,5 +29,6 @@ python fetch_fp.py DATA/fp    # Binance spot 1s klines -> hourly footprints (5 b
 | `bbana.py`, `bbcheck.py` | Plateau selection, out-of-sample ranks, parameter effects, walk-forward, neighbourhood maps |
 | `bbperp.py`, `combo.py` | Candidates on perp data; combined with the TradingView SFP+VOL export (`../sfp_vol_trades.csv`) |
 | `combo1k.py`, `curves.py` | $1,000 account, compounding, each alone / together; the equity-curve chart |
+| `merge.py`, `merge_check.py` | SFP+VOL and BB-B merged into one strategy (one position, reversal, confluence filters) |
 
 Results: `results/*.csv` (`bbopt_spot.csv` is the full grid), `equity_curves_1000.png` / `.csv`.

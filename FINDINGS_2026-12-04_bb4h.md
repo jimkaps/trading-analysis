@@ -112,3 +112,29 @@ hedge mode**. Combined notional averages 0.6× equity, 99th percentile 2.75×.
 2. Forward-test on a separate Phemex sub-account / hedge mode at 0.5% risk next to SFP+VOL; log every fill.
 3. Review after 6 months or 20+ trades: in line → 1% risk; negative over 6 months → stop; flat → give it longer
    (gains come in bursts).
+
+## Merging SFP+VOL and BB-B into ONE strategy (`merge.py`, `merge_check.py`)
+
+Rebuilt SFP and VOL (`execution/strategies.py` rules; the TradingView export has no entry times or sides, so it
+can't be merged) plus BB-B. $1,000, 1% risk per trade, compounding, Binance perp, Sep 2020 – Oct 2026.
+
+| Variant | Trades | Avg R | End | Per year | Worst DD | Return ÷ DD |
+|---|---|---|---|---|---|---|
+| 1. Side by side (two positions) | 781 | +0.24 | $5,197 | 30.7% | 19.4% | 1.58 |
+| SFP+VOL alone (rebuilt) | 564 | +0.06 | $1,364 | 5.2% | 17.7% | 0.29 |
+| BB-B alone | 217 | +0.70 | $3,812 | 24.2% | 10.7% | 2.27 |
+| 2. One position, first signal wins | 591 | +0.21 | $2,862 | 18.6% | 28.1% | 0.66 |
+| 3. One position, opposite signal reverses | 665 | +0.11 | $1,948 | 11.4% | 26.9% | 0.43 |
+| 4a. Side by side, BB-B only if EMA50/200 agrees | 719 | +0.20 | $3,617 | 23.2% | 18.1% | 1.28 |
+| 4b. Side by side, SFP/VOL only on BB-B's side of the 4h mid band | 449 | +0.44 | $5,836 | 33.1% | 13.8% | 2.39 |
+| 4c. One position, both filters | 257 | +0.29 | $1,989 | 11.8% | 11.5% | 1.03 |
+| 4d. One position, only if the other fired the same way in the last 24 h | 128 | +0.53 | $1,887 | 10.9% | 7.0% | 1.56 |
+
+- **Merging into one position is worse.** Frequent, weak SFP signals take the slot and block BB-B (100 BB-B trades
+  instead of 217); reversing on opposite signals is worse still.
+- **4b is really "drop the SFP leg".** SFP longs come after a sweep of the low, so price is almost always below the
+  mid band: the filter removed 377 of 398 SFP trades and kept 218 of 231 VOL trades. The skipped signals averaged
+  −0.006R (negative every year 2022–26). The rebuilt SFP leg averaged +0.01R and lost in 2024–26; VOL made +0.19R.
+- Caveat: the rebuild is an approximation (108 trades/yr vs 75 in the TradingView export). The real bot's SFP leg
+  may differ. Next step: export the TradingView "BTC 4h SFP+VOL" trade list **with signal names** (SFP / VOL) and
+  check the SFP leg on its own; if it is flat there too, BB-B + VOL is the better pair.
