@@ -141,6 +141,13 @@ case the user has changed something since this was written.
   - Size it at $1–2k a trade. Stop after about 30 fills averaging under +10 bp.
 - **QQQ opening-30-min fake-breakout fade:** +0.046% a trade net on only 53 trades (60 days
   of 5-min data). The 2-year hourly version lost. Paper only.
+- **BTC BB-B 4h breakout (4 Dec 2026, `FINDINGS_2026-12-04_bb4h.md`):**
+  - The rule: 4h Bollinger(30, 2.5); first close outside the band, only with the 4h EMA200 trend; post-only limit
+    0.1% better for 15 min, then market; stop 1.5 × ATR14(4h) trailed to the middle band; 100-bar time exit.
+  - About 35 trades a year. Perp, Dec 2022 – Oct 2026, $100 risk: $3,010/yr, DD −$1,113, correlation +0.07 with SFP+VOL.
+  - $1,000 with SFP+VOL, compounding: $4,893 (50%/yr, DD 13.9%) at full size each; $2,309 (DD 7.2%) at $500/$500.
+  - Weak spots: 2023 ≈ half the profit, 2025 flat/negative, one trade +31% of the account. No Pine script yet.
+  - Suggested: separate sub-account or hedge mode at 0.5% risk; review after 6 months or 20+ trades.
 - **SFP 5 bp pull-back filter:** take SFP signals only after a 5 bp pull-back within 5
   minutes. It added about +0.2% a trade in both periods of the rebuild. Test it on the real
   Pine script before using it.

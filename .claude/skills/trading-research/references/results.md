@@ -1,4 +1,4 @@
-# Everything tested so far (to 1 Dec 2026)
+# Everything tested so far (to 4 Dec 2026)
 
 Read this before proposing or testing an idea. Costs are included unless a line says
 "gross". "R" = profit as a multiple of the amount risked; "t" = t-statistic (about 2 or more
@@ -83,6 +83,8 @@ Score = £ a year per £1,000 of worst drawdown. Train 2006–14 / test 2015–2
 | **BTC 60-min BB(20, 3) breakout, 1.5 ATR stop trailing to the middle band, 50-bar time stop** | +0.30%/trade 2020–26 (≈ $16k/yr on a $50k position, DD $16.6k); passed 2017–19 at +0.79%; all 432 nearby settings profitable | Real but decayed: 1.8% (2017) → 0.1%/trade (2026); same trend bet as SFP+VOL |
 | Market-structure filters (HH/HL, BOS, squeeze) | No consistent help | Rejected |
 | BB Breakout on Bybit BTC (the user's old alerts), with 0.06% fees | PF 1.06–1.07; DD ≈ the whole gain | Retired |
+| BB breakout grid, 11,520 settings (30m–4h, length 10–50, 2–3.5σ, stop 1–3 ATR, mid-band vs chandelier, EMA200, limit entry), 2018–21 → 2022–26 (`FINDINGS_2026-12-04_bb4h.md`) | 4h + mid-band exit + EMA200 is a broad plateau; plateau picks ranked 82–100th percentile out of sample; walk-forward 99R / DD 10.8R vs BB60 123R / DD ~27R | **BB-B (4h, 30, 2.5σ, 1.5 ATR, EMA200, limit) = candidate**: smoother, not more profitable |
+| BB60 entries: limit 0.1% for 15 min then market | R +0.19 → +0.20 (in), +0.16 → +0.22 (out) | Small gain; order-flow entries no better |
 
 ## 5. Chart-pattern and course methods (kernel repo `research/FINDINGS_2026-11.md`, `FINDINGS_2026-11_chart_champions.md`)
 
@@ -112,6 +114,11 @@ Don't re-run these hoping for a different answer.
 | Phemex vs Binance gaps / lag | Below costs; no lag at retail speed |
 | Wick catcher (resting buy 1–2% below) | The one survivor; see `strategies.md` |
 | Selling up-spikes | Loses |
+| Liquidity grabs (prior bar/day, 5–50-bar extremes), NQ daily/1h/4h and BTC 1h/4h (`FINDINGS_2026-12-03_liquidity_orderflow.md`) | All lose after costs; NQ PDH/PDL raids worse than random; NQ 4h grab t 2.2 in-sample → negative |
+| Grabs + 8 confluence filters and pairs (~1,100) | BTC 4h 50-bar grab + EMA200 +0.38%/trade at equal size but **flat at 1% risk** (profit only from wide wicks); duplicates SFP |
+| Bare SFP proxy (20-bar grab + EMA50/200) at 1% risk, 2018–26 | −35%, DD 36%: the live bot's edge must come from its other rules |
+| Order flow: grab + delta/absorption/CVD filters; CVD divergence; absorption/exhaustion bars; footprint stacked imbalances; prior-day volume profile; open interest; book depth | None beats costs out of sample; CVD and OI drops help a little (best ≈ +1.7–3%/yr at 1% risk); absorption curve-fits; footprint/profile levels no better than random |
+| Order flow for entry timing (BB60, SFP, VOL, grabs) | ±0.01–0.05R; skipping unconfirmed trades loses; a plain limit order does as well |
 
 ## 7. Other coins (1 Dec 2026, rebuild of SFP+VOL, 0.06% fee a side)
 
