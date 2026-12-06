@@ -111,3 +111,27 @@ convincing in both.**
 - **Not tested here (needs intraday data):** a daytime strategy that is flat before 15:50 New York
   never competes with IBS for the money. The only candidate from earlier work is ORB E on gold
   (+$31.5k on ≈1.3 MGC 2020–26, 4 of 7 years, correlation 0.05 with NQ), never checked on older data.
+
+## Part 3: day-trading strategies on days with no IBS position (no ORB)
+
+A day strategy trades on day t only if IBS did not hold overnight into day t (3,020 of 3,655 sessions)
+and is flat by 15:50 New York, when IBS decides. Four published or common rules not tested before,
+fixed before running (`research_2026-12_cfd_capital/day_strategies.py`). Data: Dukascopy Nasdaq-100
+1-minute, Dec 2012 – 4 Dec 2026. Costs: 0.02% a round trip (+0.01% on stop exits), 0.5% FX on P&L.
+Stress: 0.04% a round trip. 1x position (£10k per £10k account). Output in `results/day_strategies*.txt`.
+
+**Verdict: none works. Three lose in both periods; the fourth (noise-band momentum) made money only
+in 2020–26 and disappears with slightly higher costs.**
+
+| Strategy (IBS-free days) | Trades/yr | Net/trade 2013–19 (t) | Net/trade 2020–26 (t) | £/yr per £10k 2020–26 | Worst DD 2020–26 | Verdict |
+|---|---|---|---|---|---|---|
+| D1 Intraday momentum (Gao et al.): direction of prev close → 10:00, trade 15:30–15:50 | 215 | −0.021% (−5.2) | −0.026% (−4.6) | −£565 | −£3,944 | No gross edge (−0.0002%); costs make it lose every year |
+| D2 Noise-band momentum (Zarattini, Aziz, Barbon): break of the 14-day normal-move band, VWAP stop | 128 | +0.002% (0.1) | +0.043% (1.9) | +£545 | −£1,534 | Recent regime only; at 0.04% cost: −0.033% / +0.010% |
+| D3 Gap fade 0.3–1.5%, target prev close, 1:1 stop | 95–114 | −0.022% (−1.0) | −0.022% (−0.9) | −£248 | −£2,519 | Loses; random direction does as well |
+| D4 Afternoon washout: down > 0.75% and near the low at 14:00, buy, exit 15:50 | 8–14 | +0.029% (0.3) | −0.123% (−2.3) | −£173 | −£1,373 | Loses |
+
+- D2 is a breakout rule, so it has the same weakness as ORB E: it worked in 2020–26 and not in 2013–19
+  (2015 −£746, 2016 −£515, 2019 −£815 per £10k). It also needs a check every 30 minutes from 15:00 to
+  20:30 UK time.
+- Together with the earlier intraday work (fades, Bollinger, ICT, The Strat, Market Profile, VWAP, 70–80k
+  combinations), no rule-based day trade on the Nasdaq-100 has beaten costs in both periods.

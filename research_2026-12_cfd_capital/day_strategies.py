@@ -86,7 +86,7 @@ move = (C.div(day_open, axis=0) - 1).abs()
 sigma = move.rolling(14).mean().shift(1)
 cumv = V.cumsum(axis=1)
 vwap = (C * V).cumsum(axis=1) / cumv.where(cumv > 0)
-vwap = vwap.fillna(C.expanding(axis=1).mean())
+vwap = vwap.fillna(C.T.expanding().mean().T)
 checks = list(range(T1000, T1530 + 1, 30))
 rows = []
 for d in C.index:
