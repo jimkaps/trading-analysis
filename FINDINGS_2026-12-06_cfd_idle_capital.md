@@ -135,3 +135,19 @@ in 2020–26 and disappears with slightly higher costs.**
   20:30 UK time.
 - Together with the earlier intraday work (fades, Bollinger, ICT, The Strat, Market Profile, VWAP, 70–80k
   combinations), no rule-based day trade on the Nasdaq-100 has beaten costs in both periods.
+
+### Reversed versions (trade the opposite)
+
+Reversing a rule flips its profit before costs but still pays the costs. Net per trade, IBS-free days,
+0.02% round trip, 2013–19 / 2020–26:
+
+| Rule | As is | Reversed |
+|---|---|---|
+| D1 intraday momentum | −0.021% / −0.026% | −0.020% / −0.015% |
+| D2 noise-band momentum | +0.002% / +0.043% | −0.075% / −0.113% |
+| D3 gap fade | −0.019% / −0.018% | −0.026% / −0.028% |
+| D4 afternoon washout | +0.029% / −0.123% | −0.074% / +0.078% (t 1.5) |
+
+No reversed rule makes money in both periods. The losing rules have a profit before costs near zero,
+so the opposite trade also loses the spread. Reversed D4 (short after an afternoon washout) made money
+only in 2020–26, on 14 trades a year, and lost in 2013–19.
