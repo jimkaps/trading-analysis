@@ -77,3 +77,37 @@ T3 alone 368 / 137, IBS QQQ 691 / 869.
   does, the cushion earns something anyway.
 - One test per option, no tuning, so no luck benchmark was needed; the per-index IBS edges were
   already shown to beat random entries.
+
+## Part 2: strategies that trade only on nights IBS is flat
+
+The user can't size IBS up, so the question became: is there a strategy that uses the same money
+only on the nights IBS is flat (about 85% of nights)? Seven rules were written down before running,
+with no tuning (`research_2026-12_cfd_capital/pause_fillers.py`, output in
+`results/pause_fillers.txt`). Each is 1x the account, QQQ IBS has priority, and a filler never holds
+on a night IBS does. Same Trading 212 CFD costs. Luck check: 1,000 random sets of IBS-flat QQQ nights
+with the same count.
+
+**Verdict: none of them works. No filler reached t = 2 in either period, and none was positive and
+convincing in both.**
+
+| Filler (only on IBS-flat nights) | Trades/yr | Net/trade 2001–14 (t) | Net/trade 2015–26 (t) | £/yr per £10k 2015–26 | Worst DD 2015–26 | Verdict |
+|---|---|---|---|---|---|---|
+| F1. IBS app rule on SPY, IWM or DIA | 24–27 | +0.03% (0.4) | +0.07% (0.9) | +£185 | −£1,866 | Too weak; lost £1,517 in 2024 |
+| F2. Overnight drift: buy QQQ at close, sell at next open | 160 | −0.02% (−1.0) | −0.02% (−0.9) | −£249 | −£4,421 | Loses after financing and spread |
+| F3. Turn of month: last day → 3rd trading day | 13 | +0.11% (0.6) | +0.21% (1.2) | +£267 | −£1,335 | Best of the set, still not significant; −£2,341 in 2002 |
+| F4. Hold QQQ while above its 200-day average | 20 | +0.03% (0.2) | +0.23% (1.3) | +£495 | −£2,272 | Trend bet; worked only after 2015, lost 2022 and 2026 |
+| F5. IBS app rule on gold, then long bonds | 38–48 | +0.02% (0.3) | +0.08% (1.6) | +£374 | −£1,489 | Nothing in 2001–14 |
+| F6. Short QQQ after a close at a 5-day high, IBS > 0.9 | 18–22 | +0.01% (0.1) | −0.07% (−1.0) | −£159 | −£3,318 | Loses |
+| F7. Hold QQQ the night before a US holiday | 8 | −0.19% (−0.9) | −0.09% (−0.7) | −£78 | −£2,080 | Loses |
+
+- Adding the best ones to IBS raises profit in 2015–26 but also the drawdown: IBS alone £1,044/yr,
+  drawdown −£1,161; with F3 £1,311 / −£1,503; with F5 £1,418 / −£1,736; with F4 £1,539 / −£2,141.
+  In 2001–14 F3 and F4 made the drawdown much worse (−£3,368 and −£2,860 vs −£2,071).
+- Turn of month and the 200-day filter had also been tried earlier as add-ons to IBS and failed
+  (`references/results.md`, section 2).
+- **Interest on cash:** Trading 212's help centre says CFD accounts are eligible for interest on
+  uninvested cash, paid into the account balance; the rate follows the central bank rate and is shown
+  in the app's "Interest on cash" section. That is the only risk-free return on the idle cash.
+- **Not tested here (needs intraday data):** a daytime strategy that is flat before 15:50 New York
+  never competes with IBS for the money. The only candidate from earlier work is ORB E on gold
+  (+$31.5k on ≈1.3 MGC 2020–26, 4 of 7 years, correlation 0.05 with NQ), never checked on older data.

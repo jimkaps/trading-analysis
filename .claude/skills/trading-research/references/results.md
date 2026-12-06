@@ -50,6 +50,7 @@ Robustness checks on E:
 | App rule with real 15:50 timing (1 Dec) | 0.32%/trade vs 0.39%, t = 3.4, 3 losing years | Still real, smaller |
 | Same, second check with ibs-trader (1 Dec, Nasdaq-100 1-min 2013–26) | 0.35%/trade, t = 3.9, £182/yr at £2k, DD −£180, 2026 only losing year; random entries 0.02% | Edge is real |
 | Idle CFD cash next to IBS (6 Dec, `FINDINGS_2026-12-06_cfd_idle_capital.md`): IBS on SPY/IWM/DIA too (split, shared, stacked), T3 as CFDs, buy & hold, 10-month trend | Score 2001–14 / 2015–26: IBS QQQ 525 / 899; 4-index split 536 / 942 (worse 2006–14); T3 CFDs + IBS 1,019 / 792 (2006–14 / 2015–26); others worse | Keep IBS alone; size it up instead |
+| 7 fillers on IBS-flat nights only (6 Dec): other-index IBS, overnight drift, turn of month, 200-day trend, gold/bond IBS, short after strong close, pre-holiday | None reached t = 2 in either period; best F3 turn of month t 0.6 / 1.2, F5 gold/bond IBS 0.3 / 1.6 | Rejected |
 | App rule vs textbook IBS (IBS<.2 → IBS>.8 / close>prev high), band rule, IBS<.2 next close, RSI(2)<10 alone, old app rule, at 15:50 (`FINDINGS_2026-12-01_ibs_methods.md`) | App: score 1,013 (£/yr per £1k DD); next best 688. Textbook won only on QQQ 2015–26 filled at the 16:00 close | Keep the app rule |
 | Improvements (vol sizing, exit at open, Friday entries, shorts, Bollinger, 3-down-day, turn of month, 200-day filter, VIX filters, looser thresholds) | None beat the rule in both 2001–14 and 2015–26 | Keep the rule |
 | SPY / IWM / DIA | +£183 / +£150 / +£111 a year at £2k (QQQ +£214) | Works on US indices |
