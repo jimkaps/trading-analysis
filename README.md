@@ -19,6 +19,7 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 | [FINDINGS_2026-11-24.md](FINDINGS_2026-11-24.md) | TradingView script check and fixes, ORB vs IBS, app IBS vs TradingView IBS, ORB combo vs E, combined P&L, Lucid |
 | [FINDINGS_2026-11-30_user_orb.md](FINDINGS_2026-11-30_user_orb.md) | The user's own London ORB (07:30–08:15, 411 SL / 205 TP) vs preset E, 432 blends (none beats E), and ORB on BTC at every hour (all lose) |
 | [FINDINGS_2026-11_patterns_ibs.md](FINDINGS_2026-11_patterns_ibs.md) | The Strat, Trader Kane, ICT, fibs and 80k-strategy searches on NQ and BTC (no edge), and IBS improvement tests (keep the app rule) |
+| [FINDINGS_2026-12-06_cross_market.md](FINDINGS_2026-12-06_cross_market.md) | Cross-market signals (13 markets → NQ, NQ ↔ BTC intraday, overnight and weekend): none works |
 | [FINDINGS_2026-12-06_remaining_ideas.md](FINDINGS_2026-12-06_remaining_ideas.md) | Stocks, FX, other commodities and selling volatility: nothing beats holding the market or IBS |
 | [FINDINGS_2026-12-06_new_ideas.md](FINDINGS_2026-12-06_new_ideas.md) | Five new ideas not tied to IBS (FOMC drift, VIX term structure, pairs, Halloween, gold sessions): none works |
 | [FINDINGS_2026-12-06_cfd_idle_capital.md](FINDINGS_2026-12-06_cfd_idle_capital.md) | Idle cash in the CFD account next to IBS: other indices, T3 as CFDs, buy & hold and trend filters don't beat IBS alone; trade IBS bigger instead (sizing table); 7 strategies for the nights IBS is flat and 4 day trades for IBS-free days all fail |
