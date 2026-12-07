@@ -23,6 +23,7 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 | [ibs-trader/](ibs-trader/README.md) | IBS bot for Trading 212 (the app rule; Invest/ISA API, manual CFD instructions, paper) and the 15:50 decision-time backtester |
 | [FINDINGS_orb_prop.md](FINDINGS_orb_prop.md) | NQ opening range breakout (presets A–E), everything tested on top of it, ES/BTC/gold, prop-firm and own-account simulations |
 | [FINDINGS_bollinger.md](FINDINGS_bollinger.md) | Bollinger Band scalps, confluence filters and breakouts on BTC, NQ, ES, gold; BTC 60-minute breakout stress test |
+| [FINDINGS_2026-12-07_adaptive.md](FINDINGS_2026-12-07_adaptive.md) | Can strategies re-tune themselves? Walk-forward, regime switching, equity-curve gates, vol-scaled size on BTC / QQQ IBS / NQ ORB (`adaptive/`): no method beat random selection; blending settings and BTC vol-scaling held up |
 | [ACTION_PLAN_2026-12-01.md](ACTION_PLAN_2026-12-01.md) | What to do differently after the execution research, in order |
 | [execution/](execution/README.md) | BTC execution and microstructure research on Binance/Phemex tick data: maker vs taker entries, 9 small-trade ideas, the wick catcher, and the maker-entry bot for Phemex |
 
