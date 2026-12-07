@@ -1,0 +1,173 @@
+
+######## 1 BTC 15m Bollinger fade  (81 sets, 530,436 trades)
+                                      n  per_trade  pct_per_yr    maxdd  sharpe yrs_pos  beats_random
+label                                                                                                
+static fair (best on warm-up)      6349     -0.105     -93.901  668.734  -2.868     0/8           NaN
+ensemble all sets                411593     -0.001     -83.979  595.246  -5.594     0/8           NaN
+WF 12 mean                         4659     -0.106     -70.307  496.868  -2.343     0/8         0.972
+WF 12 t                            2990     -0.137     -58.343  410.999  -2.024     0/8         0.996
+WF 24 mean                         5825     -0.112     -93.332  673.450  -3.072     1/8         0.692
+WF 24 t                            3143     -0.134     -60.213  438.858  -1.870     1/8         0.997
+WF 36 mean                         5288     -0.113     -85.059  597.961  -2.721     0/8         0.888
+WF 36 t                            3610     -0.107     -55.041  402.668  -1.669     1/8         1.000
+WF exp mean                        6177     -0.107     -94.151  661.582  -2.873     0/8         0.820
+WF exp t                           4237     -0.108     -65.394  478.686  -1.946     1/8         0.996
+regime-switch vol 24               4796     -0.158    -107.944  757.275  -3.629     0/8         0.235
+regime-switch vol exp              5621     -0.098     -79.003  555.743  -2.690     0/8         0.900
+ensemble + equity-curve gate 20   89544     -0.002     -19.470  138.043  -4.289     0/8           NaN
+ensemble + family gate 6m             0        NaN         NaN      NaN     NaN     NaN           NaN
+fair static + family gate 6m          0        NaN         NaN      NaN     NaN     NaN           NaN
+ensemble + family gate 12m            0        NaN         NaN      NaN     NaN     NaN           NaN
+fair static + family gate 12m         0        NaN         NaN      NaN     NaN     NaN           NaN
+random set each quarter: sharpe median -3.31, 5-95% -4.07 .. -2.51
+hindsight best set in test (20, 2.5, 3.0, 96): -0.093/trade; sets profitable in test 0/81
+
+######## 2 BTC 15m Bollinger breakout  (81 sets, 497,165 trades)
+                                      n  per_trade  pct_per_yr    maxdd  sharpe yrs_pos  beats_random
+label                                                                                                
+static fair (best on warm-up)      1509      0.160      34.064   38.587   0.907     7/8           NaN
+ensemble all sets                385759     -0.001     -51.670  369.593  -2.658     0/8           NaN
+WF 12 mean                         1704      0.134      32.639   36.781   0.878     6/8           1.0
+WF 12 t                            1882      0.067      18.103   46.702   0.516     3/8           1.0
+WF 24 mean                         1641      0.135      31.618   46.927   0.839     6/8           1.0
+WF 24 t                            1770      0.112      28.415   56.577   0.749     5/8           1.0
+WF 36 mean                         1539      0.152      33.394   39.090   0.887     7/8           1.0
+WF 36 t                            1571      0.144      32.446   39.090   0.863     7/8           1.0
+WF exp mean                        1493      0.164      34.911   38.587   0.920     7/8           1.0
+WF exp t                           1493      0.164      34.911   38.587   0.920     7/8           1.0
+regime-switch vol 24               1639      0.161      37.650   43.015   1.005     7/8           1.0
+regime-switch vol exp              1493      0.164      34.911   38.587   0.920     7/8           1.0
+ensemble + equity-curve gate 20  116322     -0.002     -25.627  182.022  -2.947     0/8           NaN
+ensemble + family gate 6m         13941     -0.001     -43.044   14.464  -0.401     0/2           NaN
+fair static + family gate 6m         58      0.476     112.055    9.778   0.389     1/2           NaN
+ensemble + family gate 12m         4616     -0.001     -44.722    8.138  -0.156     0/1           NaN
+fair static + family gate 12m        13      0.383      60.693    7.422   0.160     1/1           NaN
+random set each quarter: sharpe median -1.63, 5-95% -2.30 .. -0.95
+hindsight best set in test (100, 3.0, 3.0, 96): 0.160/trade; sets profitable in test 8/81
+
+######## 3 BTC ORB at every hour  (96 sets, 311,802 trades)
+                                      n  per_trade  pct_per_yr    maxdd  sharpe yrs_pos  beats_random
+label                                                                                                
+static fair (best on warm-up)      2544     -0.051     -18.194  202.009  -0.536     2/8           NaN
+ensemble all sets                241192     -0.001     -35.538  253.296  -3.865     0/8           NaN
+WF 12 mean                         2487     -0.132     -47.068  330.538  -1.492     0/8         0.162
+WF 12 t                            2484     -0.130     -46.183  324.347  -1.473     0/8         0.174
+WF 24 mean                         2483     -0.077     -27.234  228.120  -0.798     1/8         0.811
+WF 24 t                            2481     -0.074     -26.291  221.524  -0.769     1/8         0.834
+WF 36 mean                         2483     -0.056     -19.805  186.222  -0.621     2/8         0.905
+WF 36 t                            2482     -0.045     -15.857  180.402  -0.501     2/8         0.948
+WF exp mean                        2512     -0.060     -21.475  208.922  -0.613     3/8         0.909
+WF exp t                           2513     -0.051     -18.326  208.361  -0.522     3/8         0.944
+regime-switch vol 24               2485     -0.082     -28.973  222.213  -0.851     2/8         0.761
+regime-switch vol exp              2505     -0.046     -16.522  144.294  -0.500     1/8         0.948
+ensemble + equity-curve gate 20   86574     -0.001     -15.281  110.843  -3.301     0/8           NaN
+ensemble + family gate 6m             0        NaN         NaN      NaN     NaN     NaN           NaN
+fair static + family gate 6m          0        NaN         NaN      NaN     NaN     NaN           NaN
+ensemble + family gate 12m            0        NaN         NaN      NaN     NaN     NaN           NaN
+fair static + family gate 12m         0        NaN         NaN      NaN     NaN     NaN           NaN
+random set each quarter: sharpe median -1.11, 5-95% -1.72 .. -0.50
+hindsight best set in test (13, 120, 1.0): -0.029/trade; sets profitable in test 0/96
+
+######## 4 BTC daily IBS  (96 sets, 25,174 trades)
+                                     n  per_trade  pct_per_yr    maxdd  sharpe yrs_pos  beats_random
+label                                                                                               
+static fair (best on warm-up)      110      0.327       5.114   33.295   0.194     5/8           NaN
+ensemble all sets                20168      0.002       4.440   34.054   0.283     6/8           NaN
+WF 12 mean                         156     -0.182      -4.088   70.583  -0.144     5/8         0.111
+WF 12 t                            235     -0.191      -6.459   95.661  -0.197     5/8         0.075
+WF 24 mean                         150     -0.388      -8.396   95.799  -0.303     3/8         0.026
+WF 24 t                            230     -0.035      -1.164   93.060  -0.042     3/8         0.216
+WF 36 mean                         146     -0.077      -1.629   55.378  -0.062     3/8         0.191
+WF 36 t                            268     -0.010      -0.370   66.144  -0.015     4/8         0.247
+WF exp mean                        107     -0.409      -6.329  100.892  -0.234     3/8         0.062
+WF exp t                           273      0.151       5.895   51.614   0.232     5/8         0.583
+regime-switch vol 24               169      0.046       1.120   49.009   0.041     5/8         0.314
+regime-switch vol exp              124      0.175       3.137   47.644   0.118     5/8         0.422
+ensemble + equity-curve gate 20  10660     -0.001      -0.965   31.105  -0.097     5/8           NaN
+ensemble + family gate 6m        10765     -0.000      -0.207   30.236  -0.017     2/8           NaN
+fair static + family gate 6m        57     -0.259      -2.134   30.657  -0.114     3/8           NaN
+ensemble + family gate 12m       11896     -0.002      -4.117   64.197  -0.291     5/8           NaN
+fair static + family gate 12m       67     -0.535      -5.555   57.753  -0.226     3/7           NaN
+random set each quarter: sharpe median 0.17, 5-95% -0.26 .. 0.65
+hindsight best set in test (0.15, 30, 'all', 'prevhigh'): 0.716/trade; sets profitable in test 73/96
+
+######## 5 NQ 15m Bollinger fade  (81 sets, 668,034 trades)
+                                      n  per_trade  pct_per_yr    maxdd  sharpe yrs_pos  beats_random
+label                                                                                                
+static fair (best on warm-up)      4144     -0.017      -7.236   74.520  -0.985    1/10           NaN
+ensemble all sets                487960     -0.000     -12.327  122.937  -2.018    0/10           NaN
+WF 12 mean                         5149     -0.021     -10.908  120.011  -1.147    2/10         0.676
+WF 12 t                            4184     -0.020      -8.659   94.404  -0.887    2/10         0.939
+WF 24 mean                         4777     -0.028     -13.736  141.974  -1.537    1/10         0.192
+WF 24 t                            3994     -0.033     -13.341  136.321  -1.403    1/10         0.322
+WF 36 mean                         5072     -0.024     -12.586  124.962  -1.251    2/10         0.535
+WF 36 t                            3749     -0.025      -9.752   98.661  -0.958    4/10         0.891
+WF exp mean                        5012     -0.022     -11.460  114.820  -1.338    1/10         0.421
+WF exp t                           3476     -0.030     -10.665  119.906  -1.010    4/10         0.841
+regime-switch vol 24               5250     -0.023     -12.619  129.323  -1.410    0/10         0.310
+regime-switch vol exp              5430     -0.023     -13.009  137.171  -1.514    1/10         0.205
+ensemble + equity-curve gate 20  168718     -0.000      -3.769   37.423  -1.178    1/10           NaN
+ensemble + family gate 6m         58832     -0.000      -2.729   19.881  -0.843     0/4           NaN
+fair static + family gate 6m        476     -0.028      -2.002   17.842  -0.569     0/4           NaN
+ensemble + family gate 12m         8628     -0.000      -0.628    3.705  -0.362     0/2           NaN
+fair static + family gate 12m        70     -0.025      -0.384    3.955  -0.159     0/2           NaN
+random set each quarter: sharpe median -1.28, 5-95% -1.74 .. -0.86
+hindsight best set in test (100, 2.5, 1.0, 96): -0.012/trade; sets profitable in test 0/81
+
+######## 6 NQ New York ORB ($ per MNQ)  (54 sets, 184,953 trades)
+                                      n  per_trade  pct_per_yr     maxdd  sharpe yrs_pos  beats_random
+label                                                                                                 
+static fair (best on warm-up)      2543      6.744    1731.464  7070.905   0.474    7/10           NaN
+ensemble all sets                136689      0.039     535.883  4606.667   0.290    5/10           NaN
+WF 12 mean                         2503      1.366     351.160  9698.083   0.086    5/10         0.435
+WF 12 t                            2487      0.873     222.927  7389.210   0.069    5/10         0.405
+WF 24 mean                         2498      5.096    1307.163  6795.929   0.321    5/10         0.761
+WF 24 t                            2491      3.901     997.859  6990.614   0.278    6/10         0.697
+WF 36 mean                         2502      6.914    1776.250  8312.191   0.446    7/10         0.904
+WF 36 t                            2502      4.178    1073.383  8506.875   0.291    7/10         0.721
+WF exp mean                        2504      1.992     512.110  9341.413   0.124    4/10         0.495
+WF exp t                           2503      1.413     363.151  9177.850   0.095    5/10         0.455
+regime-switch vol 24               2498      6.889    1766.965  8927.070   0.439    6/10         0.899
+regime-switch vol exp              2494      4.819    1234.150  7532.389   0.316    7/10         0.755
+ensemble + equity-curve gate 20   67544      0.004      26.541  3291.108   0.024    5/10           NaN
+ensemble + family gate 6m         67752      0.088     703.038  2420.282   0.400     4/8           NaN
+fair static + family gate 6m       1260     13.493    2001.762  4251.446   0.565     6/8           NaN
+ensemble + family gate 12m        65334      0.110    1416.606  2662.059   0.465     4/6           NaN
+fair static + family gate 12m      1214     14.404    3443.199  5731.624   0.565     6/6           NaN
+random set each quarter: sharpe median 0.13, 5-95% -0.32 .. 0.53
+hindsight best set in test (570, 5, 1.0, 955): 11.086/trade; sets profitable in test 43/54
+
+######## control: BTC 1h breakout (real edge)  (81 sets, 92,990 trades)
+                                     n  per_trade  pct_per_yr   maxdd  sharpe yrs_pos  beats_random
+label                                                                                              
+static fair (best on warm-up)       51      0.671       5.393   6.598   0.526     5/8           NaN
+ensemble all sets                71660      0.002      18.958  19.892   1.056     7/8           NaN
+WF 12 mean                         334      0.339      16.314  17.925   0.854     7/8         0.746
+WF 12 t                            746      0.213      22.711  47.125   0.786     8/8         0.604
+WF 24 mean                         228      0.183       5.983  20.931   0.414     6/8         0.084
+WF 24 t                            740      0.165      17.459  47.189   0.592     4/8         0.280
+WF 36 mean                         172      0.261       6.731  13.102   0.521     5/8         0.172
+WF 36 t                            751      0.151      16.236  42.502   0.577     6/8         0.253
+WF exp mean                         51      0.671       5.393   6.598   0.526     5/8         0.181
+WF exp t                           740      0.257      27.153  19.721   0.971     7/8         0.885
+regime-switch vol 24               225      0.338      10.894  13.001   0.650     7/8         0.362
+regime-switch vol exp              120      0.250       4.550  11.042   0.330     4/8         0.047
+ensemble + equity-curve gate 20  42408      0.001       7.873  17.522   0.620     5/8           NaN
+ensemble + family gate 6m        57332      0.002      15.152  17.216   0.907     5/8           NaN
+fair static + family gate 6m        45      0.705       4.994   6.598   0.492     4/8           NaN
+ensemble + family gate 12m       63904      0.002      16.824  20.462   0.966     6/8           NaN
+fair static + family gate 12m       45      0.757       5.367   6.598   0.526     5/8           NaN
+random set each quarter: sharpe median 0.73, 5-95% 0.34 .. 1.06
+hindsight best set in test (15, 3.5, 2.0, 25): 0.671/trade; sets profitable in test 78/81
+
+
+================ SUMMARY (Sharpe on the test period) ================
+                                      sets       test sets_profitable_test  static_fair  ensemble  adaptive_median  adaptive_best adaptive_positive adaptive_beat95 adaptive_beat90  random_median  random_95  best_gate
+family                                                                                                                                                                                                                  
+1 BTC 15m Bollinger fade                81  2019-2026                 0/81        -2.87     -5.59            -2.52          -1.67              0/10            5/10            6/10          -3.31      -2.51      -4.29
+2 BTC 15m Bollinger breakout            81  2019-2026                 8/81         0.91     -2.66             0.88           1.00             10/10           10/10           10/10          -1.63      -0.95       0.39
+3 BTC ORB at every hour                 96  2019-2026                 0/96        -0.54     -3.86            -0.69          -0.50              0/10            0/10            5/10          -1.11      -0.50      -3.30
+4 BTC daily IBS                         96  2019-2026                73/96         0.19      0.28            -0.05           0.23              3/10            0/10            0/10           0.17       0.65      -0.02
+5 NQ 15m Bollinger fade                 81  2017-2026                 0/81        -0.98     -2.02            -1.29          -0.89              0/10            0/10            1/10          -1.28      -0.86      -0.16
+6 NQ New York ORB ($ per MNQ)           54  2017-2026                43/54         0.47      0.29             0.28           0.45             10/10            0/10            1/10           0.13       0.53       0.57
+control: BTC 1h breakout (real edge)    81  2019-2026                78/81         0.53      1.06             0.58           0.97             10/10            0/10            0/10           0.73       1.06       0.97
