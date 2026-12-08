@@ -31,6 +31,8 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 | [FINDINGS_2026-12-03_altcoins.md](FINDINGS_2026-12-03_altcoins.md) | The BTC trend strategies (SFP+VOL, 60-min Bollinger breakout) on 31 alt coins: no coin worth adding; the new-listing breakout pattern failed on the older cohort |
 | [FINDINGS_orb_prop.md](FINDINGS_orb_prop.md) | NQ opening range breakout (presets A–E), everything tested on top of it, ES/BTC/gold, prop-firm and own-account simulations |
 | [FINDINGS_bollinger.md](FINDINGS_bollinger.md) | Bollinger Band scalps, confluence filters and breakouts on BTC, NQ, ES, gold; BTC 60-minute breakout stress test |
+| [FINDINGS_2026-12-07_adaptive.md](FINDINGS_2026-12-07_adaptive.md) | Can strategies re-tune themselves? Walk-forward, regime switching, equity-curve gates, vol-scaled size on BTC / QQQ IBS / NQ ORB (`adaptive/`): no method beat random selection; blending settings and BTC vol-scaling held up |
+| [FINDINGS_2026-12-07_adaptive_noedge.md](FINDINGS_2026-12-07_adaptive_noedge.md) | Adaptive parameters on six strategies that had no edge (BTC 15m fade/breakout, BTC hourly ORB, BTC IBS, NQ 15m fade, NQ NY ORB): none rescued; a family-level kill switch turns dead strategies off |
 | [ACTION_PLAN_2026-12-01.md](ACTION_PLAN_2026-12-01.md) | What to do differently after the execution research, in order |
 | [execution/](execution/README.md) | BTC execution and microstructure research on Binance/Phemex tick data: maker vs taker entries, 9 small-trade ideas, the wick catcher, and the maker-entry bot for Phemex |
 
