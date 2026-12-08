@@ -36,7 +36,6 @@ showVA   = input.bool(true, "Plot value area", group = grpT)
 sStart  = str.tonumber(str.substring(rthSess, 0, 2)) * 60 + str.tonumber(str.substring(rthSess, 2, 4))
 sEnd    = str.tonumber(str.substring(rthSess, 5, 7)) * 60 + str.tonumber(str.substring(rthSess, 7, 9))
 sessLen = int(sEnd - sStart)
-deadMin = deadline == "2h after open" ? 120 : sessLen - 60
 
 tfMin = timeframe.in_seconds() / 60
 if barstate.isfirst and (tfMin > trigTF or trigTF % tfMin != 0)
@@ -47,6 +46,17 @@ inEth  = not na(time(timeframe.period, ethSess, TZ))
 inProf = profSrc == "RTH" ? inRth : inEth
 
 dayKey(t) => year(t, TZ) * 10000 + month(t, TZ) * 100 + dayofmonth(t, TZ)
+// CME equity-index early closes (New York dates): 13:00 on holidays, 13:15 around July 4, Thanksgiving, Christmas.
+// Only applied when the regular session runs to 16:00 or later (not gold). Extend the lists for other years.
+var early1300 = array.from(20231123, 20240115, 20240219, 20240527, 20240619, 20240704, 20240902, 20241128,
+     20250120, 20250217, 20250526, 20250619, 20250704, 20250901, 20251127,
+     20260119, 20260216, 20260525, 20260619, 20260703, 20260907, 20261126)
+var early1315 = array.from(20231124, 20240703, 20241129, 20241224, 20250703, 20251128, 20251224, 20261127, 20261224)
+todayKey = dayKey(time)
+haltMin = sEnd < 960 ? 0 : early1300.includes(todayKey) ? 780 : early1315.includes(todayKey) ? 795 : 0
+dayLen  = haltMin > 0 ? int(haltMin - sStart) : sessLen
+deadMin = deadline == "2h after open" ? 120 : dayLen - 60
+
 // a 24h session starting 18:00 belongs to the next calendar day
 profKey = profSrc == "RTH" ? dayKey(time) : dayKey(time + 6 * 3600000)
 rthKey  = dayKey(time)
@@ -110,7 +120,10 @@ var float VAH = na
 if newProf
     if pHi.size() >= 4
         bool useVol = profType == "Volume" and bV.sum() > 0
-        [p_, l_, h_] = useVol ? f_va(bHi, bLo, bV, true, close[1]) : f_va(pHi, pLo, pHi, false, close[1])
+        [p_, l_, h_] = if useVol
+            f_va(bHi, bLo, bV, true, close[1])
+        else
+            f_va(pHi, pLo, pHi, false, close[1])
         POC := p_
         VAL := l_
         VAH := h_
@@ -174,7 +187,7 @@ f_exit(float stp, float tg) =>
         strategy.exit("MP80 exit", "MP80", stop = stp, limit = tg)
 
 int d = -side
-bool flatNow = inRth and minsAtClose >= sessLen - flatMin
+bool flatNow = inRth and minsAtClose >= dayLen - flatMin
 
 if inRth and not done and not flatNow
     if trig == "Touch"
@@ -208,6 +221,10 @@ if strategy.position_size != 0 and strategy.position_size[1] == 0
     float ent = strategy.position_avg_price
     float st = trig == "Touch" ? f_stop(side) : stopLvl
     f_exit(st, f_target(ent, st, d))
+
+// early-close days never reach flatNow: drop an unfilled entry order once outside the regular session
+if not inRth
+    strategy.cancel("MP80")
 
 if flatNow
     strategy.cancel_all()
