@@ -1,0 +1,46 @@
+# Per GBP 10k, 1x exposure, Trading 212 CFD costs. score = GBP a year per GBP 1,000 of worst drawdown
+
+## Sectors (no survivorship bias)
+                          strategy  period  gbp_yr  worst_dd  score  sharpe years_up  worst_year
+          S1 sector momentum top 3 2000-12     340     -5594     61    0.17     9/13       -2774
+          S1 sector momentum top 3 2013-26    1027     -3316    310    0.60    13/14        -920
+S2 sector reversal worst 2, weekly 2000-12     686     -7698     89    0.26    10/13       -4811
+S2 sector reversal worst 2, weekly 2013-26     713     -6167    116    0.35    10/14        -983
+        all 9 sectors equal weight 2000-12     190     -7178     27    0.09     9/13       -3889
+        all 9 sectors equal weight 2013-26     918     -4309    213    0.58    11/14        -988
+
+## Single stocks (52 names alive since 2005; survivorship-biased, compare with equal weight)
+                         strategy  period  gbp_yr  worst_dd  score  sharpe years_up  worst_year
+          S3 stock momentum top 5 2006-15    1705     -6029    283    0.64     9/10       -3358
+          S3 stock momentum top 5 2016-26    1996     -6557    304    0.60    10/11       -1419
+S4 stock reversal worst 5, weekly 2006-15    1592     -7956    200    0.47     6/10       -1513
+S4 stock reversal worst 5, weekly 2016-26    1926     -4775    403    0.68     9/11       -1657
+           equal weight all names 2006-15    1092     -6440    170    0.52     9/10       -3356
+           equal weight all names 2016-26    1352     -3606    375    0.74     9/11       -1485
+
+## FX majors vs USD (carry not included)
+             strategy  period  gbp_yr  worst_dd  score  sharpe years_up  worst_year
+ F1 FX trend 12-month 2005-14    -381     -5026    -76   -0.50     3/10       -1643
+ F1 FX trend 12-month 2015-26    -306     -4511    -68   -0.55     2/12        -921
+F2 FX reversal weekly 2005-14    -173     -2659    -65   -0.27     4/10        -706
+F2 FX reversal weekly 2015-26    -346     -4485    -77   -0.89     2/12       -1213
+
+## Commodities (ETFs, so roll costs are included)
+                   strategy  period  gbp_yr  worst_dd  score  sharpe years_up  worst_year
+C1 commodity trend 12-month 2008-16    -120     -3903    -31   -0.07      3/9       -2430
+C1 commodity trend 12-month 2017-26     -76     -5376    -14   -0.05     4/10       -2276
+               all six long 2008-16    -915    -12840    -71   -0.47      3/9       -3278
+               all six long 2017-26     157     -5280     30    0.09     6/10       -1776
+
+## Volatility selling
+                      strategy  period  gbp_yr  worst_dd  score  sharpe years_up  worst_year
+                V1 SVXY always 2012-18    4016    -12913    311    0.63      6/7      -10938
+                V1 SVXY always 2019-26    1346     -9102    148    0.36      4/8       -3505
+V2 SVXY while VIX/VIX3M < 0.95 2012-18    4186     -5408    774    0.84      5/7       -2995
+V2 SVXY while VIX/VIX3M < 0.95 2019-26     165     -4522     37    0.06      5/8       -3242
+V1 worst day GBP per 10k: -5001 on 2018-02-06 | V2 worst day: -2648 on 2016-06-24
+                       strategy  period  gbp_yr  worst_dd  score  sharpe years_up  worst_year
+V3 put writing (CBOE PUT index) 1999-12     677     -4152    163    0.48    11/14       -2652
+V3 put writing (CBOE PUT index) 2013-26     902     -3041    297    0.54    12/14        -691
+                 SPY buy & hold 1999-12     486     -7055     69    0.23    10/14       -3774
+                 SPY buy & hold 2013-26    1461     -3818    383    0.87    12/14       -1747
