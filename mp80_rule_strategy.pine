@@ -1,0 +1,219 @@
+//@version=6
+// 80% rule (Market Profile) - same rules as market_profile/mp80_grid.py (FINDINGS_2026-12-03_80pct_rule_grid.md)
+//
+// Setup: today's regular session opens outside yesterday's value area (VA); price comes back inside ->
+// trade toward the other side of the VA. One trade a day, flat a few minutes before the session end.
+// Use on a 1-minute chart (5-minute works for 5/15/30/60-min triggers; "Touch" is less exact on 5-min).
+// NQ/ES: session 0930-1600. Gold (MGC1!/GC1!): session 0820-1330.
+// Costs: $0.62 a side per contract + 2 ticks slippage a side (micro futures). Check Properties after adding.
+// Profile type "Volume" needs real volume (CME futures); with no volume it falls back to TPO.
+strategy("80% rule - Market Profile (MP80)", shorttitle = "MP80", overlay = true,
+     default_qty_type = strategy.fixed, default_qty_value = 1,
+     commission_type = strategy.commission.cash_per_contract, commission_value = 0.62,
+     slippage = 2, backtest_fill_limits_assumption = 1, max_bars_back = 5000)
+
+TZ = "America/New_York"
+
+grpP = "Value area (yesterday's profile)"
+profSrc  = input.string("RTH", "Profile session", options = ["RTH", "24h (ETH)"], group = grpP)
+profType = input.string("TPO", "Profile type", options = ["TPO", "Volume"], group = grpP)
+vaPct    = input.float(70.0, "Value area %", minval = 50, maxval = 95, group = grpP)
+rowPct   = input.float(0.05, "Row size, % of price", minval = 0.005, step = 0.005, group = grpP)
+rthSess  = input.session("0930-1600", "Regular session (New York time)", group = grpP)
+ethSess  = input.session("1800-1700", "24h session (New York time)", group = grpP)
+
+grpT = "Trade"
+trig     = input.string("2 closes", "Trigger", options = ["Touch", "1 close", "2 closes"], group = grpT,
+     tooltip = "Touch = stop order at the value-area edge the moment price trades back inside. N closes = N consecutive trigger-timeframe closes inside the value area, entry at the next bar's open.")
+trigTF   = input.int(30, "Trigger timeframe (minutes)", options = [5, 15, 30, 60], group = grpT)
+tgtType  = input.string("Far edge", "Target", options = ["Far edge", "POC", "Halfway", "1R", "2R", "None"], group = grpT)
+stopType = input.string("Day extreme", "Stop", options = ["Day extreme", "0.25 x VA width", "0.5 x VA width", "1.0 x VA width", "None"], group = grpT)
+deadline = input.string("1h before close", "Last entry", options = ["2h after open", "1h before close"], group = grpT)
+flatMin  = input.int(5, "Flat this many minutes before the session end", minval = 1, group = grpT)
+showVA   = input.bool(true, "Plot value area", group = grpT)
+
+// ---------- session helpers
+sStart  = str.tonumber(str.substring(rthSess, 0, 2)) * 60 + str.tonumber(str.substring(rthSess, 2, 4))
+sEnd    = str.tonumber(str.substring(rthSess, 5, 7)) * 60 + str.tonumber(str.substring(rthSess, 7, 9))
+sessLen = int(sEnd - sStart)
+deadMin = deadline == "2h after open" ? 120 : sessLen - 60
+
+tfMin = timeframe.in_seconds() / 60
+if barstate.isfirst and (tfMin > trigTF or trigTF % tfMin != 0)
+    runtime.error("Use a chart timeframe that divides the trigger timeframe (1-minute is best).")
+
+inRth  = not na(time(timeframe.period, rthSess, TZ))
+inEth  = not na(time(timeframe.period, ethSess, TZ))
+inProf = profSrc == "RTH" ? inRth : inEth
+
+dayKey(t) => year(t, TZ) * 10000 + month(t, TZ) * 100 + dayofmonth(t, TZ)
+// a 24h session starting 18:00 belongs to the next calendar day
+profKey = profSrc == "RTH" ? dayKey(time) : dayKey(time + 6 * 3600000)
+rthKey  = dayKey(time)
+newProf = inProf and (profKey != profKey[1] or not inProf[1])
+newDay  = inRth and (rthKey != rthKey[1] or not inRth[1])
+
+minsAtClose = hour(time_close, TZ) * 60 + minute(time_close, TZ) - sStart   // minutes from the open to this bar's close
+
+// ---------- value area from collected periods (TPO) or bars (volume)
+f_va(hiA, loA, wA, bool useVol, float refPx) =>
+    float step = refPx * rowPct / 100.0
+    float base = math.floor(hiA.size() > 0 ? loA.min() / step : 0)
+    int n = hiA.size() > 0 ? int(math.floor(hiA.max() / step) - base) + 1 : 0
+    float poc = na
+    float val = na
+    float vah = na
+    if n > 0 and n < 5000
+        cnt = array.new_float(n, 0.0)
+        for i = 0 to hiA.size() - 1
+            int a = int(math.floor(loA.get(i) / step) - base)
+            int b = int(math.floor(hiA.get(i) / step) - base)
+            float w = useVol ? wA.get(i) / (b - a + 1) : 1.0
+            for j = a to b
+                cnt.set(j, cnt.get(j) + w)
+        float mid = n / 2.0
+        int p = 0
+        for i = 0 to n - 1
+            float c = cnt.get(i)
+            if c > cnt.get(p) or (c == cnt.get(p) and math.abs(i - mid) < math.abs(p - mid))
+                p := i
+        float tot = cnt.get(p)
+        float need = vaPct / 100.0 * cnt.sum()
+        int a = p
+        int b = p
+        while tot < need
+            float up = b + 1 < n ? cnt.get(b + 1) : -1.0
+            float dn = a - 1 >= 0 ? cnt.get(a - 1) : -1.0
+            if up < 0 and dn < 0
+                break
+            if up >= dn
+                b += 1
+                tot += up
+            else
+                a -= 1
+                tot += dn
+        poc := (base + p + 0.5) * step
+        val := (base + a) * step
+        vah := (base + b + 1) * step
+    [poc, val, vah]
+
+var pHi = array.new_float()     // 30-min period highs (TPO)
+var pLo = array.new_float()
+var bHi = array.new_float()     // bar highs/lows/volumes (volume profile)
+var bLo = array.new_float()
+var bV  = array.new_float()
+var int lastBucket = -1
+var float POC = na
+var float VAL = na
+var float VAH = na
+
+if newProf
+    if pHi.size() >= 4
+        bool useVol = profType == "Volume" and bV.sum() > 0
+        [p_, l_, h_] = useVol ? f_va(bHi, bLo, bV, true, close[1]) : f_va(pHi, pLo, pHi, false, close[1])
+        POC := p_
+        VAL := l_
+        VAH := h_
+    pHi.clear()
+    pLo.clear()
+    bHi.clear()
+    bLo.clear()
+    bV.clear()
+    lastBucket := -1
+
+if inProf
+    int bucket = int(math.floor((hour(time, TZ) * 60 + minute(time, TZ)) / 30))
+    if bucket != lastBucket
+        pHi.push(high)
+        pLo.push(low)
+        lastBucket := bucket
+    else
+        pHi.set(pHi.size() - 1, math.max(pHi.last(), high))
+        pLo.set(pLo.size() - 1, math.min(pLo.last(), low))
+    bHi.push(high)
+    bLo.push(low)
+    bV.push(nz(volume))
+
+// ---------- trading
+var int side = 0          // +1 opened above VAH (trade short), -1 opened below VAL (trade long)
+var bool done = true
+var int run = 0
+var float dayHi = na
+var float dayLo = na
+var float stopLvl = na
+
+if newDay
+    side := not na(VAH) and VAH > VAL ? (open > VAH ? 1 : open < VAL ? -1 : 0) : 0
+    done := side == 0
+    run := 0
+    dayHi := high
+    dayLo := low
+else if inRth
+    dayHi := math.max(dayHi, high)
+    dayLo := math.min(dayLo, low)
+
+f_stop(int sd) =>
+    float w = VAH - VAL
+    float edge = sd > 0 ? VAH : VAL
+    stopType == "Day extreme" ? (sd > 0 ? dayHi + syminfo.mintick : dayLo - syminfo.mintick) :
+         stopType == "0.25 x VA width" ? edge + sd * 0.25 * w :
+         stopType == "0.5 x VA width" ? edge + sd * 0.5 * w :
+         stopType == "1.0 x VA width" ? edge + sd * 1.0 * w : na
+
+f_target(float entry, float stp, int d) =>
+    float far = d < 0 ? VAL : VAH
+    float risk = math.abs(entry - stp)
+    tgtType == "Far edge" ? far : tgtType == "POC" ? POC : tgtType == "Halfway" ? entry + 0.5 * (far - entry) :
+         tgtType == "1R" ? entry + d * risk : tgtType == "2R" ? entry + d * 2 * risk : na
+
+f_ok(float entry, float stp, float tg, int d) =>
+    (na(stp) or (stp - entry) * d < 0) and (na(tg) or (tg - entry) * d > 0)
+
+f_exit(float stp, float tg) =>
+    if not (na(stp) and na(tg))
+        strategy.exit("MP80 exit", "MP80", stop = stp, limit = tg)
+
+int d = -side
+bool flatNow = inRth and minsAtClose >= sessLen - flatMin
+
+if inRth and not done and not flatNow
+    if trig == "Touch"
+        if minsAtClose <= deadMin
+            float edge = side > 0 ? VAH : VAL
+            float st = f_stop(side)
+            float tg = f_target(edge, st, d)
+            if f_ok(edge, st, tg, d)
+                strategy.entry("MP80", d > 0 ? strategy.long : strategy.short, stop = edge)
+                f_exit(st, tg)
+                stopLvl := st
+        else
+            strategy.cancel("MP80")
+            done := true
+    else if minsAtClose > 0 and minsAtClose % trigTF == 0
+        run := close > VAL and close < VAH ? run + 1 : 0
+        if run >= (trig == "1 close" ? 1 : 2)
+            done := true
+            if minsAtClose <= deadMin
+                float st = f_stop(side)
+                float tg = f_target(close, st, d)
+                if f_ok(close, st, tg, d)
+                    strategy.entry("MP80", d > 0 ? strategy.long : strategy.short)
+                    f_exit(st, tg)
+                    stopLvl := st
+
+// once filled: one trade a day; R / halfway targets from the real fill; touch stops include the fill bar
+if strategy.position_size != 0 and strategy.position_size[1] == 0
+    done := true
+    strategy.cancel("MP80")
+    float ent = strategy.position_avg_price
+    float st = trig == "Touch" ? f_stop(side) : stopLvl
+    f_exit(st, f_target(ent, st, d))
+
+if flatNow
+    strategy.cancel_all()
+    strategy.close_all(comment = "session end")
+    done := true
+
+plot(showVA and inRth ? VAH : na, "VAH", color.new(color.teal, 0), 1, plot.style_linebr)
+plot(showVA and inRth ? VAL : na, "VAL", color.new(color.teal, 0), 1, plot.style_linebr)
+plot(showVA and inRth ? POC : na, "POC", color.new(color.orange, 0), 1, plot.style_linebr)
