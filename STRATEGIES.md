@@ -1,5 +1,7 @@
 # Strategies in use (as of 24 Nov 2026, execution notes 1 Dec 2026)
 
+> **Correction (4 Dec 2026): do not drop the SFP leg on these results.** The weak SFP figures come from a Python rebuild, not the live rules. See [the correction](CORRECTION_2026-12-04_sfp.md).
+
 Four strategies are live or being set up. Everything else has been retired (list at the end).
 Backtest details and the tests behind each decision are in [FINDINGS_2026-11-24.md](FINDINGS_2026-11-24.md).
 Planned changes: [ACTION_PLAN_2026-12-01.md](ACTION_PLAN_2026-12-01.md).
@@ -119,6 +121,13 @@ Part of the gain is Lucid's pricing rather than E: with random trade direction t
 Phemex's own data, but lumpy, getting rarer, and single trades have lost 12–17% on crash days. Only as a small
 forward test (e.g. $1–2k per trade); stop after ~30 fills averaging under +10 bp. Details in
 [execution/FINDINGS_2026-11-30_deep_search.md](execution/FINDINGS_2026-11-30_deep_search.md).
+
+**BTC BB-B 4h breakout** (`research_2026-12_orderflow_bb4h/`, [FINDINGS_2026-12-04_bb4h.md](FINDINGS_2026-12-04_bb4h.md)):
+4h Bollinger(30, 2.5); first close outside the band, only with the 4h EMA200 trend; post-only limit 0.1% better for
+15 min, then market; stop 1.5 × ATR14(4h) trailed to the middle band; 100-bar time exit; ~35 trades/yr. Backtest
+(Binance perp, Dec 2022 – Oct 2026, $100 risk/trade): $3,010/yr, worst drawdown −$1,113, correlation +0.07 with
+SFP+VOL. Suggested start: separate sub-account or hedge mode at 0.5% risk; review after 6 months or 20+ trades.
+No Pine script yet.
 
 ## All three together
 

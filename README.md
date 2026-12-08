@@ -15,6 +15,8 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 
 | Document | What it covers |
 |---|---|
+| [HANDOFF_2026-12-04.md](HANDOFF_2026-12-04.md) | BTC handoff of 4 Dec 2026: conclusions, the suggested BB-B + VOL setup, open items. **Its advice to drop SFP is corrected below** |
+| [CORRECTION_2026-12-04_sfp.md](CORRECTION_2026-12-04_sfp.md) | **Read before using the 4 Dec BTC results:** the weak SFP leg was a rebuild artefact; keep SFP in the live bot |
 | [STRATEGIES.md](STRATEGIES.md) | The three strategies in use, how each one alerts, and what was retired |
 | [FINDINGS_2026-11-24.md](FINDINGS_2026-11-24.md) | TradingView script check and fixes, ORB vs IBS, app IBS vs TradingView IBS, ORB combo vs E, combined P&L, Lucid |
 | [FINDINGS_2026-11-30_user_orb.md](FINDINGS_2026-11-30_user_orb.md) | The user's own London ORB (07:30–08:15, 411 SL / 205 TP) vs preset E, 432 blends (none beats E), and ORB on BTC at every hour (all lose) |
@@ -34,6 +36,9 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 | [FINDINGS_2026-12-07_adaptive.md](FINDINGS_2026-12-07_adaptive.md) | Can strategies re-tune themselves? Walk-forward, regime switching, equity-curve gates, vol-scaled size on BTC / QQQ IBS / NQ ORB (`adaptive/`): no method beat random selection; blending settings and BTC vol-scaling held up |
 | [FINDINGS_2026-12-07_adaptive_noedge.md](FINDINGS_2026-12-07_adaptive_noedge.md) | Adaptive parameters on six strategies that had no edge (BTC 15m fade/breakout, BTC hourly ORB, BTC IBS, NQ 15m fade, NQ NY ORB): none rescued; a family-level kill switch turns dead strategies off |
 | [ACTION_PLAN_2026-12-01.md](ACTION_PLAN_2026-12-01.md) | What to do differently after the execution research, in order |
+| [FINDINGS_2026-12-03_liquidity_orderflow.md](FINDINGS_2026-12-03_liquidity_orderflow.md) | Liquidity grabs (NQ, BTC), grabs + confluence, 7 order-flow tests (delta/CVD, absorption, footprint stacked imbalances, volume profile, open interest, book depth) and order-flow entries on BB60/SFP/VOL: no edge |
+| [FINDINGS_2026-12-04_bb4h.md](FINDINGS_2026-12-04_bb4h.md) | BB breakout search (11,520 settings, plateau + walk-forward): **BB-B 4h + EMA200** candidate, and running it with SFP+VOL on $1,000 |
+| [research_2026-12_orderflow_bb4h/](research_2026-12_orderflow_bb4h/README.md) | Scripts, result tables and the $1,000 equity-curve chart for the two findings above |
 | [execution/](execution/README.md) | BTC execution and microstructure research on Binance/Phemex tick data: maker vs taker entries, 9 small-trade ideas, the wick catcher, and the maker-entry bot for Phemex |
 
 ## Headline results
@@ -61,6 +66,20 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
    Nasdaq-100 1-minute data, 2013–26, £182/yr at £2,000 a trade after CFD costs, worst drop −£180, 13 of 14 years
    positive, t = 3.9, and no random-entry set matched it. Six textbook/published IBS rules made at most £10/yr more
    (band rule £192, textbook £187) with 1.5–3× the drawdown.
+
+9. **Liquidity grabs, footprint and order flow** (2–3 Dec 2026): ~3,500 variants on NQ and BTC (sweeps, confluence,
+   delta/CVD, absorption, stacked imbalances, volume profile, open interest, book depth). Nothing beats costs at
+   1% risk out of sample. As entries for existing strategies, order flow adds nothing over a plain limit order.
+10. **BB-B: 4h Bollinger(30, 2.5) breakout with EMA200 trend** (4 Dec 2026): top of an 11,520-setting search, picked
+   on 2018–21 by plateau score; out-of-sample 2022–26 MAR 1.8 vs 0.8 for BB60. With SFP+VOL on $1,000 (compounding,
+   Dec 2022 – Oct 2026): $4,893 end, worst drawdown 13.9%, correlation +0.07. Walk-forward: smoother than BB60, not
+   more profitable. Candidate for a small forward test.
+11. **BB-B + VOL for a smooth, scalable curve** (4 Dec 2026): re-optimising either leg for smoothness is curve-fitting
+   (in- vs out-of-sample rank correlation −0.16 / +0.08; picks at the 27th percentile). Keep current settings; **shorts at
+   half size** improved Sharpe and drawdown in both periods. $1,000 → $5,822 (33%/yr, worst DD 14.4% marked to market),
+   drawdown scales ~linearly with risk per trade (0.5% → 7%, 1.5% → 21%).
+
+**Correction to result 11:** it drops SFP because of a Python rebuild that does not match the live rules. See [CORRECTION_2026-12-04_sfp.md](CORRECTION_2026-12-04_sfp.md).
 
 ## TradingView scripts
 

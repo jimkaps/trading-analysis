@@ -5,7 +5,7 @@ description: Full context, rules and working method for the user's own trading r
 
 # Trading research
 
-This skill holds everything learned across the user's trading sessions up to 1 Dec 2026. Read
+This skill holds everything learned across the user's trading sessions up to 4 Dec 2026. Read
 this file first, then only the reference file the task needs. The human-readable summary is the
 user's doc "Trading Research — Consolidated Analysis"
 (https://claude.ai/artifact/SxrHCUjB211pgMSHM45xf2). The repos listed below hold the code and
@@ -31,9 +31,12 @@ findings files and are the source of truth.
 | 3 | BTC 4h SFP+VOL | BTCUSDT perp, Phemex | Automated bot (code not in any repo) at 0.001 BTC | Real, but it is a trend-following bet |
 | 4 | NQ ORB E, Lucid prop mode | Lucid Flex 50K, 2 MNQ | TradingView alert "ORB E prop" | Profit depends on Lucid's pricing |
 
-Candidates: the IBS + T3 trend sleeve in an ISA, a BTC wick catcher forward test, and a QQQ
-opening-range fake-breakout fade (paper only). The exact rules, sizes and alert setup for each
+Candidates: the IBS + T3 trend sleeve in an ISA, a BTC wick catcher forward test, a QQQ
+opening-range fake-breakout fade (paper only), and the BTC BB-B 4h breakout beside SFP+VOL
+(`FINDINGS_2026-12-04_bb4h.md`). The exact rules, sizes and alert setup for each
 are in `references/strategies.md`.
+
+**SFP correction:** do not drop the live SFP leg on the 3-4 Dec rebuild results; see `CORRECTION_2026-12-04_sfp.md`.
 
 ## Before proposing or testing anything new
 
