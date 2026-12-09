@@ -20,6 +20,8 @@ BTC_COST_MAKER = 0.0004
 
 
 def load_ny(name):
+    import os
+    name = os.environ.get("NQ_OVERRIDE", name) if name.startswith("nq") else name
     d = pd.read_parquet(DATA + name)
     d.index = d.index.tz_convert("America/New_York")
     # Dukascopy pads closed hours with flat zero-volume candles; drop exact flat repeats
@@ -56,7 +58,7 @@ def stats(pnl, dates, label=""):
     dates = pd.DatetimeIndex(dates)
     if dates.tz is not None:
         dates = dates.tz_localize(None)
-    out = {"label": label, "n": len(pnl)}
+    out = {"label": label, "n": len(pnl), "years_pos": "0/0", "maxdd": 0.0, "total": 0.0}
     for k, m in (("A", dates < SPLIT), ("B", dates >= SPLIT), ("all", np.ones(len(pnl), bool))):
         x = pnl[m]
         out[f"n_{k}"] = len(x)

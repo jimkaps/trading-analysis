@@ -59,7 +59,7 @@ def main():
         t = d.index.hour * 60 + d.index.minute
         day = d.index.normalize().tz_localize(None)
         sess = pd.factorize(day)[0]
-        can = ((t >= 570) & (t <= 930)).values
+        can = np.asarray((t >= 570) & (t <= 930))
         last_bar = pd.Series(np.arange(len(d))).groupby(sess).transform("max").values
         spacing, offsets, tick = 100.0, [0.0, 37.0, 63.0], 0.25
         hold = 60
@@ -132,7 +132,7 @@ def main():
     cols = ["kind", "S", "T", "offset", "n_A", "avg_A", "t_A", "n_B", "avg_B", "t_B", "years_pos"]
     print(res[cols].sort_values(["kind", "S", "T", "offset"]).round(3).to_string(index=False))
     # round minus average of the two control level sets, per setting
-    piv = res.pivot_table(index=["kind", "S", "T"], columns="offset", values=["avg_A", "avg_B"])
+    piv = res.pivot_table(index=["kind", "S", "T"], columns="offset", values=["avg_A", "avg_B"], dropna=False)
     for p in ("avg_A", "avg_B"):
         piv[(p, "edge")] = piv[(p, 0.0)] - (piv[(p, offsets[1])] + piv[(p, offsets[2])]) / 2
     print("\nRound-number edge over control levels (round - mean of controls):")
