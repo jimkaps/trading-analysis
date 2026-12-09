@@ -15,6 +15,7 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 
 | Document | What it covers |
 |---|---|
+| [FINDINGS_2026-12-09_methods.md](FINDINGS_2026-12-09_methods.md) | **Fibs, daily levels, pivots, 80% rule, VWAP, EMA/SMA, 13 indicator families and daily patterns**, ~5,500 versions on NQ/ES/gold/BTC, train 2018–22 / unseen 2023–26: nothing new holds; fib levels = any other level; only BTC above-EMA trend rules beat luck (same bet as the BTC bot) |
 | [FINDINGS_2026-12-09_train_test_split.md](FINDINGS_2026-12-09_train_test_split.md) | **Every strategy re-tested on one split: train 2018–22, unseen 2023–26.** VOL and BB-B (BTC) and IBS held up; ORB E is a hindsight pick (a training-only ORB choice lost in 2023–26); SFP ≈ random entries in its trend filter; every rejected idea failed again. Scripts: `split_2018_2023/` |
 | [HANDOFF_2026-12-04.md](HANDOFF_2026-12-04.md) | BTC handoff of 4 Dec 2026: conclusions, the suggested BB-B + VOL setup, open items. **Its advice to drop SFP is corrected below** |
 | [CORRECTION_2026-12-04_sfp.md](CORRECTION_2026-12-04_sfp.md) | **Read before using the 4 Dec BTC results:** the weak SFP leg was a rebuild artefact; keep SFP in the live bot |
@@ -85,6 +86,9 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 12. **Train 2018–22 / unseen 2023–26 re-test of everything** (9 Dec 2026): BTC VOL +0.61R → +0.60R a trade and BB-B +0.97R → +0.86R,
    both beating random entries; IBS app rule +0.38% → +0.38% a trade (£212 → £148/yr at £2k); ORB E $3.3k → $9.6k/yr on 1 MNQ but
    ranked only 37th of 630 ORB settings in 2018–22, and the training-best ORB lost in 2023–26; T3 Sharpe 0.80 → 0.98.
+13. **Fibs, levels, VWAP, 80% rule, EMA/SMA/indicators, daily patterns** (9 Dec 2026, ~5,500 versions): 364 indicator picks beat
+   luck on unseen data 19 times (≈ chance); fib levels no better than their neighbours; VWAP and the 80% rule no better than shifted/fake
+   lines; in-sample stars (BTC NR7 t 3.4, NQ VWAP-at-noon t 2.2) collapsed. Only BTC above-EMA trend rules held.
 
 ## TradingView scripts
 

@@ -206,3 +206,14 @@ one evaluation and keeps one funded account alive for a year, so budget for seve
 | Wick catcher | +0.36% (108 fills/yr) → +0.25% (15 fills/yr) | Too rare to judge |
 | Lucid prop mode on E | median $4.3k → $8.0k/yr | Positive both; less than own account |
 | All rejected ideas (gap fade, momentum, noise band, washout, PDH/PDL, OR fade, Silver Bullet, 80% rule, FOMC drift, calendar, VIX, pairs, sectors, cross-market, BTC ORB/IBS/BB fade/hours/Strat/Monday range) | FOMC drift t 3.1 → 1.2; nothing else t > 2 in both | Still rejected |
+
+## 11. Fibs, levels, VWAP, 80% rule, EMA/SMA, indicators, daily patterns on the same split (`FINDINGS_2026-12-09_methods.md`)
+
+| Family (NQ, ES, gold, BTC) | Result 2018–22 → 2023–26 | Verdict |
+|---|---|---|
+| 13 indicator families (MA cross, price vs MA, MACD, RSI, Stoch, Donchian, Keltner, Supertrend, Ichimoku, ADX, BB, HA), 1h/4h/1D/5m, 364 training picks | Beat circular-shift luck: 101 in training, 19 unseen (≈ chance), 5 both: BTC 4h EMA 5/200 and ADX+EMA50 (trend bet), gold 1h RSI14 reversion (tiny) | Rejected as new signals; BTC EMA trend = existing bet |
+| Fib retracements (prior day/week, 0.20–0.80 step 0.02 + exact fibs) | Fib levels = neighbours; all lose after costs in training on ES/gold/BTC | Rejected |
+| Daily levels (PDH/PDL/PDC, ON H/L, pivots, Camarilla, week/month H/L and opens, round numbers), fade/break | 88 picks, 0 unseen t > 2; BTC upside breaks t 3.1 → ≤ 1.3 | Rejected |
+| VWAP (side, bands, pullback, cross; profile-weighted for NQ/ES) | NQ side-at-noon t 2.2 → −2.0; pullback = shifted VWAP | Rejected |
+| 80% rule (TPO, 24 versions/market) | No better than fake VAs | Rejected (again) |
+| Daily patterns (NR7/NR4/inside/outside, Williams breakout, 3 down days, Turnaround Tuesday, candles) | BTC NR7 t 3.4 → −0.1; ES 3-down-days beats buy-any-day (IBS effect) | Rejected; nothing beyond IBS |
