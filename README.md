@@ -39,6 +39,7 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 | [FINDINGS_2026-12-03_liquidity_orderflow.md](FINDINGS_2026-12-03_liquidity_orderflow.md) | Liquidity grabs (NQ, BTC), grabs + confluence, 7 order-flow tests (delta/CVD, absorption, footprint stacked imbalances, volume profile, open interest, book depth) and order-flow entries on BB60/SFP/VOL: no edge |
 | [FINDINGS_2026-12-04_bb4h.md](FINDINGS_2026-12-04_bb4h.md) | BB breakout search (11,520 settings, plateau + walk-forward): **BB-B 4h + EMA200** candidate, and running it with SFP+VOL on $1,000 |
 | [research_2026-12_orderflow_bb4h/](research_2026-12_orderflow_bb4h/README.md) | Scripts, result tables and the $1,000 equity-curve chart for the two findings above |
+| [LUCID_AUTOMATION.md](LUCID_AUTOMATION.md) | Automating the Lucid prop trades (strategy 4) with TradingView alerts and TradersPost: setup, paper test, contract rolls, risks |
 | [execution/](execution/README.md) | BTC execution and microstructure research on Binance/Phemex tick data: maker vs taker entries, 9 small-trade ideas, the wick catcher, and the maker-entry bot for Phemex |
 
 ## Headline results
@@ -89,6 +90,8 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 - `nq_bb_ema_strategy.pine`: NQ Bollinger + EMA200 strategy.
 - `btc_bb_breakout.pine`: BTC 60-minute Bollinger breakout (use on a 1-hour BTC chart).
 - `nq_orb_prop.pine`: preset E in Lucid prop mode (2 MNQ; $1,200 daily cap in the evaluation). See STRATEGIES.md, strategy 4.
+  Pine version 6; optional "Send orders to TradersPost" mode automates the orders ([LUCID_AUTOMATION.md](LUCID_AUTOMATION.md));
+  `test_nq_orb_prop_json.py` checks its order messages against TradersPost's webhook spec.
 
 ## Re-running
 

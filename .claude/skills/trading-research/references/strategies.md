@@ -111,6 +111,16 @@ case the user has changed something since this was written.
      stop-loss, and in the evaluation the cap take-profit.
   3. When one side fills, cancel the other. Don't move the stop or target.
   4. Be flat by 15:55 New York (Lucid flattens at 16:45).
+- **Automated option (built 1 Dec 2026, not live yet):** `LUCID_AUTOMATION.md`. Input "Send orders
+  to TradersPost" turns the alert messages into TradersPost webhook orders: market entry when
+  TradingView fills the breakout, with the stop-loss (and evaluation take-profit) attached at the
+  broker, and exit plus cancel at 15:55 New York. Messages that start with INFO aren't orders.
+  Tradovate's API is closed to prop accounts, which is why a relay service is needed. Lucid
+  allows automation (third-party summaries; Lucid's own page couldn't be read). It pauses itself
+  8 days before contract expiry (switch the chart to the next contract, e.g. MNQH2027, and
+  recreate the alert), when it can't identify the contract, or when chart data is delayed.
+  Before going live: about 2 weeks on TradersPost's paper broker. Drop it if fills average more
+  than about 2 points worse than the signal price over 20 entries.
 - **Switching phases:** after passing, set the input to Funded and **recreate the alert**.
   After a bust, buy a new evaluation (≈ $88 with the coupon), set the input back to
   Evaluation, and recreate the alert.
