@@ -303,3 +303,10 @@ rules on Binance spot 4h, Sep 2017 – Nov 2026: 612 trades, +0.37 R/trade net, 
 trim the worst 10%. D has the fewest false alarms (IBS 10%, BTC 18% in 2 years) and costs 3–5% of 10-year profit.
 **Adopted: D for IBS and BTC, C for ORB E. Status 30 Nov 2026: BTC at a new high; IBS on watch (12 months −£17, £131
 below peak vs a £197 trigger per £2,000).**
+
+## 17. ORB E prop vs own money (10 Dec 2026, `research_2026-12-10_scalping/prop_vs_own.py`, `prop_vs_own.png`)
+
+Jul 2013 – Nov 2026, one continuous Lucid Flex 50K prop-mode run (2 MNQ, $1,200 eval cap): $39,805 cash (87 evaluations
+= $7,656 fees, 30 passes, 44 payouts, $47,462 received); worst cash drawdown −$1,056; 2013–19 −$338, 2020–26 +$40,143.
+Own money: 1 MNQ $57,724 (worst DD −$7,164), 2 MNQ $115,452 (worst DD −$14,327); 2013–19 on 2 MNQ −$6,319. Prop keeps
+about a third of the 2 MNQ profit (payout caps: $2,000 max, 50% of profit, 5 per account) but its downside is fees only.
