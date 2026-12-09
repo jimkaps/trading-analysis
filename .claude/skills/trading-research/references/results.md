@@ -21,6 +21,7 @@ repo" (`jimkaps/android_kernel_samsung_crespo`, branch `ccr-8e1b69d6-fr2870` or
 9. Prop-firm routes
 10. Adaptive parameters (7 Dec)
 11. SFP leg and BB-B + VOL Pine twin (9 Dec)
+12. Untested scalps, 10 years, and month-end rebalancing (10 Dec)
 
 ## 1. Opening range breakout (`FINDINGS_orb_prop.md`, `FINDINGS_2026-11-30_user_orb.md`)
 
@@ -218,3 +219,20 @@ About 115 adaptive variants and 30 gates were tried in total. Don't re-run walk-
 | BB-B + VOL Pine twin on 4h bars (market entries, $1,000, 0.75% / 0.375%) | Binance Sep 2020 – Oct 2026 $3,886 (24.6%/yr, DD 7.2% closed); rebuild VOL trail $3,218 vs $3,835 in the 1-min research | Consistent with 4 Dec |
 | Half-size shorts vs 0.001 BTC minimum | $1,000: 20% of VOL shorts too small (38% in 2025–26); $2,000+: none | Need $2,000+ or accept skips |
 
+
+## 12. Untested scalps, last 10 years, and month-end rebalancing (10 Dec 2026, `FINDINGS_2026-12-10_scalping.md`, `research_2026-12-10_scalping/`)
+
+Dukascopy NQ/ES 1-min and Binance BTC 1-min, Dec 2016 – Nov 2026; A = to 2021, B = 2022–26; ~340 variants.
+
+| Test | Result | Verdict |
+|---|---|---|
+| S1 round numbers, NQ 100-pt levels: fade first touch / trade the break, 9 stop-target settings, control levels offset 37/63 | All lose (best −0.78 / −0.57 pts); no different from control levels | No edge |
+| S1 round numbers, BTC $1,000 levels | All lose at 0.10% RT; but breaks beat control levels by +0.07–0.12% (A) / +0.01–0.06% (B), fades at rounds 0.04–0.19% worse, in all 9 settings | Real effect, too small; don't rest limits or stops right at $X,000 |
+| S2 CPI/NFP/FOMC first minutes (2020–26 dates only; bls.gov blocked), cont/fade, 4 holds, stops, 68 variants | Signs flip between 2020–22 and 2023–26 | No edge |
+| S3 NQ night-session (20:00–02:00) fade to session average, 2018–26 | −1.6 to −4.0 pts/trade, 0/9 years | Loses |
+| S4 BTC CME weekend-gap fade, 36 settings | 0/36 positive in 2022–26; gap level touched 80% vs mirror level 81% | Myth |
+| S5 NQ options-expiry pinning to 100/50-pt strikes | No difference vs control levels or other Fridays | No edge |
+| S6 NQ–ES 1-min spread z-score fade, 9 settings | Gross +0.002–0.008%, net −0.02 to −0.05%, 0/10 years | Loses |
+| **U1 month-end rebalancing**: R = SPY − TLT month to date; |R| ≥ 2% → fade it (short Nasdaq if stocks won) from the 4th–6th-from-last close to the last close | Signal from previous close: 12/12 positive, enter 5th-from-last +0.48%/trade t 2.5 (2002–16 +0.54, 2017–21 +0.41, 2022–26 +0.40); 20/20 hold-to-month-end neighbours positive; TLT leg t +2.0; holding into next month loses | **Lead: paper-trade (rule U1-P in the findings)** |
+
+Don't re-run the six scalps. U1 next steps: overlap with IBS days, SPY/IWM, 15:50 decision on intraday data.

@@ -37,10 +37,10 @@ and Polymarket latency (README "Already tested"). Still untested were:
 | S3 | 4 | −1.6 to −4.0 pts/trade, 0–1 of 9 years positive | Random side at the same times: −1.1 to −2.8 | **Loses** (night data only from 2018) |
 | S4 | 36 + fill-rate test | 0/36 settings positive in 2022–26 (t ≈ −1.2 to −3.8) | Weekend-gap price touched within the week 80% of the time, **the mirror level 81%**: the "gap fill" is just volatility | **Myth; loses** |
 | S5 | 8 | Expiry days −5.7 / −9.5 pts (A/B); control levels and other days similar | No pinning vs control levels or non-expiry Fridays | **No edge** |
-| S6 | 9 | _see S6 section below_ | | |
+| S6 | 9 (window 30/60/120 min × z 2/2.5/3) | Every setting loses in all 10 years: −0.02 to −0.05% of NQ notional a trade | Gross reversion is real but tiny: +0.002–0.008% a trade, vs ~0.03–0.05% costs for two legs | **Loses** |
 | **U1** | 40 neighbours + 12 decision-time checks | **+0.24–0.67% per trade, t 1.6–3.0** with a signal from the previous close | Beats always-long and 96% of random-sign draws; bond leg adds information (TLT coefficient t +2.0) | **Promising lead; paper-trade** |
 
-Total variants in this session: about 330. With that many, a single t ≈ 3 is expected by chance;
+Total variants in this session: about 340. With that many, a single t ≈ 3 is expected by chance;
 U1 is kept only because its whole neighbourhood is positive and it held in three separate periods,
 including 2002–16, which was never used to design it.
 
@@ -98,7 +98,9 @@ judged together with the backtest rather than alone, since 10 trades prove littl
 
 ## S6 – NQ–ES spread
 
-_Filled in below once the S&P download finished._
+The 1-minute NQ/ES spread does snap back a little after a stretch (gross +0.002% to +0.008% a trade, more for
+wider triggers), but each trade pays costs on two contracts. Net: −0.02% to −0.05% a trade, 0 of 10 years
+positive in every setting, 200–2,400 trades a year. Only an exchange-fee, sub-tick market maker could keep it.
 
 ## Bottom line
 
