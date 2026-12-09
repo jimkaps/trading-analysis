@@ -232,4 +232,6 @@ profits, break-even, partial + break-even.
 | IBS app rule (QQQ daily 2001–14 / 2015–26) | 14 variants, none better in both periods; structure stops worst (score 95–122 vs 743 in 2001–14) | Keep next-close exit |
 | NQ ORB E (2014–19, 2020–23, 2024–26) | 34 variants, none beats E in all periods ($ or $/DD). 5-min swing trails and SAR cost $5–14k/yr in 2020–26; break-even at 0.5 ADR helps 2014–19 (+$310/yr) but costs later; nothing rescues 2014–19 | Keep E |
 
-Don't re-test exit families on these strategies.
+| Stops / targets at chart levels: prior-day and prior-week high/low/close, today's open, Fibonacci extensions and retracements, untaken swing highs/lows, equal-high/low pools (40 variants; luck check = level distances shuffled between trades) | Targets cut profit on SFP, BB-B and ORB E almost everywhere. BTC: 3 of 39 pass three periods (≈ 5 by luck), none beats shuffled distances. ORB: none beats E; prior-day target makes 2014–19 ≈ break-even (luck 0.05) but costs $2–3.9k/yr in 2020–26. IBS: signal-day-high target 833 / 681 vs 743 / 756; equal-lows stop +£1–2/yr (rare) | Don't use level-based exits |
+
+Don't re-test exit families or level-based stops/targets on these strategies.
