@@ -1,6 +1,6 @@
 # Prop firm only, re-buying blown accounts: what makes money? (train 2018–22, unseen 2023–26, 9 Dec 2026)
 
-*Section 2, comparing MyFundedFutures with Lucid, was added the same day.*
+*Section 2 (MyFundedFutures vs Lucid) and section 3 (non-ORB strategies) were added the same day.*
 
 **Verdict:** Yes, **ORB E** makes money at a prop firm in both periods, even after paying for every blown
 account:
@@ -171,3 +171,52 @@ Other points:
 - **Everything else is as in section 1:** CFD index data, E was a hindsight pick, and fills are at the stop level
   plus slippage.
 - **Variants:** 4 plans × 5 sizes × 2 markets, each with 10 random-direction draws.
+
+
+---
+
+# 3. Non-ORB strategies under funded rules (added 9 Dec 2026)
+
+**Verdict:** None of the three best non-ORB intraday candidates makes reliable money at Lucid Flex or MFFU
+Builder. Each made a little in 2018–22 and lost or broke even in 2023–26. The reason is speed: they earn too
+slowly relative to the $2,000 trailing drawdown. They need months to make the $3,000 target while ordinary losing
+runs blow the account. **For prop accounts, ORB E remains the only strategy in the repo that works.**
+
+The candidates are the only non-ORB intraday rules from this week's research that were positive in both periods.
+Their rules were fixed earlier and were not re-tuned here. IBS and the BTC bot can't be used, because both hold
+positions overnight and the firms require you to be flat at the close.
+
+| Strategy | Own account, per contract a year: 2018–22 → 2023–26 | Best prop result 2018–22 | Same set-up 2023–26 | Random direction 2023–26 |
+|---|---|---|---|---|
+| **A. NQ noise-band momentum** (published intraday momentum: long/short when price leaves its usual range from the open, checked every 30 min) | $1,815 (t 1.7) → $1,665 (t 0.9) per MNQ | MFFU Builder 3 MNQ: +$990 | **−$1,580** (Lucid 3 MNQ −$850) | −$310 to +$420 |
+| **B. ES pivot R1 breakout** (stop 0.25 ADR, target 0.5 ADR) | $650 (t 2.2) → $200 (t 0.5) per MES | Lucid 6 MES: +$1,650 | +$505 (Builder 6 MES +$150) | −$420 to −$515 |
+| **C. NQ prior-week-high breakout** (stop 0.25 ADR) | $300 (t 0.9) → $350 (t 0.7) per MNQ, about 30 trades a year | Lucid 3 MNQ: +$320 | −$210 | −$165 |
+
+Net per year after all fees, median monthly start; sizes 1–3 MNQ or 2–6 MES; evaluations bought again after every
+failure. Full table: `results/prop_other.csv`. Script: `split_2018_2023/prop_other.py`.
+
+## Why ORB E works at a prop firm and these don't
+
+- **Noise-band momentum** earns about $1,700 a year per MNQ on an own account, but its worst day is −$1,000. Its
+  losing runs often reach −$2,000 before it gets to +$3,000, so most evaluations fail. In 2023–26 it bought
+  2–17 evaluations a year and got almost no payouts.
+- **The level breakouts** trade too rarely and earn too little per trade. On ES pivot R1, an evaluation takes
+  about a year to pass at 6 MES. The payout rules (5 days of $150 or more at Lucid; buffers at MFFU) are hard to
+  meet at that pace.
+- **ORB E** has large trend days that can pass an evaluation in a couple of weeks, and its losses are capped by
+  the stop. That profit-to-drawdown shape is what the prop rules reward.
+
+## What this means
+
+- **Don't move prop accounts to any of these.** Keep ORB E on Lucid Flex, with MFFU Builder as the second firm.
+- **For a second strategy beside E, the requirement is:** an intraday rule that makes about $3,000 before it
+  loses $2,000, at a size the account allows. Nothing among the ~110,000 rules tested on this split meets it
+  except ORB E.
+- **Noise-band momentum is a reasonable own-account idea,** but it is weak unseen (t 0.9).
+
+## Caveats
+
+- **The random-direction control mirrors each day's path** (the same timing, the opposite side). It does not
+  re-apply stops, so it is rough for B and C.
+- **C was rebuilt long-only** (breakouts from below), whereas the levels pick also allowed shorts from above.
+- **Same data and rule caveats as sections 1–2.**

@@ -260,4 +260,5 @@ Lucid Flex 50K model, intraday worst open loss from 1-min data, run start every 
 | MFFU Rapid 50K | NQ 2/1 $800 → $4,760 (most NQ sizes lose in training); ES 4/4 $1,430 → $5,430 | Only good in 2023–26 |
 | MFFU Pro 50K | NQ 2/2 $1,750 → $650; ES loses in training at most sizes | Avoid |
 | Lucid Flex 50K, same engine | NQ 3/3 $5,130 → $3,740; ES 4/4 $6,440 → $6,440 | Still first choice |
+| Non-ORB intraday under Lucid Flex / MFFU Builder (prop_other.py): NQ noise-band momentum, ES pivot R1 break, NQ week-high break | 2018–22 +$300 to +$1,650/yr → 2023–26 −$1,580 to +$505/yr (best: ES R1 6 MES Lucid $1,650 → $505) | Rejected: too slow for the $2k trailing drawdown; ORB E is the only prop-suitable rule |
 
