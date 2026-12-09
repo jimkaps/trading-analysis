@@ -1,0 +1,63 @@
+691 coins loaded; eligible counts at 2018-06-01 / 2022-06-01 / 2026-06-01: 12, 320, 413
+
+Benchmarks (daily, compounded):
+  BTC buy & hold: IS: CAGR 36% Sharpe 0.79 DD -81%  OOS: CAGR 5% Sharpe 0.35 DD -67%
+  BTC > 50-day avg (daily check): IS: CAGR 75% Sharpe 1.34 DD -60%  OOS: CAGR 20% Sharpe 0.71 DD -51%
+  BTC > 100-day avg (daily check): IS: CAGR 56% Sharpe 1.09 DD -60%  OOS: CAGR 20% Sharpe 0.72 DD -37%
+  BTC > 200-day avg (daily check): IS: CAGR 21% Sharpe 0.64 DD -64%  OOS: CAGR 25% Sharpe 0.83 DD -32%
+
+=== long: 576 cells ===
+Best IS cell: U=50 L=14 skip=0 K=10 R=7 filter=50
+  IS: CAGR 211% Sharpe 1.98 DD -49% t 3.82 yrs_up 3/4
+  OOS: CAGR -29% Sharpe -0.18 DD -89% t -0.39 yrs_up 1/5
+  robustness: cells=576, cells_eligible=576, IS_share_positive=0.95, OOS_share_positive=0.01, rankcorr_IS_OOS=0.15, top10_OOS_t_mean=-0.49
+  top-10 IS cells:
+ U   L  skip  K  R  filt  IS_cagr  IS_sharpe  IS_dd  OOS_cagr  OOS_sharpe  OOS_dd
+50  14     0 10  7    50     2.11       1.98  -0.49     -0.29       -0.18   -0.89
+50  14     0 10  7   100     2.06       1.87  -0.54     -0.21       -0.05   -0.77
+50 180     0 10  7    50     1.51       1.82  -0.48     -0.35       -0.41   -0.89
+20  14     0 10  7    50     1.59       1.80  -0.47     -0.12        0.05   -0.74
+20  30     0 10  7    50     1.50       1.67  -0.52     -0.16        0.00   -0.70
+50 180     0 10  7   100     1.40       1.66  -0.57     -0.22       -0.12   -0.79
+50  60     0 10  7    50     1.43       1.65  -0.53     -0.49       -0.69   -0.96
+20  14     0 10  7   100     1.44       1.64  -0.49     -0.04        0.20   -0.63
+50  30     0 10  7    50     1.42       1.61  -0.55     -0.40       -0.41   -0.94
+50  14     7 10  7    50     1.32       1.60  -0.56     -0.45       -0.61   -0.95
+  filter 0: median OOS Sharpe -0.78, share OOS CAGR > 0 0%
+  filter 50: median OOS Sharpe -0.28, share OOS CAGR > 0 0%
+  filter 100: median OOS Sharpe -0.30, share OOS CAGR > 0 1%
+  filter 200: median OOS Sharpe -0.26, share OOS CAGR > 0 1%
+
+=== longshort: 576 cells ===
+Best IS cell: U=20 L=14 skip=0 K=5 R=7 filter=0
+  IS: CAGR 37% Sharpe 0.96 DD -47% t 1.85 yrs_up 3/4
+  OOS: CAGR 10% Sharpe 0.46 DD -34% t 1.02 yrs_up 3/5
+  robustness: cells=576, cells_eligible=576, IS_share_positive=0.42, OOS_share_positive=0.17, rankcorr_IS_OOS=0.26, top10_OOS_t_mean=0.72
+  top-10 IS cells:
+ U  L  skip  K  R  filt  IS_cagr  IS_sharpe  IS_dd  OOS_cagr  OOS_sharpe  OOS_dd
+20 14     0  5  7     0     0.37       0.96  -0.47      0.10        0.46   -0.34
+20 30     0 10  7   100     0.22       0.92  -0.19      0.04        0.32   -0.30
+50  7     0 10 30    50     0.26       0.91  -0.22     -0.02        0.02   -0.35
+20 14     0  5  7   200     0.30       0.90  -0.44      0.21        0.84   -0.29
+50  7     0 10 30   100     0.26       0.89  -0.27     -0.01        0.04   -0.34
+50 30     0 10 30    50     0.27       0.87  -0.37     -0.25       -1.15   -0.77
+50 14     0 10  7   100     0.25       0.87  -0.34      0.10        0.55   -0.23
+50  7     0 10 30     0     0.27       0.87  -0.27     -0.07       -0.11   -0.60
+20 14     0  5  7    50     0.28       0.87  -0.49      0.27        1.06   -0.24
+20 14     0  5  7   100     0.28       0.84  -0.42      0.32        1.22   -0.25
+  filter 0: median OOS Sharpe -0.56, share OOS CAGR > 0 6%
+  filter 50: median OOS Sharpe -0.59, share OOS CAGR > 0 12%
+  filter 100: median OOS Sharpe -0.23, share OOS CAGR > 0 23%
+  filter 200: median OOS Sharpe -0.07, share OOS CAGR > 0 28%
+
+LUCK: ranked picks vs 100 random-pick runs with the same U, K, R, filter (long only):
+  U=50 L=14 skip=0 K=10 R=7 filt=50: IS Sharpe 1.98 (random median 1.42, 1% of random >=) | OOS Sharpe -0.18 (random median -0.28, 21% of random >=)
+  U=50 L=14 skip=0 K=10 R=7 filt=100: IS Sharpe 1.87 (random median 1.30, 0% of random >=) | OOS Sharpe -0.05 (random median -0.20, 15% of random >=)
+  U=50 L=180 skip=0 K=10 R=7 filt=50: IS Sharpe 1.82 (random median 1.42, 4% of random >=) | OOS Sharpe -0.41 (random median -0.28, 90% of random >=)
+  U=20 L=14 skip=0 K=10 R=7 filt=50: IS Sharpe 1.80 (random median 1.40, 0% of random >=) | OOS Sharpe 0.05 (random median -0.17, 1% of random >=)
+  U=20 L=30 skip=0 K=10 R=7 filt=50: IS Sharpe 1.67 (random median 1.40, 2% of random >=) | OOS Sharpe 0.00 (random median -0.17, 3% of random >=)
+  U=50 L=180 skip=0 K=10 R=7 filt=100: IS Sharpe 1.66 (random median 1.30, 2% of random >=) | OOS Sharpe -0.12 (random median -0.20, 28% of random >=)
+  U=50 L=60 skip=0 K=10 R=7 filt=50: IS Sharpe 1.65 (random median 1.42, 15% of random >=) | OOS Sharpe -0.69 (random median -0.28, 100% of random >=)
+  U=20 L=14 skip=0 K=10 R=7 filt=100: IS Sharpe 1.64 (random median 1.26, 0% of random >=) | OOS Sharpe 0.20 (random median -0.06, 1% of random >=)
+  U=50 L=30 skip=0 K=10 R=7 filt=50: IS Sharpe 1.61 (random median 1.42, 19% of random >=) | OOS Sharpe -0.41 (random median -0.28, 92% of random >=)
+  U=50 L=14 skip=7 K=10 R=7 filt=50: IS Sharpe 1.60 (random median 1.42, 20% of random >=) | OOS Sharpe -0.61 (random median -0.28, 100% of random >=)

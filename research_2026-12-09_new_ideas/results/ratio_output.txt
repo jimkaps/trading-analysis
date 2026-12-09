@@ -1,0 +1,38 @@
+=== ETHBTC: 768 cells, 2017-07-14 - 2026-11-30 ===
+Best IS cell: tf=4h n=20 z_in=1.5 z_out=0.0 max_hold=90 mode=follow
+  IS: n=404 mean=+1.001% t=3.59 win=0.39 $/yr on $10k=9158 dd=$-2706 yrs_up=5/5
+  OOS: n=520 mean=-0.189% t=-1.45 win=0.28 $/yr on $10k=-1998 dd=$-11123 yrs_up=1/5
+  robustness: cells=768, cells_eligible=514, IS_share_positive=0.47, OOS_share_positive=0.22, rankcorr_IS_OOS=0.72, top10_OOS_t_mean=-0.48
+  revert: cells positive IS 1%, OOS 3%; median t IS -2.72, OOS -1.96
+  follow: cells positive IS 93%, OOS 41%; median t IS 1.67, OOS -0.16
+  top-10 IS cells:
+tf  n  z_in  z_out  max_hold   mode  IS_n   IS_t  IS_mean  OOS_n   OOS_t  OOS_mean
+4h 20   1.5    0.0        90 follow   404 3.5891   0.0100    520 -1.4455   -0.0019
+4h 20   1.5    0.0        42 follow   418 3.5373   0.0095    532 -1.5582   -0.0020
+4h 50   1.5    0.0        42 follow   234 3.4492   0.0171    282 -0.2732   -0.0007
+4h 50   2.0    0.0        90 follow   143 3.3849   0.0274    194 -0.2506   -0.0008
+4h 50   2.5    0.0        90 follow   108 3.2800   0.0300    136  0.0311    0.0001
+4h 20   1.5    0.0        18 follow   509 3.2226   0.0072    605 -1.7028   -0.0019
+4h 50   2.0    0.0        42 follow   167 3.1965   0.0184    211  0.1213    0.0004
+1d 20   1.5    0.0         6 follow   137 3.1905   0.0225    156 -0.1552   -0.0006
+4h 50   1.5    0.0        90 follow   190 3.1883   0.0220    245 -0.0200   -0.0001
+4h 50   2.5    0.0        42 follow   120 3.1149   0.0213    142  0.4625    0.0018
+
+Other pairs (cost 0.38%): the ETHBTC pick on each pair, and the share of all cells positive
+  ADABTC   from 2017-11-30: pick OOS n=509 mean=+0.014% t=0.06 | IS n=380 t=1.97 | cells positive IS 48% OOS 31%
+  AVAXBTC  from 2020-09-22: pick OOS n=515 mean=-0.108% t=-0.50 | IS n=119 t=1.48 | cells positive IS 47% OOS 31%
+  BCHBTC   from 2019-11-28: pick OOS n=531 mean=-0.403% t=-1.58 | IS n=222 t=-0.16 | cells positive IS 37% OOS 27%
+  BNBBTC   from 2017-07-14: pick OOS n=500 mean=-0.146% t=-1.04 | IS n=416 t=1.36 | cells positive IS 50% OOS 22%
+  DOGEBTC  from 2019-07-05: pick OOS n=536 mean=-0.250% t=-0.89 | IS n=277 t=-0.77 | cells positive IS 47% OOS 35%
+  DOTBTC   from 2020-08-18: pick OOS n=535 mean=-0.418% t=-2.28 | IS n=142 t=0.17 | cells positive IS 36% OOS 32%
+  EOSBTC   from 2017-10-11: pick OOS n=354 mean=-0.076% t=-0.27 | IS n=421 t=0.41 | cells positive IS 45% OOS 27%
+  ETCBTC   from 2017-10-12: pick OOS n=522 mean=-0.411% t=-1.78 | IS n=431 t=-0.37 | cells positive IS 45% OOS 33%
+  LINKBTC  from 2017-09-28: pick OOS n=551 mean=-0.290% t=-1.46 | IS n=415 t=1.32 | cells positive IS 40% OOS 24%
+  LTCBTC   from 2017-07-14: pick OOS n=545 mean=-0.435% t=-2.57 | IS n=436 t=-0.10 | cells positive IS 32% OOS 35%
+  SOLBTC   from 2020-04-10: pick OOS n=515 mean=-0.013% t=-0.06 | IS n=162 t=1.33 | cells positive IS 46% OOS 41%
+  TRXBTC   from 2017-10-31: pick OOS n=518 mean=-0.242% t=-1.24 | IS n=411 t=1.24 | cells positive IS 48% OOS 21%
+  XLMBTC   from 2017-12-08: pick OOS n=463 mean=-0.008% t=-0.02 | IS n=397 t=1.41 | cells positive IS 44% OOS 37%
+  XRPBTC   from 2017-11-02: pick OOS n=510 mean=-0.194% t=-0.73 | IS n=407 t=1.70 | cells positive IS 49% OOS 28%
+  pick positive OOS on 1/14 other pairs
+
+LUCK (50 random-walk copies of ETHBTC): best-IS t real=3.59 vs placebo median 2.00, 95th pct 3.61; share >= real 0.06; placebo picks OOS t median -0.22 vs real -1.45

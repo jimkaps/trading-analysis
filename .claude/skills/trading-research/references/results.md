@@ -21,7 +21,8 @@ repo" (`jimkaps/android_kernel_samsung_crespo`, branch `ccr-8e1b69d6-fr2870` or
 9. Prop-firm routes
 10. Adaptive parameters (7 Dec)
 11. SFP leg and BB-B + VOL Pine twin (9 Dec)
-12. Exit methods (9 Dec)
+12. Five more ideas as grid searches (9 Dec)
+13. Exit methods and chart-level stops/targets (9 Dec)
 
 ## 1. Opening range breakout (`FINDINGS_orb_prop.md`, `FINDINGS_2026-11-30_user_orb.md`)
 
@@ -219,8 +220,26 @@ About 115 adaptive variants and 30 gates were tried in total. Don't re-run walk-
 | BB-B + VOL Pine twin on 4h bars (market entries, $1,000, 0.75% / 0.375%) | Binance Sep 2020 – Oct 2026 $3,886 (24.6%/yr, DD 7.2% closed); rebuild VOL trail $3,218 vs $3,835 in the 1-min research | Consistent with 4 Dec |
 | Half-size shorts vs 0.001 BTC minimum | $1,000: 20% of VOL shorts too small (38% in 2025–26); $2,000+: none | Need $2,000+ or accept skips |
 
+## 12. Five more ideas as full grid searches (9 Dec 2026, `FINDINGS_2026-12-09_new_ideas.md`, `research_2026-12-09_new_ideas/`)
 
-## 12. Exit methods (9 Dec 2026, `FINDINGS_2026-12-09_exits.md`, `research_2026-12-09_exits/`)
+Each was picked on an early period and checked on later ones, with a luck control on the whole grid.
+
+| Test | Result | Verdict |
+|---|---|---|
+| Crypto momentum between coins: every Binance USDT coin incl. delisted (691 histories), top 20/50 by volume, lookback 7–180 d, top 3/5/10, weekly/monthly, BTC trend filter, long or long-short (1,152 cells) | Long-only best pick Sharpe 1.98 (2018–21) → −0.18 (2022–26), DD −89%; 95% of cells positive 2018–21, 1% after. Long-short best 0.96 → 0.46 (t 1.0) | Rejected; BTC above its 100-day average beat it (+20%/yr 2022–26) |
+| Month-end stock/bond rebalancing (VFINX vs VUSTX month-to-date; Nasdaq-100 and S&P 500, CFD costs, 1,500 cells each) | Nasdaq grid best t 2.2, below shuffled-signal median 2.6. Fixed test "long 4 days before to 2 after month-end when stocks lagged bonds": S&P +1.15% / +0.88% / +0.93% a trade (t 3.8 / 1.4 / 2.7) vs +0.16 / +0.19 / +0.11% when they led; shuffle p < 0.001; 76–100% of 50 nearby windows agree. Nasdaq weak (t 1.9 / 1.3 / 1.6) | Real on the S&P 500 only, small (~4 trades/yr, ≈ £430/yr per £10k) |
+| Options-expiry week, Nasdaq-100 and S&P 500 1986–2026 (480 cells each) | Nasdaq best t 3.7 → 0.2 / 1.9 (random calendars' picks 0.4 / 1.1); S&P 3.8 → 0.4 / 0.6; "short the week after triple witching" t −0.5 / 0.0 / −0.9 | Rejected |
+| BTC CME gap, 441 weekends Dec 2017 – May 2026 (CME 24/7 since then), 320 cells | Gaps revisited within a week 70% vs 57% for placebo windows, but every fade cell lost in 2022–26; best early pick worse than 94% of placebos | Rejected |
+| ETH/BTC ratio z-score mean reversion and trend, 4h/1d, plus 14 coin/BTC pairs (768 cells each) | Reversion positive in 1% / 3% of cells; trend 93% → 41%, best pick t 3.6 → −1.5, positive on 1 of 14 other pairs | Rejected |
+
+| Month-end rule vs the IBS app rule, day by day 1999–2026 (`month_end_ibs_overlap.py`) | 19% of month-end days are IBS days, but half the month-end profit is on them (IBS +0.60%/day inside the windows vs +0.21% outside). On IBS-free days: £212 / £130 a year per £10k, Sharpe 0.27 / 0.25; IBS + it on IBS-free days Sharpe 0.69 / 1.05 vs IBS alone 0.63 / 1.05 | Adds little to IBS; closed. Not to be used as an IBS filter |
+
+About 17,000 cells in total. All five are closed: don't re-run these ideas with other settings.
+
+Not tested on purpose: NR7/inside-bar breakouts (covered by the Bollinger and Strat searches) and post-earnings
+drift (no earnings data). See the findings file for the reasons.
+
+## 13. Exit methods (9 Dec 2026, `FINDINGS_2026-12-09_exits.md`, `research_2026-12-09_exits/`)
 
 87 variants, entries fixed (paired with the current exit), 3 periods each (IBS 2). Methods: swing-structure trail
 and first stop, Parabolic SAR, volatility-regime wider/tighter stops and regime-switched TP or SAR, partial
@@ -231,7 +250,6 @@ profits, break-even, partial + break-even.
 | BTC SFP / VOL / BB-B (2017–19, 2020–22, 2022–26) | 9 of 117 beat the current exit in all periods (≈ 15 by luck). Partials, SAR, swing first stops lose on every leg and period. BB-B wider stop when volatile: +0.03 to +0.47R but drawdown 11.6R → 23–33R in 2022–26, random regime labels as good in 2017–22. BB-B swing trail n 5–8: gain mostly 2017–19, t ≤ 1.2. VOL break-even at 1R: +0.01–0.02R (the ratchet already does it) | Keep current exits |
 | IBS app rule (QQQ daily 2001–14 / 2015–26) | 14 variants, none better in both periods; structure stops worst (score 95–122 vs 743 in 2001–14) | Keep next-close exit |
 | NQ ORB E (2014–19, 2020–23, 2024–26) | 34 variants, none beats E in all periods ($ or $/DD). 5-min swing trails and SAR cost $5–14k/yr in 2020–26; break-even at 0.5 ADR helps 2014–19 (+$310/yr) but costs later; nothing rescues 2014–19 | Keep E |
-
 | Stops / targets at chart levels: prior-day and prior-week high/low/close, today's open, Fibonacci extensions and retracements, untaken swing highs/lows, equal-high/low pools (40 variants; luck check = level distances shuffled between trades) | Targets cut profit on SFP, BB-B and ORB E almost everywhere. BTC: 3 of 39 pass three periods (≈ 5 by luck), none beats shuffled distances. ORB: none beats E; prior-day target makes 2014–19 ≈ break-even (luck 0.05) but costs $2–3.9k/yr in 2020–26. IBS: signal-day-high target 833 / 681 vs 743 / 756; equal-lows stop +£1–2/yr (rare) | Don't use level-based exits |
 
 Don't re-test exit families or level-based stops/targets on these strategies.

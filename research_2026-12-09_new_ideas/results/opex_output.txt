@@ -1,0 +1,42 @@
+
+=== NDX: 480 cells, 492 opex months ===
+Best IS cell: e=-7 h=5 side=long months=other
+  IS: n=160 mean=+1.067% t=3.71 win=0.64 £/yr(£10k)=854 dd=£-1397 yrs_up=17/20
+  OOS1: n=80 mean=+0.074% t=0.22 win=0.66 £/yr(£10k)=60 dd=£-3121 yrs_up=6/10
+  OOS2: n=88 mean=+0.592% t=1.89 win=0.64 £/yr(£10k)=474 dd=£-1590 yrs_up=9/11
+  robustness: cells=480, cells_eligible=480, IS_share_positive=0.40, OOS1_share_positive=0.40, OOS2_share_positive=0.44, rankcorr_IS_OOS1=0.20, top10_OOS1_t_mean=0.57, rankcorr_IS_OOS2=0.49, top10_OOS2_t_mean=0.85
+  top-10 IS cells:
+ e  h  side months  IS_n   IS_t  OOS1_t  OOS2_t  OOS1_mean  OOS2_mean
+-7  5  long  other   160 3.7142  0.2230  1.8901     0.0007     0.0059
+-1  1 short  other   160 3.4160 -0.3297  1.2739    -0.0005     0.0017
+-6  5  long  other   160 3.3614 -0.4335  0.7556    -0.0017     0.0021
+-1  2 short  other   160 3.3470 -0.7047 -0.1200    -0.0018    -0.0002
+ 2 10  long  other   160 3.3425  2.3407  1.4748     0.0085     0.0056
+ 1 10  long    all   240 3.2333  1.3926  0.9774     0.0047     0.0036
+-1  2 short    all   240 3.0655 -1.1882 -0.3338    -0.0023    -0.0005
+ 1 10  long  other   160 3.0538  2.4315  0.6699     0.0088     0.0029
+ 5  5  long    all   240 2.9703  0.5994  0.6037     0.0018     0.0014
+ 2 10  long    all   240 2.9139  1.3318  1.2863     0.0045     0.0041
+  folk rule 'short the week after triple witching': IS t -0.54, OOS1 t 0.03, OOS2 t -0.88
+  LUCK (200 random-anchor calendars): best-IS t real=3.71 vs placebo median 2.70, 95th pct 3.62; share placebos >= real 0.04
+  placebo picks OOS1 t median 0.37, OOS2 t median 1.13; real pick OOS1 t 0.22, OOS2 t 1.89
+
+=== GSPC: 480 cells, 492 opex months ===
+Best IS cell: e=5 h=5 side=long months=all
+  IS: n=240 mean=+0.504% t=3.76 win=0.66 £/yr(£10k)=604 dd=£-2078 yrs_up=15/20
+  OOS1: n=120 mean=+0.094% t=0.36 win=0.52 £/yr(£10k)=112 dd=£-1635 yrs_up=7/10
+  OOS2: n=132 mean=+0.109% t=0.60 win=0.58 £/yr(£10k)=130 dd=£-1951 yrs_up=8/11
+  robustness: cells=480, cells_eligible=480, IS_share_positive=0.30, OOS1_share_positive=0.36, OOS2_share_positive=0.42, rankcorr_IS_OOS1=0.24, top10_OOS1_t_mean=0.35, rankcorr_IS_OOS2=0.37, top10_OOS2_t_mean=0.63
+  top-10 IS cells:
+ e  h side months  IS_n   IS_t  OOS1_t  OOS2_t  OOS1_mean  OOS2_mean
+ 5  5 long    all   240 3.7575  0.3579  0.5962     0.0009     0.0011
+ 5  5 long  other   160 3.7396  0.2362  0.2493     0.0008     0.0005
+ 2 10 long  other   160 3.2144  1.0428  1.1108     0.0033     0.0031
+ 1 10 long  other   160 3.0315  1.2076  0.3115     0.0038     0.0010
+ 1 10 long    all   240 2.7853  0.5162  0.8862     0.0015     0.0027
+ 2 10 long    all   240 2.6215  0.4089  1.1299     0.0012     0.0028
+ 4 10 long  other   160 2.5248 -0.2782  0.2154    -0.0009     0.0008
+-5  3 long  other   160 2.5190 -0.4159  0.3186    -0.0009     0.0005
+ 4  5 long    all   241 2.4931  0.2416  0.7805     0.0005     0.0013
+ 5 10 long  other   160 2.4847  0.1887  0.7292     0.0007     0.0024
+  folk rule 'short the week after triple witching': IS t 0.75, OOS1 t 0.45, OOS2 t -0.86
