@@ -31,6 +31,9 @@ sleeve (paper or half size); BTC wick catcher (small forward test); QQQ opening-
 | Check which trailing stop the live Phemex bot uses (live rule: move only at 4h closes, to close − k × ATR) | Send its stop history or `trades_journal.jsonl` | [FINDINGS_2026-12-09_gaps.md](FINDINGS_2026-12-09_gaps.md), section 1 |
 | Account and execution to-dos of 1 Dec: maker-first entries and ≤ 3× leverage on the Phemex bot, Lucid cushion before payout, IBS app signing key, Trading 212 £ order box, log every fill, sizes for IBS and BTC, T3 sleeve yes/no | You | [ACTION_PLAN_2026-12-01.md](ACTION_PLAN_2026-12-01.md) |
 | Optional: SFP 5 bp pull-back filter on the real Pine rules; wick catcher and QQQ fade paper tests | Optional | [STRATEGIES.md](STRATEGIES.md) |
+| Optional, Claude can do on request: delete the 10 old merged `ccr-*` work branches on GitHub | Say yes | — |
+| Optional, Claude can do on request: make the reference bot `execution/bot/sfp_vol_bot.py` trail like the live rule (ratchet to close − k × ATR at 4h closes). Doesn't touch the live bot | Say yes | [FINDINGS_2026-12-09_gaps.md](FINDINGS_2026-12-09_gaps.md), section 1 |
+| When you have fills (Phemex, Lucid, Trading 212): Claude matches them trade by trade to the backtests | Send exports | Skill `SKILL.md`, "Checking live results" |
 | If Lucid automation is switched on: trade MNQH2027 from 10 Dec 2026 (contract roll) | You | [LUCID_AUTOMATION.md](LUCID_AUTOMATION.md) |
 
 ## Already tested: verdicts
@@ -63,6 +66,7 @@ robust edges (IBS and BTC trend) in steps, and the T3 trend sleeve. No short-ter
 | Document | What it is |
 |---|---|
 | [STRATEGIES.md](STRATEGIES.md) | The live strategies: exact rules, sizes, alerts; candidates; retired list |
+| [HANDOFF_2026-12-09.md](HANDOFF_2026-12-09.md) | Where to pick up: state at the end of 9 Dec and what to do next |
 | [FINDINGS_2026-12-09_new_ideas.md](FINDINGS_2026-12-09_new_ideas.md) | Latest: five untested ideas run as full grid searches; all rejected |
 | [FINDINGS_2026-12-09_gaps.md](FINDINGS_2026-12-09_gaps.md) | Every earlier open item checked (SFP leg, BB-B Pine, minimum order sizes, forward-test pass mark) |
 | [ACTION_PLAN_2026-12-01.md](ACTION_PLAN_2026-12-01.md) | What to change in execution and accounts, in order |
