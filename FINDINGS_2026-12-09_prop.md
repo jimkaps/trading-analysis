@@ -313,3 +313,39 @@ look good in a backtest. A–C don't beat that.
   unconfirmed payout rules.
 - **Variants:** A 16, B 20, C 16, D 27 settings, × 3 sizes × 2 plans × 2 periods. Random-side grids: 3 draws.
   Unseen-period random checks: 20 draws per pick.
+
+
+## P&L and correlation with ORB E and IBS (added 9 Dec 2026, `split_2018_2023/vb_pnl.py`, `results/vb_pnl.txt`)
+
+Own-account P&L. The volatility breakout (VB) and ORB E are at 1 MNQ; IBS is at £2,000 a trade (≈ $2,500).
+VB trades: `results/vb_trades_tg1.csv` and `vb_trades_notg.csv`.
+
+| Year | VB (target 1 ADR) | VB (no target) | ORB E | IBS | VB + E + IBS |
+|---|---|---|---|---|---|
+| 2018 | 1,361 | 1,852 | 1,617 | 61 | 3,040 |
+| 2019 | 458 | 473 | −1,773 | 233 | −1,083 |
+| 2020 | −1,281 | −1,322 | 4,459 | 351 | 3,529 |
+| 2021 | 2,856 | 2,666 | 610 | 38 | 3,504 |
+| 2022 | 8,202 | 8,616 | 11,503 | 640 | 20,345 |
+| 2023 | −838 | −434 | 5,259 | 23 | 4,444 |
+| 2024 | 478 | 501 | 4,371 | 135 | 4,985 |
+| 2025 | 2,657 | 2,757 | 10,460 | 454 | 13,571 |
+| 2026 (to 13 Nov) | 7,431 | 9,508 | 17,557 | 117 | 25,104 |
+
+| 2018–26 | $ a year | Worst drawdown | Sharpe | Months positive |
+|---|---|---|---|---|
+| VB (target 1 ADR) | 2,395 | −3,186 | 0.94 | 62% |
+| VB (no target) | 2,765 | −2,768 | 0.97 | 61% |
+| ORB E | 6,072 | −7,228 | 1.03 | 59% |
+| IBS | 230 | −232 | 1.00 | 56% |
+| ORB E + IBS | 6,302 | −7,232 | 1.07 | 59% |
+| **VB + ORB E + IBS** | **8,697** | **−7,109** | **1.33** | 60% |
+
+**Correlation (2018–26):**
+- **VB vs ORB E:** 0.04 daily and 0.13 monthly. They trade opposite directions on 49% of the days both trade.
+  On E's worst 5% of days, VB averaged +$152.
+- **VB vs IBS:** 0.01 daily and −0.06 monthly.
+- **ORB E vs IBS:** 0.10 daily and 0.25 monthly.
+
+Adding VB to E + IBS raised profit by about $2.4k a year at the same worst drawdown, and lifted the Sharpe from 1.07
+to 1.33. In 2023–26 alone the monthly correlation of VB with E was higher (0.22).
