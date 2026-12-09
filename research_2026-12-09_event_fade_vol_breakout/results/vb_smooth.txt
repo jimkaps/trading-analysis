@@ -1,0 +1,56 @@
+Per 1 MNQ, own money, by year:
+      EventFade  ORB15  MethodE    VB
+2019       -107     52    -1642   551
+2020        177   -461     3563  -466
+2021       1113    774      302  3325
+2022       1651   5116    12868  8082
+2023       1224   3735     5664   -78
+2024       1283   3277     4781  2986
+2025       2376   5794     8623  5241
+2026        365    941    21901  3530
+
+=== One account, each strategy, eval/funded sizes ===
+EventFade eval 6/funded 2 (evals 4, busts 1)   net $   8,934 | longest flat  995 d | 3-mo up 40% | 6-mo up 62% | worst 6-mo $   -115 | months with cash in 14%
+EventFade eval 4/funded 1 (evals 1, busts 0)   net $   6,157 | longest flat 1123 d | 3-mo up 35% | 6-mo up 61% | worst 6-mo $   -115 | months with cash in 12%
+EventFade eval 6/funded 1 (evals 3, busts 0)   net $   6,055 | longest flat 1219 d | 3-mo up 35% | 6-mo up 61% | worst 6-mo $   -115 | months with cash in 12%
+EventFade eval 3/funded 1 (evals 1, busts 0)   net $   5,979 | longest flat 1219 d | 3-mo up 35% | 6-mo up 61% | worst 6-mo $   -115 | months with cash in 12%
+ORB15 eval 3/funded 3 (evals 40, busts 12)     net $  36,875 | longest flat  643 d | 3-mo up 60% | 6-mo up 78% | worst 6-mo $ -1,150 | months with cash in 36%
+ORB15 eval 6/funded 3 (evals 71, busts 16)     net $  33,423 | longest flat  638 d | 3-mo up 58% | 6-mo up 78% | worst 6-mo $ -1,725 | months with cash in 36%
+ORB15 eval 4/funded 3 (evals 48, busts 13)     net $  37,637 | longest flat  638 d | 3-mo up 58% | 6-mo up 76% | worst 6-mo $ -1,380 | months with cash in 35%
+ORB15 eval 3/funded 2 (evals 40, busts 8)      net $  28,831 | longest flat  643 d | 3-mo up 55% | 6-mo up 73% | worst 6-mo $ -1,265 | months with cash in 35%
+MethodE eval 2/funded 2 (evals 81, busts 25)   net $  59,068 | longest flat  574 d | 3-mo up 51% | 6-mo up 72% | worst 6-mo $ -1,725 | months with cash in 33%
+MethodE eval 2/funded 1 (evals 73, busts 23)   net $  30,553 | longest flat  583 d | 3-mo up 61% | 6-mo up 72% | worst 6-mo $ -1,495 | months with cash in 35%
+MethodE eval 3/funded 2 (evals 119, busts 28)  net $  59,939 | longest flat  597 d | 3-mo up 55% | 6-mo up 70% | worst 6-mo $ -2,185 | months with cash in 36%
+MethodE eval 3/funded 3 (evals 123, busts 28)  net $  75,245 | longest flat  730 d | 3-mo up 55% | 6-mo up 69% | worst 6-mo $ -2,300 | months with cash in 37%
+VB eval 3/funded 1 (evals 16, busts 4)         net $  14,719 | longest flat  885 d | 3-mo up 66% | 6-mo up 74% | worst 6-mo $ -1,035 | months with cash in 36%
+VB eval 2/funded 1 (evals 10, busts 3)         net $  15,657 | longest flat 1038 d | 3-mo up 53% | 6-mo up 63% | worst 6-mo $   -345 | months with cash in 31%
+VB eval 4/funded 1 (evals 26, busts 5)         net $  11,930 | longest flat 1024 d | 3-mo up 55% | 6-mo up 63% | worst 6-mo $ -1,380 | months with cash in 32%
+VB eval 6/funded 1 (evals 42, busts 4)         net $  11,791 | longest flat 1017 d | 3-mo up 58% | 6-mo up 60% | worst 6-mo $ -2,300 | months with cash in 35%
+
+=== VB with an equity-curve filter (trade only when the 1-MNQ VB equity is above its N-day average; else sit out) ===
+VB filter none, eval 2/funded 1, own 1 MNQ $23,172 net $  15,657 | longest flat 1038 d | 3-mo up 53% | 6-mo up 63% | worst 6-mo $   -345 | months with cash in 31%
+VB filter none, eval 3/funded 2, own 1 MNQ $23,172 net $  16,818 | longest flat  927 d | 3-mo up 46% | 6-mo up 54% | worst 6-mo $ -1,035 | months with cash in 25%
+VB filter 40, eval 2/funded 1, own 1 MNQ $8,434 net $   7,752 | longest flat 1157 d | 3-mo up 29% | 6-mo up 40% | worst 6-mo $   -575 | months with cash in 15%
+VB filter 40, eval 3/funded 2, own 1 MNQ $8,434 net $  13,667 | longest flat 1087 d | 3-mo up 38% | 6-mo up 49% | worst 6-mo $   -690 | months with cash in 19%
+VB filter 60, eval 2/funded 1, own 1 MNQ $12,065 net $  10,399 | longest flat 1087 d | 3-mo up 43% | 6-mo up 52% | worst 6-mo $   -460 | months with cash in 22%
+VB filter 60, eval 3/funded 2, own 1 MNQ $12,065 net $   9,616 | longest flat 1050 d | 3-mo up 30% | 6-mo up 40% | worst 6-mo $   -805 | months with cash in 16%
+VB filter 100, eval 2/funded 1, own 1 MNQ $15,220 net $  12,125 | longest flat 1108 d | 3-mo up 37% | 6-mo up 43% | worst 6-mo $   -345 | months with cash in 21%
+VB filter 100, eval 3/funded 2, own 1 MNQ $15,220 net $  12,361 | longest flat 1102 d | 3-mo up 29% | 6-mo up 36% | worst 6-mo $   -575 | months with cash in 15%
+VB filter 150, eval 2/funded 1, own 1 MNQ $15,580 net $  12,620 | longest flat 1099 d | 3-mo up 47% | 6-mo up 60% | worst 6-mo $   -460 | months with cash in 27%
+VB filter 150, eval 3/funded 2, own 1 MNQ $15,580 net $  12,510 | longest flat 1102 d | 3-mo up 32% | 6-mo up 38% | worst 6-mo $ -1,035 | months with cash in 17%
+VB filter 200, eval 2/funded 1, own 1 MNQ $20,803 net $  12,848 | longest flat 1067 d | 3-mo up 47% | 6-mo up 62% | worst 6-mo $   -345 | months with cash in 26%
+VB filter 200, eval 3/funded 2, own 1 MNQ $20,803 net $  20,078 | longest flat 1134 d | 3-mo up 31% | 6-mo up 37% | worst 6-mo $ -1,035 | months with cash in 20%
+
+=== Several accounts, one per strategy (best sizes above), cash summed ===
+VB                                             net $  14,719 | longest flat  885 d | 3-mo up 66% | 6-mo up 74% | worst 6-mo $ -1,035 | months with cash in 36%
+VB + EventFade                                 net $  23,653 | longest flat  995 d | 3-mo up 68% | 6-mo up 77% | worst 6-mo $   -230 | months with cash in 43%
+VB + ORB15                                     net $  51,594 | longest flat  643 d | 3-mo up 67% | 6-mo up 77% | worst 6-mo $ -2,185 | months with cash in 53%
+VB + MethodE                                   net $  73,787 | longest flat  574 d | 3-mo up 66% | 6-mo up 80% | worst 6-mo $ -1,821 | months with cash in 45%
+VB + EventFade + ORB15                         net $  60,527 | longest flat  903 d | 3-mo up 70% | 6-mo up 79% | worst 6-mo $ -1,159 | months with cash in 56%
+VB + EventFade + MethodE                       net $  82,721 | longest flat  574 d | 3-mo up 70% | 6-mo up 81% | worst 6-mo $ -1,369 | months with cash in 49%
+VB + EventFade + ORB15 + MethodE               net $ 119,596 | longest flat  643 d | 3-mo up 81% | 6-mo up 86% | worst 6-mo $   -920 | months with cash in 62%
+
+  sizes used: EventFade eval 6/funded 2, ORB15 eval 3/funded 3, MethodE eval 2/funded 2, VB eval 3/funded 1
+
+=== Two accounts on VB only (second one started 6 months later) ===
+VB x2 staggered                                net $  28,978 | longest flat 1017 d | 3-mo up 66% | 6-mo up 74% | worst 6-mo $ -2,070 | months with cash in 36%

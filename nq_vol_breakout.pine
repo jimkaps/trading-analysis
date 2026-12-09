@@ -7,13 +7,13 @@
 //   1. At 09:30, place a buy stop at open + 0.3 x yesterday's session range and a sell stop at open - 0.3 x it.
 //   2. The first one that fills (09:31-15:54) is the trade; the other is cancelled. One trade a day.
 //   3. Stop 0.15 x the 14-session average range from the fill; target 1 x that average (0 = no target).
-//   4. Flat at 15:55.
-//   Narrow-day filter (on by default, for own money): only trade if yesterday's range was below its
-//   20-session average. Backtest: same profit in 2023-26, longest flat spell 634 -> 359 days.
-//   For prop accounts (Lucid / MFFU) turn the filter off: there it mostly removes trades.
+//   4. No new entries after 10:30 (pending stops cancelled). Flat at 15:55.
+//   Default (2026-12-09 grid): no narrow-day filter, last entry 10:30. Backtest 2019-Nov 2026, 1 MNQ:
+//   +$2.9k/yr, max DD $2.5k; same settings with entries all day: +$2.6k/yr.
+//   Optional narrow-day filter: only trade if yesterday's range was below its 20-session average.
 // Use on MNQ1! (or NQ1!), 1-minute chart. Skip US half-days (they don't count in the backtest).
-strategy("NQ Volatility Breakout", shorttitle="NQ VB", overlay=true,
-     initial_capital=25000, default_qty_type=strategy.fixed, default_qty_value=1,
+strategy("NQ Vol Breakout TEST", shorttitle="NQ VB TEST", overlay=true,
+     initial_capital=25000, margin_long=0, margin_short=0, default_qty_type=strategy.fixed, default_qty_value=1,
      commission_type=strategy.commission.cash_per_contract, commission_value=0.62,
      slippage=2, calc_on_every_tick=false, process_orders_on_close=false)
 
@@ -22,12 +22,16 @@ kBand     = input.float(0.3, "Band (x yesterday's session range)", step=0.05)
 slADR     = input.float(0.15, "Stop (x 14-session average range)", step=0.01)
 tpADR     = input.float(1.0, "Target (x 14-session average range, 0 = none)", step=0.1,
      tooltip="1.0 for own money and Lucid Flex. 0 (no target, exit at 15:55) for MFFU Builder.")
-useNarrow = input.bool(true, "Only after a narrower-than-average day",
-     tooltip="Trade only if yesterday's session range was below its average over the lookback. On for own money; off for prop accounts.")
+useNarrow = input.bool(false, "Only after a narrower-than-average day",
+     tooltip="Trade only if yesterday's session range was below its average over the lookback. Off by default (the 10:30 cutoff does better).")
 nAvg      = input.int(20, "Narrow-day lookback (sessions)", minval=5)
 qtyIn     = input.int(1, "Contracts", minval=1,
      tooltip="Backtests used 3 MNQ for own money / Lucid Flex 50K / MFFU Builder 50K.")
 showLvls  = input.bool(true, "Plot breakout levels")
+adrLen    = input.int(14, "Average-range length (sessions)", minval=3, maxval=100)
+bandBase  = input.string("Prior range", "Band measured from", options=["Prior range", "Average range"])
+lastEntry = input.int(1030, "Last entry time (HHMM, New York)", tooltip="Pending stop orders are cancelled after this time. 1030 = default; 1554 = all day (original branch rule).")
+lastEntryM = int(lastEntry / 100) * 60 + lastEntry % 100
 
 tz = "America/New_York"
 RTH_START = 570   // 09:30
@@ -73,11 +77,12 @@ if newSess
     sLo := low
     n = array.size(ranges)
     prng := n > 0 ? array.get(ranges, n - 1) : na
-    adr  := n >= 14 ? lastMean(ranges, 14) : na
+    adr  := n >= adrLen ? lastMean(ranges, adrLen) : na
     avgN := n >= nAvg ? lastMean(ranges, nAvg) : na
     filtered := useNarrow and not (prng < avgN)
-    bu := open + kBand * prng
-    bd := open - kBand * prng
+    bandW = bandBase == "Average range" ? adr : prng
+    bu := open + kBand * bandW
+    bd := open - kBand * bandW
     armed := not na(prng) and not na(adr) and not filtered
     traded := false
     closedAtStart := strategy.closedtrades
@@ -98,11 +103,16 @@ slPts = slADR * adr
 tpPts = tpADR > 0 ? tpADR * adr : na
 pastExit = inRTH and mEndAdj >= RTH_END
 
-if armed and not traded and inRTH and not pastExit and strategy.position_size == 0
+if armed and not traded and inRTH and not pastExit and strategy.position_size == 0 and m < lastEntryM
     strategy.entry("Long",  strategy.long,  qty=qtyIn, stop=bu, oca_name="vb", oca_type=strategy.oca.cancel,
          alert_message=tag + "LONG ENTRY filled, buy stop " + px(bu) + " | SL " + px(bu - slPts) + " | TP " + px(bu + tpPts))
     strategy.entry("Short", strategy.short, qty=qtyIn, stop=bd, oca_name="vb", oca_type=strategy.oca.cancel,
          alert_message=tag + "SHORT ENTRY filled, sell stop " + px(bd) + " | SL " + px(bd + slPts) + " | TP " + px(bd - tpPts))
+
+// No new entries after the last entry time
+if armed and inRTH and m >= lastEntryM and strategy.position_size == 0
+    strategy.cancel("Long")
+    strategy.cancel("Short")
 
 // Stop and target measured from the actual fill (attached as soon as the entry orders are out)
 if armed
@@ -128,6 +138,14 @@ if pastExit and armed
     strategy.cancel_all()
     if strategy.position_size != 0
         strategy.close_all(comment="Time exit", alert_message=tag + (strategy.position_size > 0 ? "LONG" : "SHORT") + " EXIT: 15:55 time exit")
+    armed := false
+    traded := true
+
+// Half-days (session halts at 13:00, so 15:55 never comes): cancel and flatten on the first bar after the session
+if not inRTH and (armed or strategy.position_size != 0)
+    strategy.cancel_all()
+    if strategy.position_size != 0
+        strategy.close_all(comment="Session end", alert_message=tag + (strategy.position_size > 0 ? "LONG" : "SHORT") + " EXIT: session ended early")
     armed := false
     traded := true
 

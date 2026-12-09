@@ -1,0 +1,48 @@
+USA500IDXUSD  bars 802880  2013-01-01 00:40:00-05:00 .. 2026-11-30 18:55:00-05:00
+
+PART A - fade the spike bar at other times (k3 L10 W60 skip0.05, 1x stop/target)
+                                   |            2013-18 |            2019-22 |         2023-Mar24 |             Apr24+ || 2019+ (1 MNQ)
+LIVE v2: 08:30 + 14:00             |   97 -0.05R t -0.5 |   79 +0.07R t  0.7 |   24 +0.18R t  1.0 |   42 +0.27R t  2.0 || 2019+  18.3/yr $   119/yr
+08:30 only                         |   37 +0.01R t  0.1 |   53 -0.02R t -0.2 |   13 +0.11R t  0.5 |   29 +0.11R t  0.7 || 2019+  12.0/yr $    53/yr
+14:00 only                         |   60 -0.09R t -0.7 |   26 +0.25R t  1.4 |   11 +0.26R t  1.0 |   13 +0.62R t  3.0 || 2019+   6.3/yr $    66/yr
+10:00 (ISM/confidence data)        |   10 -0.46R t -1.6 |   16 +0.20R t  0.9 |    1 -0.03R t  nan |    8 +0.10R t  0.4 || 2019+   3.2/yr $    35/yr
+09:30 opening bar                  |    6 -0.58R t -1.6 |    8 +0.04R t  0.1 |    0   --        |    8 -0.36R t -1.1 || 2019+   2.0/yr $    -4/yr
+09:45 (PMI)                        |   10 +0.19R t  0.6 |    8 -0.03R t -0.1 |    4 -0.59R t -2.2 |    5 -0.65R t -1.6 || 2019+   2.1/yr $   -39/yr
+10:30 (EIA oil / other)            |    9 -0.32R t -0.9 |   10 +0.26R t  0.9 |    0   --        |    8 +0.31R t  0.9 || 2019+   2.3/yr $    35/yr
+pre-market 07:00-08:25             |  244 -0.41R t -6.5 |  214 -0.28R t -4.0 |   21 -0.03R t -0.1 |  117 -0.05R t -0.5 || 2019+  44.4/yr $   -79/yr
+open 09:35-09:55                   |   32 -0.22R t -1.4 |   31 -0.20R t -1.3 |    6 -0.42R t -1.3 |   14 -0.53R t -2.3 || 2019+   6.4/yr $  -102/yr
+midday 10:05-13:55 (no 10:30)      |  460 -0.29R t -6.3 |  370 -0.11R t -2.3 |   64 -0.18R t -1.5 |  223 -0.15R t -2.3 || 2019+  83.0/yr $  -313/yr
+afternoon 14:05-15:45              |  285 -0.21R t -3.8 |  202 -0.09R t -1.3 |   43 -0.04R t -0.3 |  139 -0.01R t -0.1 || 2019+  48.5/yr $   -45/yr
+close 15:50-16:10                  |   63 -0.63R t -5.0 |   16 -0.07R t -0.3 |    1 -0.37R t  nan |   19 +0.10R t  0.6 || 2019+   4.5/yr $   -11/yr
+after-hours earnings 16:15-16:45   |   38 -infR t  nan |    0   --        |    0   --        |    0   --        || 2019+   0.0/yr $     0/yr
+evening 18:00-23:55 (Asia)         |  489 -0.80R t-16.1 |  589 -0.28R t -7.5 |  111 -0.22R t -2.7 |  388 -0.21R t -4.7 || 2019+ 137.4/yr $  -339/yr
+overnight 00:00-03:55 (Europe)     |  529 -0.66R t-13.4 |  461 -0.29R t -6.2 |   71 -0.08R t -0.7 |  304 -0.26R t -4.7 || 2019+ 105.6/yr $  -261/yr
+Europe 04:00-06:55                 |  407 -0.36R t -7.6 |  353 -0.20R t -4.1 |   50 -0.22R t -1.7 |  212 -0.22R t -3.3 || 2019+  77.7/yr $  -225/yr
+ALL RTH non-event 09:30-15:45      |  748 -0.26R t -7.5 |  570 -0.09R t -2.4 |  109 -0.15R t -1.8 |  370 -0.13R t -2.8 || 2019+ 132.4/yr $  -443/yr
+
+Unscheduled spikes: 5m range >= k x mean of the previous 12 bars (1 h), RTH 09:35-15:45, not 10:00/14:00 slots
+unscheduled spike k3               |  681 -0.30R t -8.3 |  430 -0.16R t -3.7 |   92 -0.07R t -0.7 |  238 -0.23R t -3.9 || 2019+  96.0/yr $  -455/yr
+  ...and >=3x its slot mean        |  172 -0.17R t -2.5 |  111 -0.28R t -3.7 |   33 +0.01R t  0.1 |   78 -0.25R t -2.6 || 2019+  28.0/yr $  -294/yr
+unscheduled spike k4               |  183 -0.24R t -3.5 |  129 -0.29R t -4.0 |   28 -0.14R t -0.9 |   51 -0.00R t -0.0 || 2019+  26.3/yr $  -193/yr
+  ...and >=3x its slot mean        |   62 -0.05R t -0.4 |   50 -0.32R t -3.2 |   16 -0.09R t -0.4 |   29 -0.01R t -0.1 || 2019+  12.0/yr $  -160/yr
+unscheduled spike k5               |   69 -0.42R t -4.1 |   41 -0.38R t -3.1 |    9 +0.07R t  0.3 |   18 +0.05R t  0.3 || 2019+   8.6/yr $   -89/yr
+  ...and >=3x its slot mean        |   21 -0.41R t -2.6 |   22 -0.29R t -2.0 |    8 -0.03R t -0.1 |   13 +0.08R t  0.4 || 2019+   5.4/yr $   -80/yr
+unscheduled spike k6               |   19 -0.62R t -3.7 |   21 -0.48R t -3.2 |    5 +0.00R t  0.0 |    6 -0.16R t -0.4 || 2019+   4.0/yr $   -94/yr
+  ...and >=3x its slot mean        |    6 -0.16R t -0.4 |   16 -0.35R t -2.2 |    4 -0.23R t -0.8 |    6 -0.16R t -0.4 || 2019+   3.3/yr $   -89/yr
+unscheduled spike k4 overnight     |  451 -0.89R t-15.9 |  330 -0.36R t -7.4 |   60 -0.06R t -0.5 |  123 -0.26R t -3.4 || 2019+  64.8/yr $  -191/yr
+unscheduled spike k6 overnight     |  103 -0.82R t -7.3 |   64 -0.29R t -2.9 |    3 +0.11R t  0.2 |   25 -0.11R t -0.7 || 2019+  11.6/yr $   -46/yr
+
+PART B - volume on the live v2 trades (Dukascopy tick volume as a proxy). Cut = 2019-22 median.
+                                   |            2013-18 |            2019-22 |         2023-Mar24 |             Apr24+ || 2019+ (1 MNQ)
+all v2 trades                      |   97 -0.05R t -0.5 |   79 +0.07R t  0.7 |   24 +0.18R t  1.0 |   42 +0.27R t  2.0 || 2019+  18.3/yr $   119/yr
+event-bar volume vs slot <= 3.76   |   65 -0.22R t -1.9 |   40 +0.17R t  1.3 |    9 +0.19R t  0.6 |   16 -0.02R t -0.1 || 2019+   8.2/yr $    32/yr
+event-bar volume vs slot >  3.76   |   32 +0.30R t  2.0 |   39 -0.04R t -0.2 |   15 +0.18R t  0.8 |   26 +0.44R t  2.8 || 2019+  10.1/yr $    87/yr
+trigger-bar vol / event-bar vol <= 0.54 |   27 +0.24R t  1.6 |   40 +0.05R t  0.4 |   10 -0.15R t -0.6 |   15 +0.12R t  0.5 || 2019+   8.2/yr $    54/yr
+trigger-bar vol / event-bar vol >  0.54 |   70 -0.16R t -1.4 |   39 +0.09R t  0.6 |   14 +0.42R t  1.9 |   27 +0.35R t  2.1 || 2019+  10.1/yr $    65/yr
+trigger-bar volume vs slot <= 2.75 |   61 -0.10R t -0.9 |   40 +0.10R t  0.7 |    8 -0.05R t -0.2 |   16 -0.13R t -0.6 || 2019+   8.1/yr $    17/yr
+trigger-bar volume vs slot >  2.75 |   36 +0.03R t  0.2 |   39 +0.03R t  0.2 |   16 +0.30R t  1.4 |   26 +0.51R t  3.4 || 2019+  10.2/yr $   103/yr
+event range / slot mean (k) <= 3.88 |   42 -0.14R t -0.9 |   40 +0.06R t  0.4 |   12 +0.12R t  0.5 |   16 +0.09R t  0.4 || 2019+   8.6/yr $    25/yr
+event range / slot mean (k) >  3.88 |   55 +0.02R t  0.2 |   39 +0.08R t  0.5 |   12 +0.25R t  1.0 |   26 +0.37R t  2.5 || 2019+   9.7/yr $    94/yr
+trigger/event vol tercile low      |   14 +0.23R t  1.1 |   27 +0.04R t  0.3 |    5 -0.43R t -1.4 |   11 +0.06R t  0.2 || 2019+   5.4/yr $    35/yr
+trigger/event vol tercile mid      |   29 +0.06R t  0.3 |   26 +0.13R t  0.7 |   11 +0.27R t  1.2 |   15 +0.36R t  1.8 || 2019+   6.6/yr $    60/yr
+trigger/event vol tercile high     |   54 -0.18R t -1.4 |   26 +0.03R t  0.2 |    8 +0.44R t  1.3 |   16 +0.32R t  1.5 || 2019+   6.3/yr $    24/yr
