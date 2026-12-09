@@ -79,6 +79,13 @@ case the user has changed something since this was written.
     of the EMA 50/200 trend.
   - VOL: volume > 2 × its 50-bar average and body > 0.8 × ATR, with the trend.
 - **Exits:** ATR trailing stops (2 × and 2.5 ×) and a 60-bar time exit.
+- **Exact live details (9 Dec, matched to 262 of 298 TradingView trades, `FINDINGS_2026-12-09_gaps.md`):** trend =
+  EMA50 vs EMA200 **and** close vs EMA200; ATR = `ta.atr` (Wilder); the stop starts k × ATR from entry and is ratcheted
+  at each 4h close to close − k × ATR. A highest-high trail (the 4 Dec rebuild and `execution/bot/sfp_vol_bot.py`)
+  takes SFP from +0.38R to ~0R a trade.
+- **SFP leg alone:** 161 TradingView trades, +$3,665, every year 2023–26 positive. Live-rules rebuild +0.28R on
+  Binance spot 2017–19, +0.30R on perp 2020–22, +0.38R on 2022–26; all 9 nearby settings positive; random entries
+  in the same trend state with the same stop about as good. Keep it, as a trend-following leg.
 - **Risk:** 1% per trade, maximum 3× leverage, smaller in volatile markets. It skips a new
   signal on the same half while a position is open.
 - **TradingView backtest** (PHEMEX:BTCUSDT.P 4h, $10k, Dec 2022 – Nov 2026): 298 trades,
@@ -158,7 +165,15 @@ case the user has changed something since this was written.
     0.1% better for 15 min, then market; stop 1.5 × ATR14(4h) trailed to the middle band; 100-bar time exit.
   - About 35 trades a year. Perp, Dec 2022 – Oct 2026, $100 risk: $3,010/yr, DD −$1,113, correlation +0.07 with SFP+VOL.
   - $1,000 with SFP+VOL, compounding: $4,893 (50%/yr, DD 13.9%) at full size each; $2,309 (DD 7.2%) at $500/$500.
-  - Weak spots: 2023 ≈ half the profit, 2025 flat/negative, one trade +31% of the account. No Pine script yet.
+  - Weak spots: 2023 ≈ half the profit, 2025 flat/negative, one trade +31% of the account.
+  - **Pine script (9 Dec): `btc_bbb_vol.pine`**, BB-B + VOL (live VOL rules) on one account, 0.75% longs / 0.375% shorts,
+    market entries, quantity rounded to 0.001 BTC. Python twin `research_2026-12-09_gaps/bbb_vol_4h.py`: $1,000 →
+    $3,233 Phemex Dec 2022 – Nov 2026, $3,886 Binance Sep 2020 – Oct 2026 (24.6%/yr, DD 7.2% closed trades).
+    Not compiled in TradingView yet: prompt `research_2026-12-09_gaps/LOCAL_CLAUDE_TV_CHECK_PROMPT.md`.
+  - Half-size shorts need $2,000+: at $1,000, 20% of VOL shorts (38% in 2025–26) are under 0.001 BTC.
+  - Forward test (pass mark written 9 Dec): 2 months or 12 trades at 0.25% / 0.125% risk; pass = every signal
+    becomes an order, entries within 0.1% of the signal close, stops placed within a minute and moved only at 4h
+    closes. An execution test, not a profit test.
   - Suggested: separate sub-account or hedge mode at 0.5% risk; review after 6 months or 20+ trades.
 - **SFP 5 bp pull-back filter:** take SFP signals only after a 5 bp pull-back within 5
   minutes. It added about +0.2% a trade in both periods of the rebuild. Test it on the real

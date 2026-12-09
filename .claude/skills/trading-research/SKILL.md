@@ -5,7 +5,7 @@ description: Full context, rules and working method for the user's own trading r
 
 # Trading research
 
-This skill holds everything learned across the user's trading sessions up to 4 Dec 2026. Read
+This skill holds everything learned across the user's trading sessions up to 9 Dec 2026. Read
 this file first, then only the reference file the task needs. The human-readable summary is the
 user's doc "Trading Research — Consolidated Analysis"
 (https://claude.ai/artifact/SxrHCUjB211pgMSHM45xf2). The repos listed below hold the code and
@@ -22,7 +22,7 @@ findings files and are the source of truth.
   screenshots), or suggest Claude in Chrome or desktop computer use in their own browser.
 - Account sizes and balances change, so ask for current figures rather than reusing old ones.
 
-## Current lineup (1 Dec 2026)
+## Current lineup (9 Dec 2026)
 
 | # | Strategy | Market / account | How it runs | Evidence |
 |---|---|---|---|---|
@@ -33,10 +33,16 @@ findings files and are the source of truth.
 
 Candidates: the IBS + T3 trend sleeve in an ISA, a BTC wick catcher forward test, a QQQ
 opening-range fake-breakout fade (paper only), and the BTC BB-B 4h breakout beside SFP+VOL
-(`FINDINGS_2026-12-04_bb4h.md`). The exact rules, sizes and alert setup for each
+(`FINDINGS_2026-12-04_bb4h.md`; Pine script `btc_bbb_vol.pine`, not yet run in TradingView). Lucid
+automation via TradersPost is built but not live (`LUCID_AUTOMATION.md`). The exact rules, sizes and alert setup for each
 are in `references/strategies.md`.
 
 **SFP correction:** do not drop the live SFP leg on the 3-4 Dec rebuild results; see `CORRECTION_2026-12-04_sfp.md`.
+Checked inside the repo on 9 Dec (`FINDINGS_2026-12-09_gaps.md`): the live rules ratchet the stop to close − k × ATR at
+each 4h close and need close vs EMA200. Any Python rebuild of SFP+VOL must use those rules (`research_2026-12-09_gaps/sfp_vol_live.py`),
+not `execution/strategies.py` or `execution/bot/sfp_vol_bot.py`, which trail from the highest high.
+
+**Open items and where every earlier gap stands:** `FINDINGS_2026-12-09_gaps.md` and `references/data-and-repos.md`.
 
 ## Before proposing or testing anything new
 

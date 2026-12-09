@@ -1,4 +1,4 @@
-# Everything tested so far (to 4 Dec 2026)
+# Everything tested so far (to 9 Dec 2026)
 
 > **Correction (4 Dec 2026): do not drop the SFP leg on these results.** The weak SFP figures come from a Python rebuild, not the live rules. See [the correction](../../../../CORRECTION_2026-12-04_sfp.md).
 
@@ -19,6 +19,8 @@ repo" (`jimkaps/android_kernel_samsung_crespo`, branch `ccr-8e1b69d6-fr2870` or
 7. Other coins
 8. Polymarket
 9. Prop-firm routes
+10. Adaptive parameters (7 Dec)
+11. SFP leg and BB-B + VOL Pine twin (9 Dec)
 
 ## 1. Opening range breakout (`FINDINGS_orb_prop.md`, `FINDINGS_2026-11-30_user_orb.md`)
 
@@ -107,6 +109,7 @@ Score = £ a year per £1,000 of worst drawdown. Train 2006–14 / test 2015–2
 | Chart Champions: Monday range deviation, naked POCs, order-flow delta, funding extremes (QQQ and BTC, daily to 5m) | None beat chance after costs; naked POCs are revisited less than control levels | Same |
 
 | Market Profile / TPO (3 Dec 2026, `FINDINGS_2026-12-03_market_profile.md`): 80% rule (1 and 2 periods), inside-value rotation VAL/VAH → POC, acceptance outside value; 2013–19 and 2020–26 | 80% rule loses 6/7 years in 2013–19, t ≈ 1 after; far side reached 46–59% not 80%; random entries did better. Rotation loses every year | Not tested (futures-session concept) |
+| 80% rule in TradingView (8 Dec 2026, `FINDINGS_2026-12-08_80pct_tradingview_check.md`): `mp80_rule_strategy.pine`, Deep Backtesting Dec 2023 – Dec 2026, MNQ TPO / Volume / Touch, MES, MGC | MNQ TPO −3.05 pts/trade (PF 0.91), Volume −8.45, Touch +6.07 (all from 2025), MES +0.79, MGC −0.50 | Agrees with Python: no edge. Don't re-test |
 | 80% rule grid (3 Dec 2026, `FINDINGS_2026-12-03_80pct_rule_grid.md`): 6,048 day versions (touch or 1–2 × 5/15/30/60-min closes, 6 targets, 5 stops, RTH/24h, 70/80% VA) on NQ, ES, gold + 108 weekly; fake-value-area control | Best t on 2013–19: NQ 1.42, ES 0.69, gold −0.35, no better than fake VAs; 2023–26 winners lost in 2013–19; far side reached 15–57% | Not tested |
 
 Don't re-run these hoping for a different answer.
@@ -190,3 +193,28 @@ for BTC alone. Rejected.
 
 Every Lucid plan loses on 2014–19 at matching risk except prop mode. No setup reliably passes
 one evaluation and keeps one funded account alive for a year, so budget for several.
+
+## 10. Adaptive parameters (7 Dec 2026, `FINDINGS_2026-12-07_adaptive.md`, `FINDINGS_2026-12-07_adaptive_noedge.md`, `adaptive/`)
+
+| Test | Result | Verdict |
+|---|---|---|
+| Walk-forward re-optimisation (8 variants) and regime-switched parameters, quarterly, on BTC 1h breakout (81 sets), QQQ IBS (96), NQ ORB around E (45) | Sharpe BTC 0.42–0.98, IBS 0.83–1.18, ORB 0.29–0.72 vs random set each quarter 0.72 / 0.88 / 0.39; 4 of 32 beat 90% of random draws (3.2 expected by chance) | No better than luck |
+| Ensemble (all sets, equal weight) | BTC 1.06, IBS 1.35, ORB 0.65 | Blend nearby settings rather than pick one |
+| Equity-curve gates, market-regime gates | No consistent gain | Rejected |
+| Volatility-scaled size | Helped the BTC breakout only | Use for BTC trend |
+| The same battery on 6 dead strategies (BTC 15m fade/breakout, BTC hourly ORB, BTC IBS, NQ 15m fade, NQ NY ORB) | All 30 adaptive variants lost where every setting lost | Adaptation doesn't rescue dead strategies |
+| Family-level off-switch (trade only if the whole family made money over 6–12 months) | Turned dead families off (0 trades); trimmed real ones a little (BTC 1.06 → 0.97, ORB 0.65 → 0.48) | Useful as an off-switch, reviewed by hand |
+
+About 115 adaptive variants and 30 gates were tried in total. Don't re-run walk-forward or regime tuning.
+
+## 11. SFP leg and BB-B + VOL Pine twin (9 Dec 2026, `FINDINGS_2026-12-09_gaps.md`, `research_2026-12-09_gaps/`)
+
+| Test | Result | Verdict |
+|---|---|---|
+| SFP+VOL rebuilt with the live rules (close vs EMA200, Wilder ATR, stop ratcheted to close − k·ATR each 4h close), matched to the 298 TradingView trades | 262 matched (F1 0.91) vs 241 for the 4 Dec rebuild; SFP = 161 trades, +$3,665, positive 2023–26; VOL 101 trades +$4,673 | The 4 Dec "SFP ≈ 0R" was the rebuild's trail |
+| Live-rules SFP on other periods, R before fees | Binance spot 2017–19 +0.28R (t 1.1), perp 2020–22 +0.30R (t 1.9), 2022–26 +0.38R (t 2.3); 4 Dec rebuild rules +0.10 / +0.06 / −0.00R | Keep SFP |
+| Nearby settings (lookback 15/20/25 × stop 1.5/2/2.5 ATR) | All positive in every period (+0.13 to +0.44R) | Robust |
+| Random entries in the same trend state with the same stop | +0.44R (2017–19), +0.22R, +0.26R; 86% / 20% / 12% of random sets as good | Trigger adds little: SFP is a trend-following leg |
+| BB-B + VOL Pine twin on 4h bars (market entries, $1,000, 0.75% / 0.375%) | Binance Sep 2020 – Oct 2026 $3,886 (24.6%/yr, DD 7.2% closed); rebuild VOL trail $3,218 vs $3,835 in the 1-min research | Consistent with 4 Dec |
+| Half-size shorts vs 0.001 BTC minimum | $1,000: 20% of VOL shorts too small (38% in 2025–26); $2,000+: none | Need $2,000+ or accept skips |
+

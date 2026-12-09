@@ -3,7 +3,7 @@
 | File | What it is |
 |---|---|
 | `maker_entry.py` | The execution module: post-only limit 1 tick better than the signal close, market fallback after 60 s, never skips a trade. Drop-in for any ccxt Phemex bot. |
-| `sfp_vol_bot.py` | A complete SFP+VOL bot using it (rules from STRATEGIES.md, as rebuilt in `../strategies.py`). Paper mode by default. |
+| `sfp_vol_bot.py` | A complete SFP+VOL bot using it (rules from STRATEGIES.md, as rebuilt in `../strategies.py`). Paper mode by default. **Not the live rules:** it trails the stop from the highest high every minute, has no close-vs-EMA200 condition and uses a simple-average ATR. The live TradingView rules ratchet the stop to close − k × ATR at each 4h close; that difference takes the SFP leg from +0.38R to ~0R a trade ([FINDINGS_2026-12-09_gaps.md](../../FINDINGS_2026-12-09_gaps.md)). Use it for the order handling, not as a copy of the strategy. |
 | `test_maker_entry.py` | 15 unit tests (fake exchange): full / partial / no fill, post-only rejection, fetch lag, fill during cancel, stale price, out-of-date read after cancel, slow market fill, "rejected" status, cancel errors, unconfirmed orders. |
 | `test_sfp_vol_bot.py` | 13 unit tests of the reference bot (fake Phemex): stop trailing and its failures, missing-stop watchdog, stop fill logging, failed time exits, zero / unconfirmed fills, timing after the 4h close. |
 

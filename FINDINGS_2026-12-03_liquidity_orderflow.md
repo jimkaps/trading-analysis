@@ -91,4 +91,6 @@ absorption), each with market fallback and with skip. Perp 1m, 2020–22 / 2023�
 - Don't build liquidity-grab, footprint, volume-profile, OI or depth strategies.
 - Keep the maker-first entry change for the BTC bot.
 - Test the exact "BTC 4h SFP+VOL" Pine rules on 2018–21 BTC: the bare SFP pattern loses on its own.
+  **Done 9 Dec** ([FINDINGS_2026-12-09_gaps.md](FINDINGS_2026-12-09_gaps.md)): with the live rules SFP made +0.28R on
+  2017–19 and +0.30R on 2020–22, about the same as random entries with the same trend filter and exits.
 - NQ footprint data (CME, paid) isn't worth buying given the BTC results.

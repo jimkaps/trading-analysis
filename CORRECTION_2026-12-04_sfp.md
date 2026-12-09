@@ -22,5 +22,11 @@ designed on, SFP was about zero (Bitstamp BTC 2014-17 +0.09R, ETH +0.00R) and BB
 On 2020-26 data SFP is the leg that diversifies (monthly correlation BB-B with VOL 0.82, with SFP 0.08).
 The exact BB-B setting also failed the neighbourhood test: expect weaker results than the chosen cell shows.
 
+**Update, 9 Dec 2026: now reproduced inside this repository** ([FINDINGS_2026-12-09_gaps.md](FINDINGS_2026-12-09_gaps.md),
+`research_2026-12-09_gaps/sfp_vol_live.py`). The live rules matched 262 of the 298 TradingView trades and labelled
+161 of them SFP (+$3,665, positive every year 2023–26). Live-rules SFP was +0.28R on Binance spot 2017–19 and
++0.30R on perp 2020–22, but random entries with the same trend filter and exits did about as well: SFP is a
+trend-following leg, not a special trigger.
+
 **What to do:** leave the live bot's SFP leg as it is. Any change to the combination should have its rules and pass
 mark written down first, then be forward-tested.

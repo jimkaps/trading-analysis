@@ -29,6 +29,7 @@ branches, never on the default branch.
 | BTCUSDT spot 1-h / 5-min | Binance | 2018 / 2020 – 2026 | `execution/fetch_spot_1h.py`, research scripts |
 | BTCUSDT 4h for 10 other coins | Binance public data (data.binance.vision) | 2017–26 | Was in a lost scratchpad; re-download monthly 4h kline zips |
 | QQQ, SPY, IWM, DIA, NQ=F, ES=F, TLT, GLD, ^NDX daily; QQQ 1-h (2 y) and 5-min (60 d) | Yahoo (yfinance) | 1999–2026 | `yf.download(ticker, period='max', auto_adjust=False)`, saved as `QQQ.csv`, `NQ_F.csv` etc. |
+| BTCUSDT perp 4h (Phemex public API; Binance perp 2020–26 and spot Aug 2017–26 from data.binance.vision) | Phemex / Binance | Nov 2022 – Dec 2026; 2017–26 | Committed as CSV in `research_2026-12-09_gaps/` (≈ 3 MB); `fetch_phemex_4h.py`, `fetch_binance_4h.py` |
 | Polymarket 15-min BTC markets (16,492) | gamma-api / clob / data-api.polymarket.com | Jun – Nov 2026 | Was in a lost scratchpad; those hosts were added to the user's Default cloud environment |
 
 Large data and result tables (`*.parquet`, `*.pkl`) are git-ignored in trading-analysis.
@@ -43,10 +44,23 @@ consolidated doc, but the files are gone:
 - the LucidFlex rules spec and simulator (rebuilt here as `scripts/lucidflex_sim.py`);
 - the Polymarket scripts, raw data and recorder.
 
-If the user wants them back in git, re-create them in trading-analysis using the numbers in
-`results.md` as the target to reproduce.
+Status 9 Dec 2026: superseded rather than re-created. `sfp_vol.py` / `sfp_checks.py` →
+`research_2026-12-09_gaps/sfp_vol_live.py` and `sfp_oos.py`; `ibs_timing.py` → `ibs-trader/` (15:50
+backtester); `multicoin.py` → `altcoins/`; `combo_size.py` → the sizing table in
+`FINDINGS_2026-12-06_cfd_idle_capital.md`. The Polymarket work was rejected and is not worth re-creating.
 
-## Open items (1 Dec 2026)
+## Open items (updated 9 Dec 2026)
+
+Research gaps (`FINDINGS_2026-12-09_gaps.md`):
+- Done 9 Dec: SFP leg checked against the TradingView trades (keep it); exact SFP rules tested on 2017–22;
+  BB-B + VOL Pine script written with a Python twin; minimum order size for half-size shorts; Lucid
+  automation branch merged into the work branch; README and skill brought up to date.
+- Still open: compile and run `btc_bbb_vol.pine` in TradingView (prompt in `research_2026-12-09_gaps/`);
+  the BB-B forward test (pass mark written); check which trailing rule the live Phemex bot uses (live
+  rule: ratchet to close − k × ATR at each 4h close); merge branch `ccr-19a8fd7f-b16q38` to main.
+- Left open on purpose: the 80% rule check's "Not done" list (rejected strategy).
+
+Account and execution items, as listed on 1 Dec (ask the user which are done):
 
 Do now:
 - Phemex bot: maker-first entries via `maker_entry.py`, testnet first; stops from the fill

@@ -1,12 +1,17 @@
 # nq_orb: trading strategy research
 
-Backtests on Dukascopy 1-minute data (NQ, ES, BTC, gold; Jan 2020 – Nov 2026).
+Backtests on Dukascopy 1-minute data (NQ, ES, BTC, gold; Jan 2020 – Nov 2026), plus Binance, Phemex and Yahoo data where noted.
 
-## Strategies in use (24 Nov 2026)
+## Strategies in use (9 Dec 2026)
 
-1. **NQ ORB, preset E** on MNQ (Lucid prop account): TradingView alert "NQ ORB E".
+1. **NQ ORB, preset E** on MNQ (own account / reference): TradingView alert "NQ ORB E".
 2. **IBS, phone-app rule** on the US Tech 100 CFD (Trading 212): the IBS Assistant Android app.
-3. **BTC 4h SFP + VOL** on Phemex (automated bot): TradingView alert as a cross-check.
+3. **BTC 4h SFP + VOL** on Phemex (automated bot): TradingView alert as a cross-check. Keep both legs
+   ([gaps check, 9 Dec](FINDINGS_2026-12-09_gaps.md)).
+4. **NQ ORB E, Lucid prop mode** on Lucid Flex 50K (2 MNQ): TradingView alert "ORB E prop"; optional automation in
+   [LUCID_AUTOMATION.md](LUCID_AUTOMATION.md) (not live).
+
+Candidates: BB-B 4h breakout next to SFP+VOL (`btc_bbb_vol.pine`, forward test first), IBS + T3 trend sleeve, BTC wick catcher, QQQ opening-range fade (paper).
 
 Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 **What to change next: [ACTION_PLAN_2026-12-01.md](ACTION_PLAN_2026-12-01.md)** (maker-first entries on the BTC bot, fill logging, what not to build).
@@ -15,6 +20,7 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 
 | Document | What it covers |
 |---|---|
+| [FINDINGS_2026-12-09_gaps.md](FINDINGS_2026-12-09_gaps.md) | **Latest (9 Dec):** every open item checked. SFP leg rebuilt with the live rules and matched to the TradingView trades (161 SFP trades, +$3,665, every year positive: keep it; its edge is trend-following, not the trigger); BB-B + VOL Pine script with a Python twin; minimum order sizes; forward-test pass mark; the reference bot's trailing stop differs from the live rules |
 | [HANDOFF_2026-12-04.md](HANDOFF_2026-12-04.md) | BTC handoff of 4 Dec 2026: conclusions, the suggested BB-B + VOL setup, open items. **Its advice to drop SFP is corrected below** |
 | [CORRECTION_2026-12-04_sfp.md](CORRECTION_2026-12-04_sfp.md) | **Read before using the 4 Dec BTC results:** the weak SFP leg was a rebuild artefact; keep SFP in the live bot |
 | [STRATEGIES.md](STRATEGIES.md) | The three strategies in use, how each one alerts, and what was retired |
@@ -27,6 +33,7 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 | [FINDINGS_2026-12-06_cfd_idle_capital.md](FINDINGS_2026-12-06_cfd_idle_capital.md) | Idle cash in the CFD account next to IBS: other indices, T3 as CFDs, buy & hold and trend filters don't beat IBS alone; trade IBS bigger instead (sizing table); 7 strategies for the nights IBS is flat and 4 day trades for IBS-free days all fail |
 | [FINDINGS_2026-12-01_ibs_methods.md](FINDINGS_2026-12-01_ibs_methods.md) | Which IBS method is best (app rule vs 6 textbook/published rules, at the real 15:50 decision time): keep the app rule; the ibs-trader bot and backtester |
 | [ibs-trader/](ibs-trader/README.md) | IBS bot for Trading 212 (the app rule; Invest/ISA API, manual CFD instructions, paper) and the 15:50 decision-time backtester |
+| [FINDINGS_2026-12-08_80pct_tradingview_check.md](FINDINGS_2026-12-08_80pct_tradingview_check.md) | The 80% rule run in TradingView (Deep Backtesting, MNQ/MES/MGC, Dec 2023 – Dec 2026): no demonstrated edge, agrees with the Python grid; script fixes |
 | [mp80_rule_strategy.pine](mp80_rule_strategy.pine) | TradingView version of the 80% rule, with the same settings as the Python grid (trigger timeframe, target, stop, 70/80%, RTH/24h, TPO or real-volume value area). For cross-checking on CME data |
 | [FINDINGS_2026-12-03_80pct_rule_grid.md](FINDINGS_2026-12-03_80pct_rule_grid.md) | The 80% rule searched thoroughly: 6,048 day + 108 weekly versions (5–60 min triggers, targets, stops, 70/80% and RTH/24h profiles) on NQ, ES, gold, with a fake-value-area luck control. Nothing holds |
 | [FINDINGS_2026-12-03_market_profile.md](FINDINGS_2026-12-03_market_profile.md) | Market Profile / TPO day trading on NQ and ES 2013–26: 80% rule, value-area rotation, acceptance outside value. All fail; the far side is reached 46–59% of the time, not 80% |
@@ -39,6 +46,7 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 | [FINDINGS_2026-12-03_liquidity_orderflow.md](FINDINGS_2026-12-03_liquidity_orderflow.md) | Liquidity grabs (NQ, BTC), grabs + confluence, 7 order-flow tests (delta/CVD, absorption, footprint stacked imbalances, volume profile, open interest, book depth) and order-flow entries on BB60/SFP/VOL: no edge |
 | [FINDINGS_2026-12-04_bb4h.md](FINDINGS_2026-12-04_bb4h.md) | BB breakout search (11,520 settings, plateau + walk-forward): **BB-B 4h + EMA200** candidate, and running it with SFP+VOL on $1,000 |
 | [research_2026-12_orderflow_bb4h/](research_2026-12_orderflow_bb4h/README.md) | Scripts, result tables and the $1,000 equity-curve chart for the two findings above |
+| [research_2026-12-09_gaps/](research_2026-12-09_gaps/README.md) | Scripts, 4h data and outputs for the 9 Dec gaps check; prompt for a TradingView run of `btc_bbb_vol.pine` |
 | [LUCID_AUTOMATION.md](LUCID_AUTOMATION.md) | Automating the Lucid prop trades (strategy 4) with TradingView alerts and TradersPost: setup, paper test, contract rolls, risks |
 | [execution/](execution/README.md) | BTC execution and microstructure research on Binance/Phemex tick data: maker vs taker entries, 9 small-trade ideas, the wick catcher, and the maker-entry bot for Phemex |
 
@@ -82,6 +90,17 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 
 **Correction to result 11:** it drops SFP because of a Python rebuild that does not match the live rules. See [CORRECTION_2026-12-04_sfp.md](CORRECTION_2026-12-04_sfp.md).
 
+12. **Adaptive parameters** (7 Dec 2026): walk-forward re-optimisation, regime switching and equity-curve gates did no
+   better than picking settings at random on BTC, QQQ IBS and NQ ORB, and rescued none of six dead strategies. What held up:
+   blending nearby settings, volatility sizing on the BTC breakout, and a family-level off-switch for dead strategies.
+13. **SFP leg checked in the repo** (9 Dec 2026): the live rules (close > EMA200, stop ratcheted to close − 2 × ATR at each
+   4h close) reproduce the TradingView trades (262 of 298 matched) and give SFP +0.38R a trade (t 2.3) on 2022–26, and
+   +0.28 / +0.30R on untouched 2017–19 and 2020–22. Random entries with the same trend filter and exits do about as
+   well, so SFP is a trend-following leg. The rebuild rules give ~0R. **Keep SFP.**
+14. **BB-B + VOL in Pine** (9 Dec 2026): `btc_bbb_vol.pine`; its 4h Python twin gives $1,000 → $3,886 on Binance
+   Sep 2020 – Oct 2026 (24.6%/yr). Half-size shorts need $2,000+ to clear the 0.001 BTC minimum. Not compiled in
+   TradingView yet; forward-test rules are in the findings.
+
 ## TradingView scripts
 
 - `nq_orb_strategy.pine`: ORB presets A, B, C, D, E (default), NY and Custom; entry/exit alerts and entry/SL/TP lines (TradingView version 5).
@@ -89,6 +108,8 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 - `tv_fixed/`: fixed copies of the scripts that were on the "Unnamed" layout (see its README).
 - `nq_bb_ema_strategy.pine`: NQ Bollinger + EMA200 strategy.
 - `btc_bb_breakout.pine`: BTC 60-minute Bollinger breakout (use on a 1-hour BTC chart).
+- `btc_bbb_vol.pine`: BTC 4h BB-B + VOL candidate (two legs, half-size shorts, % risk sizing). Use on a 4-hour BTC perp chart. See FINDINGS_2026-12-09_gaps.md.
+- `mp80_rule_strategy.pine`: the Market Profile 80% rule (rejected; kept for reference).
 - `nq_orb_prop.pine`: preset E in Lucid prop mode (2 MNQ; $1,200 daily cap in the evaluation). See STRATEGIES.md, strategy 4.
   Pine version 6; optional "Send orders to TradersPost" mode automates the orders ([LUCID_AUTOMATION.md](LUCID_AUTOMATION.md));
   `test_nq_orb_prop_json.py` checks its order messages against TradersPost's webhook spec.

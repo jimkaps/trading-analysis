@@ -1,4 +1,4 @@
-# Strategies in use (as of 24 Nov 2026, execution notes 1 Dec 2026)
+# Strategies in use (as of 24 Nov 2026, execution notes 1 Dec 2026, SFP check and BB-B script 9 Dec 2026)
 
 > **Correction (4 Dec 2026): do not drop the SFP leg on these results.** The weak SFP figures come from a Python rebuild, not the live rules. See [the correction](CORRECTION_2026-12-04_sfp.md).
 
@@ -47,6 +47,15 @@ Planned changes: [ACTION_PLAN_2026-12-01.md](ACTION_PLAN_2026-12-01.md).
 - **Rules:** two halves of the risk. SFP: a wick through the 20-bar low (high) that closes back inside, with the
   EMA 50/200 trend. VOL: volume > 2 × its 50-bar average and body > 0.8 × ATR, with the trend. ATR trailing stops
   (2 × and 2.5 ×), 60-bar time exit, 1% risk, max 3× leverage, smaller in volatile markets.
+- **Rule details that matter** (confirmed 9 Dec by matching 262 of the 298 TradingView trades,
+  [FINDINGS_2026-12-09_gaps.md](FINDINGS_2026-12-09_gaps.md)): the trend also needs **close above (below) the EMA200**;
+  ATR is TradingView's `ta.atr` (Wilder); the stop starts at k × ATR from entry and is **ratcheted at each 4h close to
+  close − k × ATR**, never trailed from the highest high. With a highest-high trail the SFP leg drops from +0.38R to
+  ~0R a trade. `execution/bot/sfp_vol_bot.py` uses the highest-high trail, so don't swap it in for the live bot
+  unchanged.
+- **The SFP leg:** 161 of the TradingView trades, +$3,665, positive every year 2023–26: keep it. Random entries with
+  the same trend filter and stops do about as well, so think of it as a second trend-following leg (it diversifies
+  BB-B: monthly correlation 0.08), not a special pattern.
 - **Backtest ($10k, Dec 2022 – Nov 2026, TradingView):** 298 trades, +$7,970, profit factor 1.87,
   max drawdown $822, every year positive. Live since 7 Nov 2026: one trade, −$13.
 - **Execution (planned, 1 Dec 2026):** switch entries to maker first: post-only limit 1 tick better than the 4h
@@ -132,7 +141,10 @@ forward test (e.g. $1–2k per trade); stop after ~30 fills averaging under +10 
 15 min, then market; stop 1.5 × ATR14(4h) trailed to the middle band; 100-bar time exit; ~35 trades/yr. Backtest
 (Binance perp, Dec 2022 – Oct 2026, $100 risk/trade): $3,010/yr, worst drawdown −$1,113, correlation +0.07 with
 SFP+VOL. Suggested start: separate sub-account or hedge mode at 0.5% risk; review after 6 months or 20+ trades.
-No Pine script yet.
+**Pine script (9 Dec 2026): `btc_bbb_vol.pine`** (BB-B + VOL on one account, 0.75% longs / 0.375% shorts). Its Python
+twin gives $1,000 → $3,233 on Phemex Dec 2022 – Nov 2026 and $3,886 on Binance Sep 2020 – Oct 2026. Not yet run in
+TradingView. Half-size shorts need $2,000+ (below that some VOL shorts fall under 0.001 BTC). Forward-test rules and
+pass mark: [FINDINGS_2026-12-09_gaps.md](FINDINGS_2026-12-09_gaps.md), section 4.
 
 ## All three together
 

@@ -57,7 +57,10 @@ The Phemex parameter names (`timeInForce: PostOnly`, `triggerPrice`/`triggerDire
 authenticated account.
 
 `sfp_vol_bot.py` is a full reference bot (paper mode by default). It is a rebuild, not the
-user's production bot, so prefer swapping the one entry call in their own bot.
+user's production bot, so prefer swapping the one entry call in their own bot. Its trailing stop
+(highest high every minute, no close-vs-EMA200 condition, simple-average ATR) is **not** the live rule
+(ratchet to close − k × ATR at each 4h close): with it the SFP leg makes ~0R instead of +0.38R
+(`FINDINGS_2026-12-09_gaps.md`). Use it for order handling only, unless its trail is changed first.
 
 On 1 Dec 2026 a review fixed six order-handling bugs (merged to main from `ccr-1177ec3b-z5h09d`): a possible
 double entry after a cancel, an unconfirmed market fill, a "rejected" order costing a 60 s wait

@@ -29,6 +29,10 @@ version on NQ 2023 - Nov 2026 at t = 0.66, and negative in 2013-19.
 - Script levels were within 49 points of TradingView's built-in TPO (50-point rows), read by eye.
 
 ## Not done
+
+Status 9 Dec 2026: left open on purpose. Python and TradingView both find no edge, and none of these items could
+turn that into one ([FINDINGS_2026-12-09_gaps.md](FINDINGS_2026-12-09_gaps.md)).
+
 - No trade-by-trade match with Python.
 - The holiday list was not checked against the CME calendar.
 - Back-adjustment setting of the TradingView data was not confirmed.
