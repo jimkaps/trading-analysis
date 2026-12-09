@@ -260,6 +260,8 @@ Runs of 8–12 losing trades in a row happen in about 1 year in 20 in every scen
   (about 3 times likelier with no edge than with the full edge), not proof. After 12 months the gap
   widens: a losing year happens 8% of the time with the full edge and 57% with none. A reasonable rule
   is to stop after a losing 12 months, and cut size after a losing 6 months.
+  *Superseded 10 Dec 2026 by `FINDINGS_2026-12-10_orb_stop_rule.md`: use a drawdown larger than one normal
+  yearly swing instead; the 6-month rule flips too often and the 12-month rule gives more false alarms.*
 
 ## Real prop-firm rules: Lucid Trading and MyFundedFutures
 

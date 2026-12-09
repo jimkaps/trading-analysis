@@ -131,8 +131,7 @@ case the user has changed something since this was written.
 - **Switching phases:** after passing, set the input to Funded and **recreate the alert**.
   After a bust, buy a new evaluation (≈ $88 with the coupon), set the input back to
   Evaluation, and recreate the alert.
-- **When to stop:** after 5–6 evaluations in a row without a payout, or when there are 12
-  months of negative results.
+- **When to stop (10 Dec 2026):** Stop when ORB E's 1-MNQ paper ledger is further below its peak than one normal yearly swing (stdev of daily P&L over 250 days × √250; ≈ $9,300 per MNQ in Dec 2026); restart when the ledger wins back half the drop. Checked monthly; covers own account and Lucid (stop buying evaluations too). The old "5–6 evaluations without a payout" rule is dropped: a 16-evaluation streak is normal with a real edge (`FINDINGS_2026-12-10_orb_stop_rule.md`).
 - **Backtest, Lucid Flex 50K, net per year after all fees** (start dates every 2 months):
   - 2020–26: $7,270 for a typical start, $6,075 for the worst start. Plain E made $3,949.
   - 2014–19: +$2,728 (plain E: −$249).

@@ -281,3 +281,14 @@ Dukascopy NQ/ES 1-min and Binance BTC 1-min, Dec 2016 – Nov 2026; A = to 2021,
 Don't re-run the six scalps. U1 next step: paper log on US 500.
 
 > **Two views on month-end rebalancing.** §12 (9 Dec, another session) found the same effect: real on the S&P 500, weak on the Nasdaq-100, IBS long on ~19% of its days. It closed it: most of the combined gain sits on days IBS already holds, and on IBS-free days it adds only £130–210/yr per £10k; IBS + month-end Sharpe 1.05 → 1.14 (2013–26). §14 (10 Dec) got the same direction (score 1,004 → 1,438 last 10 y; 743 → 911 since 2002) and kept it as an optional, low-priority paper test on the US 500. Both agree it is small and not for the live lineup now. The user decides whether to paper-trade it.
+
+## 15. ORB E stop rule (10 Dec 2026, `FINDINGS_2026-12-10_orb_stop_rule.md`, `research_2026-12-10_scalping/orb_e_stop_rule.py`)
+
+ORB E 1-MNQ daily P&L, Jul 2013 – Nov 2026 (new 2013–16 Dukascopy data): 2013–19 −$3,160, 2020–26 +$60,886.
+Four own-account rules fixed in advance, checked monthly, with paper-tracked restarts: A 12-month P&L < 0, B 6-month
+< 0, C drawdown > 1 normal yearly swing (250-day stdev × √250), D A and C. On real history every rule cost money
+(always on $57.7k; C $51.9k, best of the four). 10-year bootstrap: if the edge is real, C costs $5.9k (24% false alarm
+in 2 years); in a 2013–19 replay it saves $13.2k and cuts the worst-10% loss from −$41.8k to −$15.5k. B flips too often
+(78% false alarm). If the edge only halves, every rule costs money. Lucid: evaluation-streak rules are useless (median
+longest no-payout streak in 10 years is 16 with a real edge; 2020–26 had 12). **Adopted rule: C for own account and
+Lucid; swing ≈ $9,300/MNQ in Dec 2026; status at 30 Nov 2026: on (drawdown $539).**

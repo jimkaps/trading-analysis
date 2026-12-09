@@ -125,8 +125,10 @@ paper test, roll dates and what can go wrong: [LUCID_AUTOMATION.md](LUCID_AUTOMA
 12. If the funded account busts: buy a new evaluation, switch the input back to **Evaluation**, recreate the alert.
 
 *When to stop*
-13. Stop buying evaluations after 5–6 in a row without a payout, and review if 12 months of results are negative
-    (a losing year happens ~8% of the time if the edge is real, ~57% if it isn't).
+13. Monthly: keep a paper ledger of ORB E at 1 MNQ. Stop (own account and Lucid, no new evaluations) when it is
+    further below its peak than one normal yearly swing (≈ $9,300 per MNQ in Dec 2026); restart when it wins back
+    half the drop. Ignore evaluation streaks: 12–16 in a row without a payout is normal even with a real edge.
+    See `FINDINGS_2026-12-10_orb_stop_rule.md`.
 
 ## Candidate under test (not live)
 

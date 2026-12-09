@@ -74,8 +74,8 @@ Use `scripts/lucidflex_sim.py`:
   $6,075 worst; 2014–19 +$2,728. It needed 96 evaluations over 2020–26.
 - **With random direction** the plan still nets about +$2.2k/yr in the model. That is
   Lucid's cheap resets and 90% payouts at work, and it lasts only while Lucid keeps these terms.
-- **When to stop:** after 5–6 evaluations in a row without a payout, or 12 negative months.
-  A losing year happens about 8% of the time if the edge is real and about 57% if it isn't.
+- **When to stop (10 Dec 2026):** Stop when ORB E's 1-MNQ paper ledger is further below its peak than one normal yearly swing (stdev of daily P&L over 250 days × √250; ≈ $9,300 per MNQ in Dec 2026); restart when the ledger wins back half the drop. Checked monthly; covers own account and Lucid (stop buying evaluations too). The old "5–6 evaluations without a payout" rule is dropped: a 16-evaluation streak is normal with a real edge (`FINDINGS_2026-12-10_orb_stop_rule.md`). The rule costs ~$4k per 10 years in prop mode if the edge is real
+  and caps the bad case at about −$3k.
 
 ## Cross-account rules
 
