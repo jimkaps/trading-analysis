@@ -1,0 +1,189 @@
+//@version=5
+// BTC 4h BB-B + VOL: two trend legs on one account, shorts at half size, % risk sizing.
+// Research: FINDINGS_2026-12-04_bb4h.md (BB-B, the $1,000 setup) and FINDINGS_2026-12-09_gaps.md (this script,
+// its Python twin research_2026-12-09_gaps/bbb_vol_4h.py, and the numbers a TradingView run should reproduce).
+// CANDIDATE ONLY: forward test before real money. Use on a 4-hour BTCUSDT perpetual chart.
+//
+// BB-B : first 4h close outside Bollinger(30, 2.5) in the direction of the EMA200 (close above / below it).
+//        Stop = 1.5 x ATR14 from entry, or the middle band if that is tighter; then trailed to the middle band at
+//        each 4h close. Time exit after 100 bars.
+// VOL  : 4h volume > 2 x its prior 50-bar average and body > 0.8 x ATR14, bar in the trend (EMA50 vs EMA200 and
+//        close vs EMA200). Stop 2.5 x ATR14, trailed at each 4h close. Time exit after 60 bars.
+// Both : market entry at the next bar's open; one trade per leg; a signal is skipped when the other leg holds the
+//        opposite side (TradingView, like a one-way exchange account, can't be long and short at once).
+//        Risk 0.75% of closed-trade equity on longs, half that on shorts; quantity rounded down to the lot step
+//        and skipped if below it.
+// Differences from the Python research: entries are market orders (the research used a 0.1% limit for 15 minutes,
+// worth roughly +0.03% a trade), and stops are trailed on 4h closes, not every minute.
+
+strategy("BTC 4h BB-B + VOL", overlay = true, initial_capital = 1000, currency = currency.USD,
+     pyramiding = 2, close_entries_rule = "ANY", commission_type = strategy.commission.percent,
+     commission_value = 0.06, slippage = 0, process_orders_on_close = false, calc_on_every_tick = false,
+     margin_long = 0, margin_short = 0, default_qty_type = strategy.fixed, default_qty_value = 0.001)
+
+// ---------- inputs ----------
+grpR = "Risk"
+riskLong   = input.float(0.75, "Risk per long trade (% of equity)", minval = 0.05, step = 0.05, group = grpR) / 100
+shortScale = input.float(0.5, "Short risk (x long risk)", minval = 0, step = 0.25, group = grpR)
+levCap     = input.float(3.0, "Leverage cap per trade (x equity)", minval = 0.5, step = 0.5, group = grpR)
+lotStep    = input.float(0.001, "Lot step and minimum order (BTC)", minval = 0.0001, step = 0.001, group = grpR)
+
+grpB = "BB-B"
+useBB   = input.bool(true, "Trade BB-B", group = grpB)
+bbLen   = input.int(30, "Bollinger length", minval = 2, group = grpB)
+bbMult  = input.float(2.5, "Bollinger width (sd)", step = 0.1, group = grpB)
+bbStopK = input.float(1.5, "Initial stop (x ATR14)", step = 0.1, group = grpB)
+bbCap   = input.int(100, "Time exit (bars)", minval = 1, group = grpB)
+
+grpV = "VOL"
+useVOL   = input.bool(true, "Trade VOL", group = grpV)
+volMult  = input.float(2.0, "Volume > x prior 50-bar average", step = 0.1, group = grpV)
+bodyK    = input.float(0.8, "Body > x ATR14", step = 0.1, group = grpV)
+volStopK = input.float(2.5, "Stop (x ATR14)", step = 0.1, group = grpV)
+volTrail = input.string("Close (live SFP+VOL rule)", "Trailing stop",
+     options = ["Close (live SFP+VOL rule)", "Highest high (Python rebuild)"], group = grpV)
+volCap   = input.int(60, "Time exit (bars)", minval = 1, group = grpV)
+
+grpD = "Dates"
+startT = input.time(timestamp("2020-09-01T00:00:00"), "Trade from", group = grpD)
+
+// ---------- indicators ----------
+ema200 = ta.ema(close, 200)
+ema50  = ta.ema(close, 50)
+basis  = ta.sma(close, bbLen)
+dev    = bbMult * ta.stdev(close, bbLen)       // ta.stdev is the population sd, as in the Python research
+upper  = basis + dev
+lower  = basis - dev
+atrSma = ta.sma(ta.tr(true), 14)               // BB-B research used a simple-average ATR
+atrRma = ta.atr(14)                            // the live SFP+VOL script uses ta.atr (Wilder average)
+
+inWin = time >= startT and bar_index >= 200
+
+bbLong   = close > upper and not (close[1] > upper[1]) and close > ema200
+bbShort  = close < lower and not (close[1] < lower[1]) and close < ema200
+big      = volume > volMult * ta.sma(volume, 50)[1] and math.abs(close - open) > bodyK * atrRma
+upT      = ema50 > ema200 and close > ema200
+dnT      = ema50 < ema200 and close < ema200
+volLong  = big and close > open and upT
+volShort = big and close < open and dnT
+
+// ---------- helpers ----------
+// Side of the open trade of a leg ("BB" or "VOL"): 1 long, -1 short, 0 none.
+legDir(string leg) =>
+    int d = 0
+    if strategy.opentrades > 0
+        for i = 0 to strategy.opentrades - 1
+            string id = strategy.opentrades.entry_id(i)
+            if id == leg + " L"
+                d := 1
+            else if id == leg + " S"
+                d := -1
+    d
+
+// Bar index of the open trade's fill.
+legBar(string leg) =>
+    int b = na
+    if strategy.opentrades > 0
+        for i = 0 to strategy.opentrades - 1
+            string id = strategy.opentrades.entry_id(i)
+            if id == leg + " L" or id == leg + " S"
+                b := strategy.opentrades.entry_bar_index(i)
+    b
+
+// Quantity for a stop distance: % risk of closed-trade equity, leverage cap, rounded down to the lot step.
+qtyFor(float dist, int d) =>
+    float eq = strategy.initial_capital + strategy.netprofit
+    float r = riskLong * (d > 0 ? 1.0 : shortScale)
+    float q = math.min(r * eq / dist, levCap * eq / close)
+    math.floor(q / lotStep + 1e-9) * lotStep
+
+// ---------- state ----------
+var float bbStop  = na
+var float volStop = na
+var float volExt  = na
+var float volDist = na
+var int skipMin = 0
+var int skipOpp = 0
+
+bbD  = legDir("BB")
+volD = legDir("VOL")
+
+// ---------- manage open legs at this close (new stops act from the next bar) ----------
+if bbD != 0
+    bbStop := bbD > 0 ? math.max(bbStop, basis) : math.min(bbStop, basis)
+    if bar_index - legBar("BB") + 1 >= bbCap
+        strategy.close(bbD > 0 ? "BB L" : "BB S", comment = "BB time",
+             alert_message = '{"leg":"BB","action":"close","reason":"time"}')
+    else
+        strategy.exit(bbD > 0 ? "BB L x" : "BB S x", bbD > 0 ? "BB L" : "BB S", stop = bbStop, comment = "BB stop",
+             alert_message = '{"leg":"BB","action":"move_stop","stop":' + str.tostring(bbStop) + '}')
+
+if volD != 0
+    if volTrail == "Close (live SFP+VOL rule)"
+        float nc = close - volD * volStopK * atrRma
+        volStop := volD > 0 ? math.max(volStop, nc) : math.min(volStop, nc)
+    else
+        volExt := volD > 0 ? math.max(volExt, high) : math.min(volExt, low)
+        float nh = volExt - volD * volDist
+        volStop := volD > 0 ? math.max(volStop, nh) : math.min(volStop, nh)
+    if bar_index - legBar("VOL") + 1 >= volCap
+        strategy.close(volD > 0 ? "VOL L" : "VOL S", comment = "VOL time",
+             alert_message = '{"leg":"VOL","action":"close","reason":"time"}')
+    else
+        strategy.exit(volD > 0 ? "VOL L x" : "VOL S x", volD > 0 ? "VOL L" : "VOL S", stop = volStop, comment = "VOL stop",
+             alert_message = '{"leg":"VOL","action":"move_stop","stop":' + str.tostring(volStop) + '}')
+
+// ---------- new signals at this close -> market entry at the next open ----------
+int bbNew = 0
+if inWin and useBB and bbD == 0 and (bbLong or bbShort)
+    int d = bbLong ? 1 : -1
+    if volD != 0 and volD != d
+        skipOpp += 1
+    else
+        float dist = bbStopK * atrSma
+        float q = qtyFor(dist, d)
+        if q < lotStep
+            skipMin += 1
+        else
+            bbStop := d > 0 ? math.max(close - dist, basis) : math.min(close + dist, basis)
+            bbNew := d
+            string id = d > 0 ? "BB L" : "BB S"
+            strategy.entry(id, d > 0 ? strategy.long : strategy.short, qty = q, comment = id,
+                 alert_message = '{"leg":"BB","action":"' + (d > 0 ? "buy" : "sell") + '","qty":' + str.tostring(q) + ',"stop":' + str.tostring(bbStop) + '}')
+            strategy.exit(id + " x", id, stop = bbStop, comment = "BB stop")
+
+bbSide = bbD != 0 ? bbD : bbNew
+if inWin and useVOL and volD == 0 and (volLong or volShort)
+    int d = volLong ? 1 : -1
+    if bbSide != 0 and bbSide != d
+        skipOpp += 1
+    else
+        float dist = volStopK * atrRma
+        float q = qtyFor(dist, d)
+        if q < lotStep
+            skipMin += 1
+        else
+            volDist := dist
+            volExt := close
+            volStop := close - d * dist
+            string id = d > 0 ? "VOL L" : "VOL S"
+            strategy.entry(id, d > 0 ? strategy.long : strategy.short, qty = q, comment = id,
+                 alert_message = '{"leg":"VOL","action":"' + (d > 0 ? "buy" : "sell") + '","qty":' + str.tostring(q) + ',"stop":' + str.tostring(volStop) + '}')
+            strategy.exit(id + " x", id, stop = volStop, comment = "VOL stop")
+
+// ---------- display ----------
+plot(basis, "BB middle", color = color.new(color.gray, 0))
+plot(upper, "BB upper", color = color.new(color.gray, 60))
+plot(lower, "BB lower", color = color.new(color.gray, 60))
+plot(ema200, "EMA200", color = color.new(color.orange, 0), linewidth = 2)
+plot(legDir("BB") != 0 ? bbStop : na, "BB-B stop", color = color.new(color.blue, 0), style = plot.style_linebr)
+plot(legDir("VOL") != 0 ? volStop : na, "VOL stop", color = color.new(color.purple, 0), style = plot.style_linebr)
+
+var table info = table.new(position.top_right, 2, 3, bgcolor = color.new(color.white, 10), border_width = 1)
+if barstate.islast
+    table.cell(info, 0, 0, "Skipped: below lot step", text_size = size.small)
+    table.cell(info, 1, 0, str.tostring(skipMin), text_size = size.small)
+    table.cell(info, 0, 1, "Skipped: other leg opposite", text_size = size.small)
+    table.cell(info, 1, 1, str.tostring(skipOpp), text_size = size.small)
+    table.cell(info, 0, 2, "VOL trail", text_size = size.small)
+    table.cell(info, 1, 2, volTrail, text_size = size.small)

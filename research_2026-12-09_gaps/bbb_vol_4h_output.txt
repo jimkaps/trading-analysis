@@ -1,0 +1,40 @@
+Expected TradingView results for btc_bbb_vol.pine ($1,000, 0.75% longs / 0.375% shorts, compounding):
+
+PHEMEX:BTCUSDT.P Dec 2022 - Nov 2026, VOL trail close $1,000 -> $3,233   34.6%/yr  worst DD  7.4% (closed trades)  BB-B 140 trades +0.96R  VOL 108 trades +0.58R  skipped: 0 below 0.001 BTC, 2 opposite
+PHEMEX:BTCUSDT.P Dec 2022 - Nov 2026, VOL trail high $1,000 -> $2,671   28.3%/yr  worst DD  7.0% (closed trades)  BB-B 140 trades +0.96R  VOL 130 trades +0.21R  skipped: 0 below 0.001 BTC, 2 opposite
+BINANCE:BTCUSDT.P Sep 2020 - Oct 2026, VOL trail close $1,000 -> $3,886   24.6%/yr  worst DD  7.2% (closed trades)  BB-B 215 trades +0.77R  VOL 186 trades +0.36R  skipped: 6 below 0.001 BTC, 2 opposite
+
+  By year ($), Binance, VOL trail close:
+leg      BB-B    VOL
+  exit_t              
+  2020    120.0   11.0
+  2021     62.0  -18.0
+  2022     16.0   16.0
+  2023    764.0  298.0
+  2024    368.0  299.0
+  2025     13.0  165.0
+  2026    677.0   98.0
+
+BINANCE:BTCUSDT.P Sep 2020 - Oct 2026, VOL trail high $1,000 -> $3,218   20.9%/yr  worst DD  6.7% (closed trades)  BB-B 215 trades +0.77R  VOL 223 trades +0.15R  skipped: 7 below 0.001 BTC, 2 opposite
+
+Half-size shorts vs the 0.001 BTC minimum (Binance perp signals Sep 2020 - Oct 2026):
+ leg  account  shorts  median_qty  below_min  rounding_err
+BB-B      500     137      0.0013       24.1          22.8
+BB-B     1000     137      0.0027        0.0          12.1
+BB-B     2000     137      0.0053        0.0           7.5
+BB-B     5000     137      0.0133        0.0           3.1
+ VOL      500     196      0.0008       69.9         100.0
+ VOL     1000     196      0.0015       19.9          24.3
+ VOL     2000     196      0.0030        0.0          13.5
+ VOL     5000     196      0.0076        0.0           5.5
+
+Same, 2025-26 only (BTC near $100k):
+ leg  account  shorts  median_qty  below_min  rounding_err
+BB-B      500      49      0.0011       36.7          33.4
+BB-B     1000      49      0.0022        0.0          18.6
+BB-B     2000      49      0.0045        0.0          11.0
+BB-B     5000      49      0.0112        0.0           3.9
+ VOL      500      77      0.0006       98.7         100.0
+ VOL     1000      77      0.0011       37.7          37.4
+ VOL     2000      77      0.0022        0.0          22.7
+ VOL     5000      77      0.0056        0.0           8.9

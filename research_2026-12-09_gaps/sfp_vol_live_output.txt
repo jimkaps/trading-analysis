@@ -1,0 +1,35 @@
+TradingView export: 298 trades, $7,970
+
+variant                             SFP n  SFP R  VOL n  VOL R $ (0.5%/leg)  matched |dP&L| med    F1
+ema200 on , trail from close          168 +0.375    110 +0.577        5,707   262/298       12.6 0.910
+ema200 on , trail from high           177 +0.057    131 +0.198        1,129   230/298       22.7 0.759
+ema200 off, trail from close          243 +0.218    111 +0.589        5,095   271/298       14.1 0.831
+ema200 off, trail from high           261 +0.028    132 +0.213          885   241/298       23.0 0.698
+
+Best match: ema200 on , trail from close
+
+TradingView P&L by leg (labels from the rebuild):
+            count     sum  mean
+leg                           
+SFP          161  3664.8  22.8
+VOL          101  4672.9  46.3
+unmatched     36  -367.2 -10.2
+
+By year ($, TradingView P&L):
+ leg      SFP     VOL  unmatched
+date                           
+2022     NaN   -43.0       82.0
+2023   397.0  1173.0      824.0
+2024   726.0  1426.0     -251.0
+2025   941.0   390.0     -511.0
+2026  1601.0  1727.0     -511.0
+
+Rebuilt SFP leg (live rules), R per trade by year:
+         count   mean     sum
+exit_t                      
+2022        1  0.242   0.242
+2023       37  0.526  19.455
+2024       49  0.228  11.156
+2025       44  0.295  12.960
+2026       37  0.520  19.244
+SFP t-stat: 2.30
