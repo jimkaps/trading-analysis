@@ -51,6 +51,8 @@ backtester); `multicoin.py` → `altcoins/`; `combo_size.py` → the sizing tabl
 
 ## Open items (updated 9 Dec 2026)
 
+The single up-to-date list is the "Open items" table in the repo's `README.md`; keep the two in step.
+
 Research gaps (`FINDINGS_2026-12-09_gaps.md`):
 - Done 9 Dec: SFP leg checked against the TradingView trades (keep it); exact SFP rules tested on 2017–22;
   BB-B + VOL Pine script written with a Python twin; minimum order size for half-size shorts; Lucid

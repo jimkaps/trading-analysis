@@ -46,7 +46,8 @@ not `execution/strategies.py` or `execution/bot/sfp_vol_bot.py`, which trail fro
 
 ## Before proposing or testing anything new
 
-About 80,000 strategies have already been tested (`references/results.md`). Read that file
+About 80,000 strategies have already been tested (`references/results.md`; the repo README's
+"Already tested" table is the one-page version with links). Read that file
 before suggesting an idea, so you don't re-run a search that already failed. When the user
 asks for "something better" or "faster money", give the honest answer the evidence supports.
 No short-term signal beat chance after costs. The levers that remain are better execution,
