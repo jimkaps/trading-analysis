@@ -8,7 +8,7 @@ methods lacked:
 - The picks that beat luck on unseen data did so about as often as chance predicts.
 
 The combinations that held up are BTC trend combinations (the live bot's bet) and one possible ORB E filter:
-trade only on high-volatility days. Details below.
+trade only on high-volatility days. Details below. *(Update: the later grid search showed the ORB filter is fragile. Drop it.)*
 
 Same split, costs and luck rules as [FINDINGS_2026-12-09_methods.md](FINDINGS_2026-12-09_methods.md). Scripts:
 `split_2018_2023/combo_ind.py`, `combo_levels.py`, `combo_blend.py`; full tables are in `split_2018_2023/results/combo_*`.
@@ -87,6 +87,12 @@ Each setup was run with every single filter and every pair of filters.
 
 ### The one filter worth noting: ORB E only on high-volatility days
 
+> **Update, same day (grid search):** this filter did **not** survive a parameter grid. With 18 other ways to define
+> "high volatility" (ADR length 5/14/30 vs a 50/100/250-day median), the high-volatility half beat the low-volatility
+> half unseen in only 5 of 9 definitions. The best training definition earned the same as no filter in 2023–26
+> (0.087% a trade). The result below depends on one exact definition, so **drop it**: see
+> [FINDINGS_2026-12-09_grid_search.md](FINDINGS_2026-12-09_grid_search.md).
+
 The filter is: ADR(14) above its 100-day median.
 
 | NQ ORB E | Trades train / unseen | % a trade train (t) | % a trade unseen (t) | Total % train / unseen |
@@ -132,8 +138,8 @@ changing the live alert.
 2. **The only robust pattern across all three studies is trend-following on BTC.** It shows up as
    SFP/VOL/BB-B, as EMA trend filters, as trend votes and as blends. The live bot already holds it, so don't
    add more of the same.
-3. **For ORB E,** the high-volatility-day filter is the only add-on that held from training to unseen data. It
-   is worth a paper track, not a change.
+3. **For ORB E,** the high-volatility-day filter looked like the only add-on that held. *Update: the grid search
+   showed it depends on one exact definition. Drop it.*
 4. **Nothing here changes the lineup.**
 
 ## Caveats

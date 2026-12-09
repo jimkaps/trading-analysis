@@ -15,7 +15,8 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
 
 | Document | What it covers |
 |---|---|
-| [FINDINGS_2026-12-09_combinations.md](FINDINGS_2026-12-09_combinations.md) | **Combinations** (~16,000): trend × timing indicator pairs, trend pairs, votes, 12 confluence filters (single and pairs) on 43 intraday setups, blends of top rules. Combos beat their own parts unseen 14% of the time; filters help again ~50% (coin flip); only BTC trend combos and ORB E on high-volatility days held |
+| [FINDINGS_2026-12-09_grid_search.md](FINDINGS_2026-12-09_grid_search.md) | **Grid search of every method's parameters and of filter combinations** (~72,000 settings + ~375,000 luck runs): training-best settings rank only 57th percentile unseen (plateau picks no better); no pooled indicator grid beats shifted-data luck; only BTC trend rules beat buy & hold; drop the ORB E high-vol filter (fragile); VWAP band-fade stop bug found and fixed |
+| [FINDINGS_2026-12-09_combinations.md](FINDINGS_2026-12-09_combinations.md) | **Combinations** (~16,000): trend × timing indicator pairs, trend pairs, votes, 12 confluence filters (single and pairs) on 43 intraday setups, blends of top rules. Combos beat their own parts unseen 14% of the time; filters help again ~50% (coin flip); only BTC trend combos held (the ORB E high-volatility filter was later shown to be fragile: see the grid search) |
 | [FINDINGS_2026-12-09_methods.md](FINDINGS_2026-12-09_methods.md) | **Fibs, daily levels, pivots, 80% rule, VWAP, EMA/SMA, 13 indicator families and daily patterns**, ~5,500 versions on NQ/ES/gold/BTC, train 2018–22 / unseen 2023–26: nothing new holds; fib levels = any other level; only BTC above-EMA trend rules beat luck (same bet as the BTC bot) |
 | [FINDINGS_2026-12-09_train_test_split.md](FINDINGS_2026-12-09_train_test_split.md) | **Every strategy re-tested on one split: train 2018–22, unseen 2023–26.** VOL and BB-B (BTC) and IBS held up; ORB E is a hindsight pick (a training-only ORB choice lost in 2023–26); SFP ≈ random entries in its trend filter; every rejected idea failed again. Scripts: `split_2018_2023/` |
 | [HANDOFF_2026-12-04.md](HANDOFF_2026-12-04.md) | BTC handoff of 4 Dec 2026: conclusions, the suggested BB-B + VOL setup, open items. **Its advice to drop SFP is corrected below** |
@@ -91,7 +92,11 @@ Rules, sizes, alerts and what was retired: [STRATEGIES.md](STRATEGIES.md).
    luck on unseen data 19 times (≈ chance); fib levels no better than their neighbours; VWAP and the 80% rule no better than shifted/fake
    lines; in-sample stars (BTC NR7 t 3.4, NQ VWAP-at-noon t 2.2) collapsed. Only BTC above-EMA trend rules held.
 14. **Combinations of all of the above** (9 Dec 2026, ~16,000): no new edge. BTC trend votes/blends hold (Sharpe ~1.0 unseen, DD −25%
-   vs −65% buy & hold) = the existing BTC bet; ORB E on high-volatility days only kept most of E's profit with half the trades (paper-track).
+   vs −65% buy & hold) = the existing BTC bet; ORB E on high-volatility days only kept most of E's profit with half the trades (paper-track; *dropped after item 15*).
+15. **Grid search of all parameters and combinations** (9 Dec 2026, ~72,000 settings): the training-best setting ranked 57th percentile
+   unseen (plateau picks the same); 0 of 24 pooled indicator grids beat the best found on time-shifted data; NQ/ES long-only indicator
+   settings beat buy & hold unseen 4–5% of the time; only BTC above-long-MA trend rules held. ORB E high-vol filter fails under other
+   definitions (drop it); IBS: no filter beats the app rule; VWAP band-fade stop bug fixed (verdict unchanged).
 
 ## TradingView scripts
 

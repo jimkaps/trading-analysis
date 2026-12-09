@@ -4,6 +4,7 @@ VWAP: NQ / ES session VWAP from 09:30 (index data has no volume: each minute is 
 Binance volume. Typical price (H+L+C)/3. Bands = VWAP +/- k x volume-weighted sd of price around VWAP.
   V1 side of VWAP at a check time -> hold to the close (no stop)
   V2 band fade: first |z| > k after the first 30 min (BTC 2 h) -> fade, exit when price crosses VWAP, stop at z = k+1
+     (or 1 sd beyond the entry when price is already past z = k+1; fixed 9 Dec 2026, see grid-search findings)
   V3 band breakout: same trigger, trade with it, stop at VWAP
   V4 VWAP pullback: price above (below) VWAP >= 80 % of minutes in the first hour (BTC 4 h) and at its end ->
      first touch of VWAP after it -> long (short), stop s x ADR, target 2R or the close
@@ -81,6 +82,8 @@ def v_fade_break(H, L, C, vw, sd, T0, WE, k, mode):
             if abs(z) > k:
                 side = (-1 if z > 0 else 1) if mode == 0 else (1 if z > 0 else -1)
                 e = c; stop = vw[d, m] + np.sign(z) * (k + 1) * sd[d, m] if mode == 0 else vw[d, m]
+                if mode == 0 and np.abs(z) >= k + 1:      # already past z = k+1: stop 1 sd beyond the entry (was a wrong-side stop = phantom win)
+                    stop = e + np.sign(z) * sd[d, m]
                 x = np.nan; last = e
                 for j in range(m + 1, WE):
                     if H[d, j] != H[d, j]: continue

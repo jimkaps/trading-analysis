@@ -112,7 +112,7 @@ volume; BTC uses real volume).
 | Rule | Best result | Note |
 |---|---|---|
 | Side of VWAP at a check time → close | NQ 12:00: t **+2.2 in training → −2.0 unseen** | The classic in-sample winner that flips |
-| Band fade (1.5–3 sd back to VWAP) | Loses in training on every market (t −2 to −9); about zero on NQ/ES unseen | BTC t −5 to −16 |
+| Band fade (1.5–3 sd back to VWAP) | Loses in training on every market (t −4 to −14); NQ about zero, ES and gold t −2 to −4 unseen | BTC t −6 to −17. *Corrected 9 Dec 2026: a stop-placement bug flattered the first version (see FINDINGS_2026-12-09_grid_search.md); the verdict is unchanged* |
 | Band breakout | Best NQ k=1.5: t 1.6 → −0.5 | |
 | VWAP pullback in trend | NQ +0.009% unseen, same as a shifted VWAP; gold and BTC lose (t −4 to −5) | VWAP no better than a random line |
 | 5-min VWAP cross | Loses everywhere (BTC −1.7% a day) | Costs |

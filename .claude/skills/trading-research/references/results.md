@@ -224,5 +224,23 @@ one evaluation and keeps one funded account alive for a year, so budget for seve
 |---|---|---|
 | Indicator trend × timing, trend × trend, votes (3,168) | Combo beats its better part 19% → 14%; 5 of 72 picks beat luck unseen (≈ chance); survivors: BTC 4h trend vote / SMA100+ADX (trend bet), ES 1h Stoch dip-buy with SMA100 (+3.3%/yr) | Rejected; BTC = existing bet |
 | 12 confluence filters × 43 intraday setups, singles and pairs (12,859) | Filters that helped in training helped again 50% (NQ/ES/gold), 71% BTC (daily trend filters); 4 of 80 top picks beat random subsets | Rejected |
-| ORB E on high-volatility days (ADR14 > 100-day median) | 0.134%/trade t 2.3 → 0.152% t 2.7 on half the trades; low-vol half ≈ 0 | Paper-track only (E is a hindsight pick) |
+| ORB E on high-volatility days (ADR14 > 100-day median) | 0.134%/trade t 2.3 → 0.152% t 2.7 on half the trades; low-vol half ≈ 0 | **Dropped** (section 13: fails under 18 other definitions) |
 | Blends of top-10 training rules per market | BTC long-only Sharpe 1.30 → 0.95, DD −25%; NQ/ES/gold no better than random blends | BTC trend only |
+
+## 13. Grid search of every method and combination (`FINDINGS_2026-12-09_grid_search.md`, `split_2018_2023/grid_*.py`)
+
+~72,000 settings. Picks: best training setting and plateau (median of the setting and its grid neighbours). Luck: the whole grid on
+shifted or fake data.
+
+| Grid | Result 2018–22 → 2023–26 | Verdict |
+|---|---|---|
+| Indicators, 986 settings × 3 timeframes × 2 modes × 4 markets (23,664) | Training pick at the 57th percentile unseen (plateau 57th); rank corr 0.26; 0 of 24 pooled grids beat shifted-data luck; long-only settings beating B&H unseen: NQ 4%, ES 5%, gold 29%, BTC 22% | Only BTC above-long-MA trend rules (Sharpe ~1.0–1.2 vs B&H 0.8) = existing bet |
+| Levels: stop × target × fade/break × offset × window (25,536) | 17 of 76 level picks beat fake levels in training; none of them had unseen t > 2; real vs fake share with unseen t > 2 about equal | Rejected |
+| Fibs 0.20–0.80 × direction × stop × target (19,600) | Exact fib ratios = other ratios; all 8 picks lose unseen | Rejected |
+| VWAP (1,644) and 80% rule (324) | All VWAP picks ≤ 0.7 t unseen; 80% rule NQ beat fake VAs in training (t 4.0) but 0.04%/trade t 0.8 unseen | Rejected |
+| Daily patterns (516) | Volatility breakout follow k 0.6–0.8 positive both periods on all 4 markets (unseen t 0.6–1.9, 0.02–0.07%/trade); BTC NR7 collapses again | Weak lead only |
+| Filters on ORB E / IBS (456) | ORB E high-vol filter: high-vol half beat low-vol half unseen in 5 of 9 definitions; IBS: no filter beat the app rule | Drop the ORB filter; keep IBS as is |
+
+Bug found by the fake-VWAP control: the VWAP band fade (`vwap_mp.py`) put the stop on the profitable side when price was already
+past z = k + 1 → phantom wins (fake-line t ≈ 20). Fixed; band fade loses everywhere (verdict unchanged). Lesson: run the fake-line /
+shifted-data control on any striking result before believing it.

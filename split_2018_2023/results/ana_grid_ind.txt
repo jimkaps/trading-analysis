@@ -1,0 +1,84 @@
+B&H Sharpe train/test: {('nq', '1h'): (np.float64(0.49), np.float64(1.11)), ('nq', '4h'): (np.float64(0.49), np.float64(1.15)), ('nq', '1D'): (np.float64(0.54), np.float64(1.28)), ('es', '1h'): (np.float64(0.41), np.float64(1.08)), ('es', '4h'): (np.float64(0.41), np.float64(1.11)), ('es', '1D'): (np.float64(0.45), np.float64(1.25)), ('xau', '1h'): (np.float64(0.48), np.float64(0.93)), ('xau', '4h'): (np.float64(0.5), np.float64(0.99)), ('xau', '1D'): (np.float64(0.54), np.float64(1.07)), ('btc', '1h'): (np.float64(0.46), np.float64(0.8)), ('btc', '4h'): (np.float64(0.42), np.float64(0.79)), ('btc', '1D'): (np.float64(0.43), np.float64(0.8))}
+
+Overall: 384 family groups
+rank corr median 0.26 | best pick test pct median 57.0 | plateau pick test pct median 57.0
+best pick test Sharpe > 0: 0.76  plateau > 0: 0.74
+best pick beats grid null (train): 0.15
+long-only best pick test Sharpe > B&H test: 0.2  plateau: 0.2
+long-short best pick test Sharpe > B&H test: 0.06
+
+By market:
+     rank_corr  best_test_pct  plat_test_pct  best_test  plat_test  beats_null
+mkt                                                                           
+btc       0.35          66.67          75.00       0.31       0.45         0.0
+es        0.16          45.00          47.37       0.31       0.36         0.0
+nq        0.28          62.68          62.29       0.46       0.50         0.0
+xau       0.26          56.52          45.38       0.68       0.65         0.0
+
+By tf:
+    rank_corr  best_test_pct  plat_test_pct  best_test  plat_test  beats_null
+tf                                                                           
+1D       0.12           50.0          50.00       0.70       0.66         0.0
+1h       0.41           65.0          63.46       0.19       0.21         0.0
+4h       0.28           60.0          60.00       0.53       0.60         0.0
+
+By family:
+                     rank_corr  best_test_pct  ...  plat_test  beats_null
+family                                         ...                       
+ADX + EMA                 0.47          67.50  ...       0.50         0.0
+Bollinger reversion       0.26          60.53  ...       0.15         0.0
+Donchian                 -0.04          54.55  ...       0.52         0.0
+Ichimoku                  0.26          75.00  ...       0.50         0.0
+Keltner                   0.30          70.00  ...       0.72         0.0
+MA cross EMA              0.19          50.39  ...       0.65         0.0
+MA cross SMA              0.27          54.67  ...       0.71         0.0
+MACD signal               0.26          45.00  ...       0.44         0.0
+MACD zero                -0.02          30.00  ...       0.58         0.0
+Price vs EMA              0.53          70.00  ...       0.56         0.0
+Price vs SMA              0.47          62.50  ...       0.80         0.0
+RSI momentum              0.36          65.00  ...       0.58         0.0
+RSI reversion             0.23          53.28  ...       0.22         0.0
+Stochastic                0.19          54.17  ...       0.07         0.0
+Supertrend               -0.09          40.00  ...       0.38         0.0
+T x E                     0.31          67.74  ...       0.19         0.0
+
+[16 rows x 6 columns]
+
+Groups beating the grid null AND plateau test Sharpe > B&H test AND > 0.5:
+     mkt  tf        mode        family                               best_params  best_train  best_test                                  plat_params  plat_train  plat_test  null_max_max  bh_test
+37    nq  1h   long-only  MA cross EMA                  {'fast': 5, 'slow': 300}        0.87       1.10                     {'fast': 8, 'slow': 300}        0.79       1.23          0.86     1.11
+291  btc  1D   long-only      Ichimoku               {'set': '9/26/52', 'tk': 1}        1.17       0.77                  {'set': '9/26/52', 'tk': 0}        1.03       1.13          0.80     0.80
+292  btc  1D   long-only       Keltner                       {'ema': 50, 'k': 2}        1.22       0.92                          {'ema': 50, 'k': 2}        1.22       0.92          0.99     0.80
+298  btc  1D   long-only  Price vs SMA                                {'n': 120}        1.25       1.02                                   {'n': 120}        1.25       1.02          1.12     0.80
+352  btc  4h   long-only     ADX + EMA                    {'ema': 50, 'adx': 20}        0.92       0.88                      {'ema': 100, 'adx': 15}        0.64       0.94          0.91     0.79
+356  btc  4h   long-only       Keltner                       {'ema': 20, 'k': 3}        1.37       0.99                        {'ema': 30, 'k': 2.5}        0.71       1.08          1.19     0.79
+361  btc  4h   long-only  Price vs EMA                                {'n': 250}        1.01       0.92                                   {'n': 225}        1.00       0.83          0.73     0.79
+362  btc  4h   long-only  Price vs SMA                                {'n': 250}        1.08       1.15                                   {'n': 300}        1.00       1.16          1.00     0.79
+367  btc  4h   long-only         T x E  {'trend': 'EMA200', 'timing': 'EMA5/20'}        1.39       0.83  {'trend': 'EMA200', 'timing': 'Donch40/20'}        1.14       1.22          1.08     0.79
+378  btc  4h  long-short  Price vs SMA                                {'n': 250}        0.95       0.85                                   {'n': 300}        0.80       0.88          0.93     0.79
+
+Pooled grid (all families) best pick per market x tf x mode:
+nq 1D long-only  T x E                {'trend': 'EMA100', 'timing': 'Donch10/5'}    train 1.25 test 0.90 pct 48 | null best train median 1.13 max 1.48 | top10 test med 0.81 | B&H 1.28 | rho 0.52
+nq 1D long-short RSI reversion        {'n': 4, 'entry': 5, 'exit': 40}              train 0.96 test -0.10 pct 24 | null best train median 0.98 max 1.40 | top10 test med 0.21 | B&H 1.28 | rho 0.31
+nq 1h long-only  Ichimoku             {'set': '12/30/60', 'tk': 0}                  train 0.99 test 1.06 pct 97 | null best train median 1.03 max 1.27 | top10 test med 0.87 | B&H 1.11 | rho 0.42
+nq 1h long-short T x E                {'trend': 'EMA50', 'timing': 'RSI3<10'}       train 0.88 test 0.19 pct 85 | null best train median 0.84 max 1.09 | top10 test med 0.02 | B&H 1.11 | rho 0.38
+nq 4h long-only  T x E                {'trend': 'EMA100', 'timing': 'RSI3<5'}       train 1.18 test 0.73 pct 34 | null best train median 1.12 max 1.34 | top10 test med 0.80 | B&H 1.15 | rho 0.45
+nq 4h long-short T x E                {'trend': 'SMA100', 'timing': 'Stoch14<10'}   train 1.13 test 0.08 pct 51 | null best train median 0.95 max 1.23 | top10 test med 0.06 | B&H 1.15 | rho 0.25
+es 1D long-only  T x E                {'trend': 'EMA150', 'timing': 'Stoch14<10'}   train 0.95 test 0.40 pct 7 | null best train median 1.17 max 1.56 | top10 test med 0.69 | B&H 1.25 | rho 0.14
+es 1D long-short Bollinger reversion  {'n': 10, 'k': 2, 'exit': 'opposite'}         train 0.78 test 1.00 pct 97 | null best train median 1.06 max 1.42 | top10 test med 0.53 | B&H 1.25 | rho -0.06
+es 1h long-only  T x E                {'trend': 'SMA100', 'timing': 'Donch20/10'}   train 1.01 test 0.21 pct 22 | null best train median 0.98 max 1.12 | top10 test med 0.38 | B&H 1.08 | rho 0.17
+es 1h long-short T x E                {'trend': 'EMA150', 'timing': 'RSI3<20'}      train 1.07 test 0.27 pct 87 | null best train median 0.96 max 1.09 | top10 test med 0.30 | B&H 1.08 | rho 0.20
+es 4h long-only  RSI momentum         {'n': 18, 'band': 0}                          train 1.04 test 0.70 pct 44 | null best train median 1.08 max 1.37 | top10 test med 0.73 | B&H 1.11 | rho 0.37
+es 4h long-short T x E                {'trend': 'EMA50', 'timing': 'Stoch9<20'}     train 0.98 test -0.09 pct 36 | null best train median 0.94 max 1.27 | top10 test med -0.18 | B&H 1.11 | rho 0.06
+xau 1D long-only  T x E                {'trend': 'EMA50', 'timing': 'RSI2<5'}        train 0.93 test 0.50 pct 20 | null best train median 1.10 max 1.59 | top10 test med 0.82 | B&H 1.07 | rho 0.19
+xau 1D long-short T x E                {'trend': 'SMA50', 'timing': 'RSI3<20'}       train 0.91 test 0.83 pct 68 | null best train median 1.09 max 1.55 | top10 test med 0.35 | B&H 1.07 | rho 0.14
+xau 1h long-only  Bollinger reversion  {'n': 50, 'k': 3, 'exit': 'opposite'}         train 0.85 test 0.84 pct 62 | null best train median 0.92 max 1.26 | top10 test med 0.74 | B&H 0.93 | rho 0.57
+xau 1h long-short T x E                {'trend': 'EMA50', 'timing': 'RSI2<5'}        train 0.91 test -0.56 pct 23 | null best train median 0.78 max 1.16 | top10 test med 0.18 | B&H 0.93 | rho 0.59
+xau 4h long-only  Bollinger reversion  {'n': 20, 'k': 3, 'exit': 'opposite'}         train 1.07 test 0.92 pct 64 | null best train median 1.09 max 1.20 | top10 test med 0.80 | B&H 0.99 | rho 0.43
+xau 4h long-short Bollinger reversion  {'n': 20, 'k': 3, 'exit': 'opposite'}         train 1.02 test 0.26 pct 50 | null best train median 1.02 max 1.17 | top10 test med 0.25 | B&H 0.99 | rho 0.33
+btc 1D long-only  Price vs SMA         {'n': 120}                                    train 1.25 test 1.02 pct 89 | null best train median 1.15 max 1.39 | top10 test med 0.98 | B&H 0.80 | rho 0.58
+btc 1D long-short Price vs SMA         {'n': 120}                                    train 1.02 test 0.76 pct 91 | null best train median 1.07 max 1.49 | top10 test med 0.66 | B&H 0.80 | rho 0.60
+btc 1h long-only  Keltner              {'ema': 10, 'k': 2}                           train 1.28 test 0.21 pct 74 | null best train median 0.88 max 1.30 | top10 test med 0.20 | B&H 0.80 | rho 0.80
+btc 1h long-short Keltner              {'ema': 10, 'k': 3}                           train 0.99 test -0.28 pct 77 | null best train median 0.85 max 1.46 | top10 test med -0.35 | B&H 0.80 | rho 0.78
+btc 4h long-only  T x E                {'trend': 'EMA200', 'timing': 'EMA5/20'}      train 1.39 test 0.83 pct 71 | null best train median 1.01 max 1.43 | top10 test med 0.87 | B&H 0.79 | rho 0.79
+btc 4h long-short Keltner              {'ema': 20, 'k': 3}                           train 1.28 test 0.45 pct 76 | null best train median 0.88 max 1.33 | top10 test med 0.34 | B&H 0.79 | rho 0.78
