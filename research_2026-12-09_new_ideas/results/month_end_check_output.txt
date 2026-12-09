@@ -1,0 +1,56 @@
+NDX N=4 off=2 always long                      IS: n=234 +0.606% t=2.12  OOS1: n=120 +0.548% t=1.86  OOS2: n=132 +0.551% t=2.16
+NDX N=4 off=2 long if stocks lagged (rel<0)    IS: n=86 +1.140% t=1.94  OOS1: n=44 +0.862% t=1.31  OOS2: n=43 +0.825% t=1.57
+NDX N=4 off=2 long if stocks led (rel>0)       IS: n=148 +0.296% t=1.00  OOS1: n=76 +0.367% t=1.37  OOS2: n=89 +0.419% t=1.49
+   IS: lagged minus led = +0.844% (t 1.28)
+   OOS1: lagged minus led = +0.495% (t 0.70)
+   OOS2: lagged minus led = +0.406% (t 0.68)
+NDX N=4 off=3 always long                      IS: n=234 +0.792% t=2.61  OOS1: n=120 +0.604% t=2.02  OOS2: n=132 +0.582% t=2.08
+NDX N=4 off=3 long if stocks lagged (rel<0)    IS: n=86 +1.326% t=2.21  OOS1: n=44 +1.055% t=1.70  OOS2: n=43 +0.648% t=1.17
+NDX N=4 off=3 long if stocks led (rel>0)       IS: n=148 +0.482% t=1.47  OOS1: n=76 +0.343% t=1.11  OOS2: n=89 +0.550% t=1.72
+   IS: lagged minus led = +0.844% (t 1.24)
+   OOS1: lagged minus led = +0.711% (t 1.03)
+   OOS2: lagged minus led = +0.098% (t 0.15)
+NDX N=5 off=1 always long                      IS: n=234 +0.482% t=1.92  OOS1: n=120 +0.378% t=1.48  OOS2: n=132 +0.510% t=2.10
+NDX N=5 off=1 long if stocks lagged (rel<0)    IS: n=87 +1.014% t=2.11  OOS1: n=46 +0.442% t=0.82  OOS2: n=43 +1.054% t=2.00
+NDX N=5 off=1 long if stocks led (rel>0)       IS: n=147 +0.167% t=0.60  OOS1: n=74 +0.338% t=1.36  OOS2: n=89 +0.247% t=0.98
+   IS: lagged minus led = +0.847% (t 1.52)
+   OOS1: lagged minus led = +0.104% (t 0.18)
+   OOS2: lagged minus led = +0.807% (t 1.38)
+GSPC N=4 off=2 always long                      IS: n=234 +0.519% t=3.30  OOS1: n=120 +0.441% t=1.65  OOS2: n=132 +0.376% t=2.07
+GSPC N=4 off=2 long if stocks lagged (rel<0)    IS: n=86 +1.146% t=3.81  OOS1: n=44 +0.878% t=1.40  OOS2: n=43 +0.927% t=2.69
+GSPC N=4 off=2 long if stocks led (rel>0)       IS: n=148 +0.155% t=0.91  OOS1: n=76 +0.187% t=0.88  OOS2: n=89 +0.110% t=0.53
+   IS: lagged minus led = +0.991% (t 2.87)
+   OOS1: lagged minus led = +0.691% (t 1.04)
+   OOS2: lagged minus led = +0.817% (t 2.03)
+GSPC N=4 off=3 always long                      IS: n=234 +0.546% t=3.19  OOS1: n=120 +0.439% t=1.67  OOS2: n=132 +0.418% t=2.07
+GSPC N=4 off=3 long if stocks lagged (rel<0)    IS: n=86 +1.056% t=3.23  OOS1: n=44 +0.992% t=1.68  OOS2: n=43 +0.795% t=1.95
+GSPC N=4 off=3 long if stocks led (rel>0)       IS: n=148 +0.249% t=1.32  OOS1: n=76 +0.119% t=0.51  OOS2: n=89 +0.237% t=1.05
+   IS: lagged minus led = +0.806% (t 2.13)
+   OOS1: lagged minus led = +0.873% (t 1.38)
+   OOS2: lagged minus led = +0.558% (t 1.20)
+GSPC N=5 off=1 always long                      IS: n=234 +0.396% t=2.78  OOS1: n=120 +0.249% t=1.08  OOS2: n=132 +0.354% t=1.98
+GSPC N=5 off=1 long if stocks lagged (rel<0)    IS: n=87 +0.973% t=3.76  OOS1: n=46 +0.605% t=1.20  OOS2: n=43 +0.987% t=2.79
+GSPC N=5 off=1 long if stocks led (rel>0)       IS: n=147 +0.055% t=0.34  OOS1: n=74 +0.027% t=0.13  OOS2: n=89 +0.049% t=0.25
+   IS: lagged minus led = +0.918% (t 3.01)
+   OOS1: lagged minus led = +0.579% (t 1.07)
+   OOS2: lagged minus led = +0.938% (t 2.32)
+
+Signal decomposition, N=4 off=2, whole period 1986-2026, net per trade:
+  NDX stocks lagged bonds (rel<0)              yes: n=173 +0.991%  no: n=313 +0.348%  diff t=1.61
+  NDX stocks down MTD                          yes: n=184 +0.931%  no: n=302 +0.362%  diff t=1.50
+  NDX bonds up MTD                             yes: n=228 +0.512%  no: n=258 +0.634%  diff t=-0.36
+  NDX stocks up MTD but lagged bonds           yes: n=34 +0.582%  no: n=452 +0.577%  diff t=0.01
+  NDX stocks down MTD but beat bonds           yes: n=45 +0.436%  no: n=441 +0.591%  diff t=-0.32
+  NDX shuffle test of lagged-minus-led: real +0.643%, share of 5000 shuffles >= real 0.032
+  GSPC stocks lagged bonds (rel<0)              yes: n=173 +1.023%  no: n=313 +0.150%  diff t=3.37
+  GSPC stocks down MTD                          yes: n=184 +0.859%  no: n=302 +0.218%  diff t=2.56
+  GSPC bonds up MTD                             yes: n=228 +0.535%  no: n=258 +0.396%  diff t=0.62
+  GSPC stocks up MTD but lagged bonds           yes: n=34 +0.502%  no: n=452 +0.458%  diff t=0.10
+  GSPC stocks down MTD but beat bonds           yes: n=45 -0.041%  no: n=441 +0.512%  diff t=-1.66
+  GSPC shuffle test of lagged-minus-led: real +0.873%, share of 5000 shuffles >= real 0.000
+
+Neighbourhood: (long if stocks lagged) minus (long if stocks led), net per trade, t in brackets
+  NDX: 50 windows; share with diff > 0: IS 50%, OOS1 66%, OOS2 92%; share with t > 2: IS 2%, OOS1 4%, OOS2 10%
+   median t: IS -0.01, OOS1 0.43, OOS2 0.98
+  GSPC: 50 windows; share with diff > 0: IS 76%, OOS1 76%, OOS2 100%; share with t > 2: IS 18%, OOS1 26%, OOS2 44%
+   median t: IS 1.23, OOS1 1.00, OOS2 1.91

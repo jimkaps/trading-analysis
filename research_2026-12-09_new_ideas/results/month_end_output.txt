@@ -1,0 +1,44 @@
+
+=== NDX: 1500 cells ===
+Best IS cell: N=4 off=3 thr=0.0 side=long months=all
+  IS: n=86 mean=+1.326% t=2.21 win=0.69 £/yr(£10k)=582 dd=£-4788 yrs_up=16/20
+  OOS1: n=44 mean=+1.055% t=1.70 win=0.61 £/yr(£10k)=464 dd=£-1633 yrs_up=10/10
+  OOS2: n=43 mean=+0.648% t=1.17 win=0.58 £/yr(£10k)=253 dd=£-2529 yrs_up=7/11
+  robustness: cells=1500, cells_eligible=812, IS_share_positive=0.29, OOS1_share_positive=0.35, OOS2_share_positive=0.48, rankcorr_IS_OOS1=0.40, top10_OOS1_t_mean=1.33, rankcorr_IS_OOS2=0.35, top10_OOS2_t_mean=1.39
+  top-10 IS cells:
+ N  off  thr side months  IS_n   IS_t  OOS1_t  OOS2_t  OOS1_mean  OOS2_mean
+ 4    3 0.00 long    all    86 2.2129  1.7038  1.1702     0.0105     0.0065
+ 5    1 0.00 long    all    87 2.1130  0.8236  1.9989     0.0044     0.0105
+ 4   -3 0.00 long    all    86 2.0910  2.2327  1.3570     0.0077     0.0039
+ 5    3 0.00 long    all    87 2.0846  0.7470  1.6786     0.0049     0.0093
+ 4   -3 0.00 both    all   235 2.0230  1.7846  0.4790     0.0027     0.0006
+ 4   -3 0.01 long    all    71 2.0141  2.3647  1.8190     0.0097     0.0057
+ 4    2 0.00 long    all    86 1.9408  1.3077  1.5713     0.0086     0.0083
+ 5    2 0.00 long    all    87 1.9148  0.9394  1.9813     0.0059     0.0104
+ 4    1 0.00 long    all    86 1.8796  1.2499  1.6121     0.0071     0.0081
+ 4   -3 0.00 both   qend    79 1.8477  0.1432  0.2000     0.0002     0.0005
+  hindsight best in OOS1: t=3.09 (its IS t=0.40)
+  hindsight best in OOS2: t=2.97 (its IS t=-2.13)
+  LUCK (200 signal shuffles): best-IS t real=2.21 vs placebo median 2.64, 95th pct 3.97; share of placebos >= real: 0.72
+  placebo picks OOS1 t median 0.54, OOS2 t median 0.68; real pick OOS1 t 1.70, OOS2 t 1.17; share placebo OOS2 t >= real 0.34
+
+=== GSPC: 1500 cells ===
+Best IS cell: N=4 off=2 thr=0.0 side=long months=all
+  IS: n=86 mean=+1.146% t=3.81 win=0.71 £/yr(£10k)=503 dd=£-962 yrs_up=18/20
+  OOS1: n=44 mean=+0.878% t=1.40 win=0.66 £/yr(£10k)=387 dd=£-1116 yrs_up=9/10
+  OOS2: n=43 mean=+0.927% t=2.69 win=0.65 £/yr(£10k)=362 dd=£-1069 yrs_up=8/11
+  robustness: cells=1500, cells_eligible=812, IS_share_positive=0.47, OOS1_share_positive=0.49, OOS2_share_positive=0.64, rankcorr_IS_OOS1=0.45, top10_OOS1_t_mean=0.81, rankcorr_IS_OOS2=0.51, top10_OOS2_t_mean=2.30
+  top-10 IS cells:
+ N  off  thr side months  IS_n   IS_t  OOS1_t  OOS2_t  OOS1_mean  OOS2_mean
+ 4    2 0.00 long    all    86 3.8062  1.3970  2.6874     0.0088     0.0093
+ 5    1 0.00 long    all    87 3.7620  1.2038  2.7865     0.0061     0.0099
+ 4    1 0.00 long    all    86 3.7335  1.4514  2.5105     0.0078     0.0085
+ 5    2 0.00 long    all    87 3.6076  1.1558  3.0116     0.0069     0.0105
+ 4    2 0.01 long    all    71 3.2715  1.6967  3.0067     0.0121     0.0114
+ 4    3 0.00 long    all    86 3.2276  1.6848  1.9470     0.0099     0.0079
+ 1    1 0.03 long    all    41 3.2045 -0.8689  0.9407    -0.0060     0.0043
+ 2    1 0.00 long    all    90 3.1423 -0.7586  1.7557    -0.0028     0.0048
+ 4    1 0.01 long    all    71 3.1160  1.6939  2.7839     0.0104     0.0106
+ 2    2 0.00 long    all    90 3.0921 -0.5866  1.5374    -0.0024     0.0045
+  hindsight best in OOS1: t=3.53 (its IS t=1.01)
+  hindsight best in OOS2: t=3.71 (its IS t=1.92)

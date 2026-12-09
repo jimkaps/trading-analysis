@@ -11,6 +11,16 @@ script's header before it was run. Data: Dukascopy Nasdaq-100 and S&P 500 1-minu
 Periods: **A = Dec 2016 – 2021, B = 2022 – Nov 2026** unless stated.
 Costs: MNQ 1.62 points a round trip (2 ticks a side + fees), MES 0.75 points, BTC 0.10% a round trip.
 
+> **Compared with the 9 Dec study** ([FINDINGS_2026-12-09_new_ideas.md](FINDINGS_2026-12-09_new_ideas.md), another
+> session, found after this work was done):
+> - **Month-end rebalancing:** same direction and size. It's real on the S&P 500 and weaker on the Nasdaq-100, and
+>   IBS is long on about 16–19% of its days. That study closed it, because most of the combined gain sits on days
+>   IBS already holds (IBS + month-end Sharpe 1.05 → 1.14, 2013–26). This study keeps it only as an optional,
+>   low-priority paper test on the US 500. Both agree it isn't for the live lineup.
+> - **CME gap:** both reject trading it (every fade setting lost in 2022–26 in both studies). The fill-rate controls
+>   differ: theirs compared a midweek window (70% vs 57%); this one a mirror level (80% vs 81%).
+> - **Options expiry:** that study tested the expiry-week drift; this one tested intraday pinning. Both rejected.
+
 ## What had not been tested before
 
 The repo had already covered Bollinger fades/breakouts (1–15 min), ORB in every form, ICT, The Strat,

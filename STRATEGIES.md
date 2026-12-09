@@ -146,6 +146,14 @@ twin gives $1,000 → $3,233 on Phemex Dec 2022 – Nov 2026 and $3,886 on Binan
 TradingView. Half-size shorts need $2,000+ (below that some VOL shorts fall under 0.001 BTC). Forward-test rules and
 pass mark: [FINDINGS_2026-12-09_gaps.md](FINDINGS_2026-12-09_gaps.md), section 4.
 
+**Month-end rebalancing, optional paper test (10 Dec 2026, low priority)** ([FINDINGS_2026-12-10_scalping.md](FINDINGS_2026-12-10_scalping.md)):
+on each of the 6th-, 5th- and 4th-from-last trading days at ~15:50 New York, R = SPY month-to-date return minus TLT's.
+If |R| ≥ 2%, add one third of an IBS-sized position in the **US 500 CFD**: short if R > 0, long if R < 0. Close everything
+at ~15:50 on the last trading day. Don't open or keep a month-end short while IBS is long; never skip an IBS buy for it.
+Backtest: +3.7%/yr on SPY 2002–26 (CFD costs, DD −11%); with IBS £301 vs £221/yr per £2k (last 10 years). Weak 2023–26.
+The 9 Dec study ([FINDINGS_2026-12-09_new_ideas.md](FINDINGS_2026-12-09_new_ideas.md)) closed it as "IBS already captures
+most of it"; paper only, if at all.
+
 ## All three together
 
 Backtest, Jun 2013 – Nov 2026 (ORB and IBS at 1 MNQ, SFP+VOL on $10k from Dec 2022): **+$97.0k, max drawdown

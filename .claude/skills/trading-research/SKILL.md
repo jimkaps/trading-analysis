@@ -42,11 +42,26 @@ Checked inside the repo on 9 Dec (`FINDINGS_2026-12-09_gaps.md`): the live rules
 each 4h close and need close vs EMA200. Any Python rebuild of SFP+VOL must use those rules (`research_2026-12-09_gaps/sfp_vol_live.py`),
 not `execution/strategies.py` or `execution/bot/sfp_vol_bot.py`, which trail from the highest high.
 
+**Five more ideas rejected on 9 Dec** (crypto momentum, month-end rebalancing, opex week, CME gap, ETH/BTC ratio):
+`FINDINGS_2026-12-09_new_ideas.md`. Only month-end rebalancing showed a real signal (S&P 500), and IBS already captures most of it. All closed.
+
+**10 Dec** (`FINDINGS_2026-12-10_scalping.md`, `FINDINGS_2026-12-10_crypto_prop.md`): six more untested scalps over
+2016–26 (round numbers, CPI/NFP/FOMC minutes, NQ night fade, CME gap, expiry pinning, NQ–ES spread) all lose; BTC
+round numbers are a real but tiny effect (don't rest limits/stops right at $X,000). Month-end rebalancing re-tested
+independently: same answer as 9 Dec; kept only as an optional paper test (rule U1-P: US 500 CFD, IBS size, thirds on
+the 6th/5th/4th-from-last day, fade SPY − TLT month to date if |R| ≥ 2%, no U1 short while IBS long). BTC strategies
+on crypto prop firms: rejected (drawdowns too deep for 3–6% limits). Only ORB E fits a funded account. P&L curves of
+all passing strategies: `research_2026-12-10_scalping/pnl_curves.png`.
+
+**Exits tested on 9 Dec** (`FINDINGS_2026-12-09_exits.md`): swing stops, Parabolic SAR, volatility-regime exits,
+partials, break-even, and stops/targets at prior-day/week levels, Fibonacci, swing points and equal-high/low pools
+(127 variants on SFP, VOL, BB-B, IBS, ORB E), plus 1h swing stops with 0.5–2 ATR buffers (180 pairs). None beats the current exits; targets hurt the trend strategies. Closed.
+
 **Open items and where every earlier gap stands:** `FINDINGS_2026-12-09_gaps.md` and `references/data-and-repos.md`.
 
 ## Before proposing or testing anything new
 
-About 80,000 strategies have already been tested (`references/results.md`; the repo README's
+About 97,000 strategy versions have already been tested (`references/results.md`; the repo README's
 "Already tested" table is the one-page version with links). Read that file
 before suggesting an idea, so you don't re-run a search that already failed. When the user
 asks for "something better" or "faster money", give the honest answer the evidence supports.

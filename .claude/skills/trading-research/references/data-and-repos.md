@@ -4,7 +4,7 @@
 
 | Repo / branch | What's there |
 |---|---|
-| `jimkaps/trading-analysis` main | ORB (`FINDINGS_orb_prop.md`), Bollinger (`FINDINGS_bollinger.md`), 24 Nov and 30 Nov findings, pattern/IBS summary, `STRATEGIES.md`, TradingView scripts (`nq_orb_strategy.pine`, `nq_orb_prop.pine`, `btc_bb_breakout.pine`, `ibs_long_strategy.pine`, `nq_bb_ema_strategy.pine`, `btc_bbb_vol.pine`, `mp80_rule_strategy.pine`, `tv_fixed/`), `LUCID_AUTOMATION.md`, all research scripts and folders (`adaptive/`, `altcoins/`, `market_profile/`, `research_2026-12_*`, `research_2026-12-09_gaps/`). `README.md` is the one-page index |
+| `jimkaps/trading-analysis` main | ORB (`FINDINGS_orb_prop.md`), Bollinger (`FINDINGS_bollinger.md`), 24 Nov and 30 Nov findings, pattern/IBS summary, `STRATEGIES.md`, TradingView scripts (`nq_orb_strategy.pine`, `nq_orb_prop.pine`, `btc_bb_breakout.pine`, `ibs_long_strategy.pine`, `nq_bb_ema_strategy.pine`, `btc_bbb_vol.pine`, `mp80_rule_strategy.pine`, `tv_fixed/`), `LUCID_AUTOMATION.md`, all research scripts and folders (`adaptive/`, `altcoins/`, `market_profile/`, `research_2026-12_*`, `research_2026-12-09_gaps/`, `research_2026-12-09_new_ideas/`). `README.md` is the one-page index |
 | `jimkaps/trading-analysis` main, `execution/` | `ACTION_PLAN_2026-12-01.md`, `execution/` (maker vs taker, deep search, wick catcher, `bot/maker_entry.py`, `bot/sfp_vol_bot.py`, tests); merged from branch `ccr-503af036-gy6phq` on 1 Dec 2026 |
 | `jimkaps/android_kernel_samsung_crespo` branch `ccr-8e1b69d6-fr2870` | Latest IBS project: `HANDOFF_FOR_AI_AGENT.md` (full IBS brief), `HOW_TO_USE.md`, `ibs_assistant/` (desktop app, Raspberry Pi service), `android_app/` (Kotlin app, GitHub Actions build `build-ibs-app.yml`, releases `ibs-app-build-N`), `qqq_ibs_bot/`, `research/` (IBS, trend, Chart Champions, pattern tests) |
 | `jimkaps/android_kernel_samsung_crespo` branch `claude/sharp-franklin-o9bmsa` | Same IBS project up to 23 Nov, plus BTC versions of the intraday pattern tests (`research/intraday/btc/`) |
@@ -30,6 +30,9 @@ branches, never on the default branch.
 | BTCUSDT 4h for 10 other coins | Binance public data (data.binance.vision) | 2017–26 | Was in a lost scratchpad; re-download monthly 4h kline zips |
 | QQQ, SPY, IWM, DIA, NQ=F, ES=F, TLT, GLD, ^NDX daily; QQQ 1-h (2 y) and 5-min (60 d) | Yahoo (yfinance) | 1999–2026 | `yf.download(ticker, period='max', auto_adjust=False)`, saved as `QQQ.csv`, `NQ_F.csv` etc. |
 | BTCUSDT perp 4h (Phemex public API; Binance perp 2020–26 and spot Aug 2017–26 from data.binance.vision) | Phemex / Binance | Nov 2022 – Dec 2026; 2017–26 | Committed as CSV in `research_2026-12-09_gaps/` (≈ 3 MB); `fetch_phemex_4h.py`, `fetch_binance_4h.py` |
+| Every Binance spot USDT coin ever listed (delisted included), 1d; 15 coin/BTC pairs 4h; BTCUSDT spot 1h Aug 2017 – Nov 2026 | data.binance.vision (bucket listing gives delisted coins) | 2017–26 | `research_2026-12-09_new_ideas/fetch_crypto.py universe / pairs / btc1h OUT_DIR` (≈ 90 MB, not committed) |
+| ^NDX, ^GSPC, VFINX, VUSTX, ^IRX daily | Yahoo | 1980s–2026 | `research_2026-12-09_new_ideas/fetch_yahoo.py OUT_DIR` |
+| Nasdaq-100 and S&P 500 1-min Nov 2016 – Nov 2026 (`data/nq_1m_2016.parquet`, `data/es_1m_2016.parquet`); Binance BTCUSDT spot 1-min Aug 2017 – Nov 2026 (`data/btc_1m_binance.parquet`) | Dukascopy / Binance public data | 2016–26 | `research_2026-12-10_scalping/fetch_duka_monthly.py` (resumable, ~35 min each), `fetch_btc_binance_1m.py` |
 | Polymarket 15-min BTC markets (16,492) | gamma-api / clob / data-api.polymarket.com | Jun – Nov 2026 | Was in a lost scratchpad; those hosts were added to the user's Default cloud environment |
 
 Large data and result tables (`*.parquet`, `*.pkl`) are git-ignored in trading-analysis.
@@ -61,6 +64,8 @@ Research gaps (`FINDINGS_2026-12-09_gaps.md`):
   the BB-B forward test (pass mark written); check which trailing rule the live Phemex bot uses (live
   rule: ratchet to close − k × ATR at each 4h close). All 9 Dec work is on main.
 - Closed 9 Dec: the 80% rule check's "Not done" list (`market_profile/mp80_tv_match.py`, `tv_trade_check.py`).
+- Closed 9 Dec: five new ideas as grid searches (crypto momentum, month-end rebalancing incl. the IBS overlap
+  check, opex week, CME gap, ETH/BTC ratio): `FINDINGS_2026-12-09_new_ideas.md`. Nothing open from it.
 
 Account and execution items, as listed on 1 Dec (ask the user which are done):
 

@@ -1,9 +1,9 @@
 # Trading research (jimkaps/trading-analysis)
 
 Backtests and live-strategy notes: NQ/MNQ, ES, gold, BTC, QQQ/Nasdaq-100 CFD. Data: Dukascopy 1-minute (2013–26),
-Binance and Phemex (BTC), Yahoo (daily). Updated 9 Dec 2026.
+Binance and Phemex (BTC), Yahoo (daily). Updated 10 Dec 2026.
 
-**Before testing anything new, check [Already tested](#already-tested-verdicts) below.** About 80,000 strategies
+**Before testing anything new, check [Already tested](#already-tested-verdicts) below.** About 97,400 strategy versions
 have been tested; the full list with numbers is
 [`.claude/skills/trading-research/references/results.md`](.claude/skills/trading-research/references/results.md).
 If an idea is there marked "don't re-test", don't, even with different settings or a different name.
@@ -20,7 +20,12 @@ If an idea is there marked "don't re-test", don't, even with different settings 
 Rules, sizes, alerts and the retired list: [STRATEGIES.md](STRATEGIES.md).
 
 **Candidates (not live):** BB-B 4h breakout next to SFP+VOL (`btc_bbb_vol.pine`, forward test first); IBS + T3 trend
-sleeve (paper or half size); BTC wick catcher (small forward test); QQQ opening-range fade (paper).
+sleeve (paper or half size); BTC wick catcher (small forward test); QQQ opening-range fade (paper); optional, low priority:
+month-end rebalancing on the US 500 next to IBS (paper; the 9 Dec study closed it, the 10 Dec one keeps it as a paper
+test, see [FINDINGS_2026-12-10_scalping.md](FINDINGS_2026-12-10_scalping.md)).
+
+**P&L curves of everything that passed testing, with which ones fit a funded account (only ORB E):**
+[`research_2026-12-10_scalping/pnl_curves.png`](research_2026-12-10_scalping/pnl_curves.png).
 
 ## Open items (the only unfinished work)
 
@@ -31,6 +36,9 @@ sleeve (paper or half size); BTC wick catcher (small forward test); QQQ opening-
 | Check which trailing stop the live Phemex bot uses (live rule: move only at 4h closes, to close − k × ATR) | Send its stop history or `trades_journal.jsonl` | [FINDINGS_2026-12-09_gaps.md](FINDINGS_2026-12-09_gaps.md), section 1 |
 | Account and execution to-dos of 1 Dec: maker-first entries and ≤ 3× leverage on the Phemex bot, Lucid cushion before payout, IBS app signing key, Trading 212 £ order box, log every fill, sizes for IBS and BTC, T3 sleeve yes/no | You | [ACTION_PLAN_2026-12-01.md](ACTION_PLAN_2026-12-01.md) |
 | Optional: SFP 5 bp pull-back filter on the real Pine rules; wick catcher and QQQ fade paper tests | Optional | [STRATEGIES.md](STRATEGIES.md) |
+| Optional, Claude can do on request: delete the 10 old merged `ccr-*` work branches on GitHub | Say yes | — |
+| Optional, Claude can do on request: make the reference bot `execution/bot/sfp_vol_bot.py` trail like the live rule (ratchet to close − k × ATR at 4h closes). Doesn't touch the live bot | Say yes | [FINDINGS_2026-12-09_gaps.md](FINDINGS_2026-12-09_gaps.md), section 1 |
+| When you have fills (Phemex, Lucid, Trading 212): Claude matches them trade by trade to the backtests | Send exports | Skill `SKILL.md`, "Checking live results" |
 | If Lucid automation is switched on: trade MNQH2027 from 10 Dec 2026 (contract roll) | You | [LUCID_AUTOMATION.md](LUCID_AUTOMATION.md) |
 
 ## Already tested: verdicts
@@ -51,7 +59,9 @@ sleeve (paper or half size); BTC wick catcher (small forward test); QQQ opening-
 | **Cross-market signals** | 13 markets → QQQ next day; NQ ↔ BTC 15-min, overnight, weekend | None works | [FINDINGS_2026-12-06_cross_market.md](FINDINGS_2026-12-06_cross_market.md) |
 | **Calendar and macro ideas** | FOMC drift, VIX term structure, pairs (QQQ/SPY, SPY/IWM, GLD/SLV), Halloween, gold by session, weekdays | None works | [FINDINGS_2026-12-06_new_ideas.md](FINDINGS_2026-12-06_new_ideas.md) |
 | **Other asset classes** | Sector and stock momentum/reversal, FX trend/reversal, commodity ETF trend, selling volatility (SVXY) | Nothing beats holding the market or IBS | [FINDINGS_2026-12-06_remaining_ideas.md](FINDINGS_2026-12-06_remaining_ideas.md) |
+| **Five more ideas (9 Dec), full grid searches** | Crypto momentum between coins (≈ 700 coins incl. delisted), month-end stock/bond rebalancing, options-expiry week, BTC CME gap fill, ETH/BTC and 14 coin/BTC ratio reversion and trend; ≈ 17,000 cells + luck runs | All rejected and closed. Month-end rebalancing is real on the S&P 500 only, and about half its profit falls on IBS days (£130–210/yr per £10k on IBS-free days), so it adds little. **Don't re-test** | [FINDINGS_2026-12-09_new_ideas.md](FINDINGS_2026-12-09_new_ideas.md) |
 | **Adaptive parameters** | Walk-forward, regime switching, equity-curve and market gates, vol sizing, on 3 live and 6 dead strategies | No better than random picks; rescues nothing. Keep: blend nearby settings, BTC vol sizing, a family-level off-switch | [FINDINGS_2026-12-07_adaptive.md](FINDINGS_2026-12-07_adaptive.md), [FINDINGS_2026-12-07_adaptive_noedge.md](FINDINGS_2026-12-07_adaptive_noedge.md) |
+| **Exit methods** | Swing-structure stops, Parabolic SAR, volatility-regime exits, partial profits, break-even (87 variants); stops and targets at prior-day/week levels, Fibonacci, swing points and equal-high/low liquidity pools with a shuffled-distance luck check (40 variants); 1h swing stops with 0.5–2 ATR buffers (36 per strategy); on SFP, VOL, BB-B, IBS and ORB E; earlier: fixed/ATR/% TPs and stops, MA/VWAP/chandelier trails, partials and break-even on ORB | **Keep every current exit.** None beats it in every period; partials, SAR and swing stops lose on all the trend strategies. Don't re-test | [FINDINGS_2026-12-09_exits.md](FINDINGS_2026-12-09_exits.md) |
 | **Polymarket 15-min BTC** | Pair ladder, contrarian, latency (live recorder) | Rejected: profits there come from speed or market-making | Skill results §8 (scripts lost) |
 | **More scalps, 10 years (10 Dec)** | Round numbers (NQ, BTC), CPI/NFP/FOMC first minutes, NQ night-session fade, BTC CME-gap fill, expiry pinning, NQ–ES 1-min spread; ~340 variants, Dec 2016 – Nov 2026 | All lose after costs. BTC round-number effect is real but a few bp (use: no limits/stops right at $X,000). New idea **month-end rebalancing** (fade SPY−TLT month-to-date, last 4–6 days): +0.2–0.7%/trade, held 2002–16 / 2017–21 / 2022–26; paper only | [FINDINGS_2026-12-10_scalping.md](FINDINGS_2026-12-10_scalping.md) |
 | **BTC strategies on crypto prop firms (10 Dec)** | SFP+VOL and BB-B + VOL on Breakout / HyroTrader / Crypto Fund Trader-style rules (unverified), 0.25–1.5% risk, challenge → funded → breach loop, Sep 2020 – Oct 2026 | Don't: 30/40 setups lose; median 12-month result negative in all 24; drawdowns (20–38 risk units) are too deep for 3–6% limits | [FINDINGS_2026-12-10_crypto_prop.md](FINDINGS_2026-12-10_crypto_prop.md) |
@@ -64,14 +74,16 @@ robust edges (IBS and BTC trend) in steps, and the T3 trend sleeve. No short-ter
 | Document | What it is |
 |---|---|
 | [STRATEGIES.md](STRATEGIES.md) | The live strategies: exact rules, sizes, alerts; candidates; retired list |
-| [FINDINGS_2026-12-09_gaps.md](FINDINGS_2026-12-09_gaps.md) | Latest: every earlier open item checked (SFP leg, BB-B Pine, minimum order sizes, forward-test pass mark) |
+| [HANDOFF_2026-12-09.md](HANDOFF_2026-12-09.md) | Where to pick up: state at the end of 9 Dec and what to do next |
+| [FINDINGS_2026-12-09_new_ideas.md](FINDINGS_2026-12-09_new_ideas.md) | Latest: five untested ideas run as full grid searches; all rejected |
+| [FINDINGS_2026-12-09_gaps.md](FINDINGS_2026-12-09_gaps.md) | Every earlier open item checked (SFP leg, BB-B Pine, minimum order sizes, forward-test pass mark) |
 | [ACTION_PLAN_2026-12-01.md](ACTION_PLAN_2026-12-01.md) | What to change in execution and accounts, in order |
 | [LUCID_AUTOMATION.md](LUCID_AUTOMATION.md) | Automating the Lucid trades via TradingView alerts and TradersPost |
 | [HANDOFF_2026-12-04.md](HANDOFF_2026-12-04.md), [CORRECTION_2026-12-04_sfp.md](CORRECTION_2026-12-04_sfp.md) | History: the 4 Dec BTC handoff and the correction of its "drop SFP" advice |
 | Findings files in the table above | One per study; each has its scripts and caveats |
 | [ibs-trader/](ibs-trader/README.md) | IBS bot for Trading 212 and the 15:50 decision-time backtester |
 | [execution/](execution/README.md) | BTC execution research and the maker-entry module / reference bot (`execution/bot/`; its trailing stop is not the live rule) |
-| Research folders | `adaptive/`, `altcoins/`, `market_profile/`, `research_2026-12_orderflow_bb4h/`, `research_2026-12_cfd_capital/`, `research_2026-12-09_gaps/` |
+| Research folders | `adaptive/`, `altcoins/`, `market_profile/`, `research_2026-12_orderflow_bb4h/`, `research_2026-12_cfd_capital/`, `research_2026-12-09_gaps/`, `research_2026-12-09_new_ideas/` |
 
 ## TradingView scripts
 
