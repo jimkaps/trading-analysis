@@ -88,13 +88,68 @@ IBS's ~26 trades a year.
   (≈ +0.39%/trade with the lagged signal).
 - QQQ daily closes stand in for the CFD. A 15:50 decision falls between the same-close and
   previous-close versions; both are shown.
-- Not yet checked: overlap with IBS days (sizing when both are on) and SPY/IWM as alternatives.
+- Overlap with IBS: checked, see the next section. Not yet checked: SPY/IWM as alternatives.
 
 **Suggested paper rule (U1-P):** on each of the 6th-, 5th- and 4th-from-last trading days of the month,
 at 15:50 New York, compute R = SPY month-to-date − TLT month-to-date. If |R| ≥ 2%, add one third of a
 position in US Tech 100: short if R > 0, long if R < 0. Close everything at the last trading day's close.
-Log it for 12 months next to IBS. Pass mark: a positive average after costs over the ~8–10 trades,
+Run it at half the IBS size and skip U1 shorts while IBS is long (see the overlap check). Log it for 12
+months next to IBS. Pass mark: a positive average after costs over the ~8–10 trades,
 judged together with the backtest rather than alone, since 10 trades prove little either way.
+
+## U1 and IBS together (overlap check)
+
+Script: `research_2026-12-10_scalping/u1_ibs_overlap.py`. IBS = the app rule as ibs-trader implements it,
+deciding and filling at 15:50 on Nasdaq-100 1-minute data (Dec 2016 – Nov 2026, 273 trades, 27 a year).
+U1 = the paper rule U1-P (thirds on the 6th/5th/4th-from-last days, signal from the previous close, exit at
+15:50 on the last day). A second run uses QQQ daily closes for 2002–26. Costs: CFD spread, 6.5%/yr on longs,
+2%/yr on shorts (assumed), 0.5% FX. £2,000 a unit; score = £ a year per £1,000 of worst drawdown.
+
+**How much they overlap**
+
+| | Last 10 years (15:50) | QQQ 2002–26 |
+|---|---|---|
+| Days U1 holds a position | 451 (~45 a year) | 1,131 |
+| ...of which IBS is also long | 71 (16%); IBS is long on 14% of all days | 184 (16%); 15% of all days |
+| Both long (same direction) | 22 days | 79 days |
+| **Conflicts** (U1 short, IBS long) | 49 days (~5 a year) | 105 days |
+| Months with a U1 trade where IBS also traded | 46 of 94 | 116 of 237 |
+| Daily P&L correlation | −0.07 | +0.05 |
+
+The two are nearly independent: IBS is no more likely to be on during a month-end window than on any
+other day.
+
+**Who's right when they disagree?** IBS. On the conflict days IBS still made money (+0.54% a day, t 2.4,
+last 10 years; +0.14% a day, t 1.0, since 2002). So skipping IBS buys when U1 is short loses money in
+both samples. IBS buys made when U1 is also long were the best of all (+0.71–0.72% a day).
+
+**Ways to run both** (£ a year at £2,000 a unit)
+
+| Combination | Last 10 years: £/yr, worst DD, score | QQQ 2002–26: £/yr, worst DD, score |
+|---|---|---|
+| IBS alone | £221, −£220, 1,004 | £182, −£244, 743 |
+| U1 alone | £39, −£251, 155 | £56, −£309, 180 |
+| Stack (add positions) | £264, −£257, 1,025 | £240, −£378, 635 |
+| Cap at one unit | £241, −£238, 1,015 | £209, −£438, 476 |
+| U1 replaces IBS in its window | £182, −£256, 709 | £184, −£473, 390 |
+| Skip IBS buys while U1 short | £172, −£209, 824 | £172, −£244, 706 |
+| **Skip U1 shorts while IBS long** | £312, −£269, 1,162 | £248, −£370, 672 |
+| **Same, U1 at half size** | **£267, −£225, 1,184** | **£215, −£288, 745** |
+
+Worst drawdowns: Jan–Feb 2022 (10-year run) and Oct 2008 (QQQ run) for most combinations. U1 alone is at
+its worst drawdown right now (Nov 2026) in the 10-year run.
+
+**Verdict:** run them side by side, with IBS always taking priority:
+- U1 at **half the IBS size** (one sixth of an IBS unit per tranche);
+- **don't open or hold a U1 short while IBS is long**, and never skip an IBS buy because of U1.
+
+That adds about £35–45 a year per £2,000 unit (+18–21%) for about the same score. At full size U1 adds
+more profit, but in the long sample the drawdown grows faster than the profit. Because U1 never goes short
+while IBS is long, the two never need opposite positions on the same CFD at once.
+
+Caveats: 8 combinations were compared and the winner chosen after seeing them. It came first or second in
+both samples, but the gain is small (one extra trade's worth a year). U1 alone is weak in the strict 15:50
+version (£39 a year per £2,000), so this stays a paper trade.
 
 ## S6 – NQ–ES spread
 

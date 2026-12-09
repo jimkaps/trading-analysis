@@ -235,4 +235,6 @@ Dukascopy NQ/ES 1-min and Binance BTC 1-min, Dec 2016 – Nov 2026; A = to 2021,
 | S6 NQ–ES 1-min spread z-score fade, 9 settings | Gross +0.002–0.008%, net −0.02 to −0.05%, 0/10 years | Loses |
 | **U1 month-end rebalancing**: R = SPY − TLT month to date; |R| ≥ 2% → fade it (short Nasdaq if stocks won) from the 4th–6th-from-last close to the last close | Signal from previous close: 12/12 positive, enter 5th-from-last +0.48%/trade t 2.5 (2002–16 +0.54, 2017–21 +0.41, 2022–26 +0.40); 20/20 hold-to-month-end neighbours positive; TLT leg t +2.0; holding into next month loses | **Lead: paper-trade (rule U1-P in the findings)** |
 
-Don't re-run the six scalps. U1 next steps: overlap with IBS days, SPY/IWM, 15:50 decision on intraday data.
+| U1 vs IBS overlap (`u1_ibs_overlap.py`; IBS app rule at 15:50 2016–26, QQQ closes 2002–26) | IBS long on 16% of U1 days (same as any day); conflicts ~5 days/yr; correlation ≈ 0. IBS still wins on conflict days (+0.54%/day), so never filter IBS. Best: U1 half size, no U1 short while IBS long: £267 vs £221/yr (score 1,184 vs 1,004) last 10 y; £215 vs £182 (745 vs 743) since 2002 | Run beside IBS at half size, IBS has priority (paper) |
+
+Don't re-run the six scalps. U1 next steps: SPY/IWM, paper log.

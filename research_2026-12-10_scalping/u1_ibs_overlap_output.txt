@@ -1,0 +1,39 @@
+IBS 15:50 rebuild: 273 trades, 27.311216105176666
+
+===== Nasdaq-100 at 15:50 (last 10 years): 2016-12-01 - 2026-11-30 =====
+U1 position-days 451; IBS long on 71 of them (16%); IBS long on 14% of all days
+  same direction (both long): 22 days;  opposite (U1 short, IBS long): 49 days
+  months with a U1 trade: 94; of those, months where IBS was also in at some point: 46
+  daily P&L correlation IBS vs U1: all days -0.07, U1 days only -0.16
+  IBS days with U1 long   :   22 days, IBS gross +0.710%/day (t +2.0)
+  IBS days with U1 short  :   49 days, IBS gross +0.540%/day (t +2.4)
+  IBS days outside U1     :  282 days, IBS gross +0.294%/day (t +2.8)
+  combo                 £/yr  worst DD  score     DD low  by period (£/yr)
+  IBS alone             +221      -220   1004 2022-02-22  2002-16  +117  2017-21  +204  2022-26  +242
+  U1 alone               +39      -251    155 2026-11-24  2002-16    +0  2017-21   +53  2022-26   +26
+  stack                 +264      -257   1025 2022-01-26  2002-16  +117  2017-21  +260  2022-26  +271
+  net-cap               +241      -238   1015 2026-11-24  2002-16  +117  2017-21  +243  2022-26  +242
+  u1-wins               +182      -256    709 2023-10-20  2002-16  +117  2017-21  +197  2022-26  +168
+  skip-conf             +312      -269   1162 2022-01-26  2002-16  +117  2017-21  +295  2022-26  +334
+  ibs-filter            +172      -209    824 2022-02-22  2002-16  +117  2017-21  +183  2022-26  +163
+  ibs-filter + U1       +211      -258    820 2025-04-07  2002-16  +117  2017-21  +236  2022-26  +189
+  skip-conf, U1 half    +267      -225   1184 2022-01-26  2002-16  +117  2017-21  +249  2022-26  +288
+
+===== QQQ daily closes (2002-2026): 2002-09-03 - 2026-11-30 =====
+U1 position-days 1131; IBS long on 184 of them (16%); IBS long on 15% of all days
+  same direction (both long): 79 days;  opposite (U1 short, IBS long): 105 days
+  months with a U1 trade: 237; of those, months where IBS was also in at some point: 116
+  daily P&L correlation IBS vs U1: all days +0.05, U1 days only +0.12
+  IBS days with U1 long   :   79 days, IBS gross +0.720%/day (t +3.1)
+  IBS days with U1 short  :  105 days, IBS gross +0.138%/day (t +1.0)
+  IBS days outside U1     :  746 days, IBS gross +0.248%/day (t +4.1)
+  combo                 £/yr  worst DD  score     DD low  by period (£/yr)
+  IBS alone             +182      -244    743 2008-10-10  2002-16  +145  2017-21  +269  2022-26  +202
+  U1 alone               +56      -309    180 2008-09-26  2002-16   +58  2017-21   +53  2022-26   +51
+  stack                 +240      -378    635 2008-10-10  2002-16  +205  2017-21  +326  2022-26  +256
+  net-cap               +209      -438    476 2008-10-10  2002-16  +167  2017-21  +303  2022-26  +235
+  u1-wins               +184      -473    390 2008-10-10  2002-16  +154  2017-21  +255  2022-26  +203
+  skip-conf             +248      -370    672 2008-10-10  2002-16  +199  2017-21  +360  2022-26  +281
+  ibs-filter            +172      -244    706 2008-10-10  2002-16  +149  2017-21  +247  2022-26  +166
+  ibs-filter + U1       +228      -404    566 2008-10-10  2002-16  +207  2017-21  +300  2022-26  +217
+  skip-conf, U1 half    +215      -288    745 2008-10-10  2002-16  +172  2017-21  +314  2022-26  +241
