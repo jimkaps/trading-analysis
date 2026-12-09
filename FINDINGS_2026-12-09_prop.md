@@ -393,3 +393,32 @@ Net a year across monthly start dates (median / worst), 2018–22 → 2023–26:
 - **This is about as much as ORB E earns in the same engine** (Lucid 3/3: $5,130 → $3,740 a year; Builder 3/2:
   $2,790 → $4,230), and it is almost unrelated to E day to day. But it trades opposite to E on half the days, so it
   needs a different firm.
+
+### Prop firm vs own money (`split_2018_2023/vb_prop_vs_own.py`)
+
+The same volatility-breakout trades at 3 MNQ, run three ways. All figures are after costs and fees. In the prop columns,
+blown accounts are re-bought and the totals are payouts after the split minus evaluation fees.
+
+| Year | Own money | Lucid Flex 50K | MFFU Builder 50K |
+|---|---|---|---|
+| 2018 | +4,083 | +1,322 | +786 |
+| 2019 | +1,373 | +1,096 | 0 |
+| 2020 | −3,844 | −441 | +960 |
+| 2021 | +8,568 | +2,846 | +1,416 |
+| 2022 | +24,607 | +11,629 | +6,308 |
+| 2023 | −2,514 | −353 | −368 |
+| 2024 | +1,435 | −529 | −644 |
+| 2025 | +7,970 | +1,672 | −736 |
+| 2026 (to 13 Nov) | +22,292 | +5,961 | +6,400 |
+| **Total** | **+63,971** | **+23,203** | **+14,123** |
+| Worst fall from a peak | −9,557 | −1,499 | −1,748 |
+| Cash at risk | margin plus the drawdown | evaluation fees only ($3,352, 38 evals) | fees only ($2,668, 29 evals) |
+
+![prop vs own](split_2018_2023/results/vb_prop_vs_own.png)
+
+- **Own money made about 2.8× Lucid and 4.5× MFFU**, but it needs about $10k you can afford to see fall from a peak.
+  It also needs more than $10k in the account, and it fell for most of 2023–25.
+- **The prop route keeps about a third of the profit.** In return the worst case is the fees. Its curve is flat
+  rather than falling in bad years, because a blown account costs only the reset.
+- **A sensible order:** prove it at a prop firm first (separate from ORB E). Move it to your own money only if
+  2027 behaves like the backtest.

@@ -1,0 +1,15 @@
+Yearly $ at 3 MNQ:
+      Own money  Lucid  MFFU
+2018       4083   1322   786
+2019       1373   1096     0
+2020      -3844   -441   960
+2021       8568   2846  1416
+2022      24607  11629  6308
+2023      -2514   -353  -368
+2024       1435   -529  -644
+2025       7970   1672  -736
+2026      22292   5961  6400
+Total: Own money    63970 | Lucid        23203 | MFFU         14122
+Own money: final $63,971; worst drawdown $-9,557; lowest point vs start $-1,344
+Lucid: final $23,203; worst drawdown $-1,499; lowest point vs start $-176
+MFFU: final $14,123; worst drawdown $-1,748; lowest point vs start $-184
