@@ -10,6 +10,7 @@ repo" (`jimkaps/android_kernel_samsung_crespo`, branch `ccr-8e1b69d6-fr2870` or
 `claude/sharp-franklin-o9bmsa`).
 
 ## Contents
+0. Train 2018–22 / unseen 2023–26 re-test of everything (9 Dec 2026)
 1. Opening range breakout (NQ, ES, gold, BTC)
 2. IBS and mean reversion
 3. Trend-following
@@ -190,3 +191,18 @@ for BTC alone. Rejected.
 
 Every Lucid plan loses on 2014–19 at matching risk except prop mode. No setup reliably passes
 one evaluation and keeps one funded account alive for a year, so budget for several.
+
+## 10. One split for everything: train 2018–22, unseen 2023–26 (`FINDINGS_2026-12-09_train_test_split.md`, `split_2018_2023/`)
+
+| Strategy | Train → unseen | Verdict |
+|---|---|---|
+| BTC VOL (live-like) | +0.61R → +0.60R a trade; random entries same filter +0.30 → +0.27R | Most robust |
+| BTC BB-B 4h | +0.97R → +0.86R; random +0.21 → +0.24R; 324-setting BB grid 99% positive unseen | Robust (settings from 2018–21, truly unseen) |
+| BTC SFP (live-like, needs close > EMA200) | +0.34R → +0.27R; random +0.30 → +0.21R | ≈ trend filter + trail; diversifier only |
+| BTC BB60 | +0.25R → +0.15R, 2025–26 negative | Fading |
+| IBS app rule @15:50 | +0.38% → +0.38% a trade, £212 → £148/yr at £2k; all 360 threshold variants positive unseen | Holds; Friday holds +0.59% unseen (post-hoc, forward-test) |
+| ORB E | $3.3k → $9.6k/yr on 1 MNQ; ranked 37/630 in training; training-best ORB (NY 10:00–11:00) lost unseen | Hindsight pick; regime bet |
+| T3 trend sleeve | Sharpe 0.80 → 0.98, DD −12% → −11% | Holds |
+| Wick catcher | +0.36% (108 fills/yr) → +0.25% (15 fills/yr) | Too rare to judge |
+| Lucid prop mode on E | median $4.3k → $8.0k/yr | Positive both; less than own account |
+| All rejected ideas (gap fade, momentum, noise band, washout, PDH/PDL, OR fade, Silver Bullet, 80% rule, FOMC drift, calendar, VIX, pairs, sectors, cross-market, BTC ORB/IBS/BB fade/hours/Strat/Monday range) | FOMC drift t 3.1 → 1.2; nothing else t > 2 in both | Still rejected |

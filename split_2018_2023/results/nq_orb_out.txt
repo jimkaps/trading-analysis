@@ -1,0 +1,14 @@
+ORB E (07:30-08:30 London, 1xADR stop, no TP, 15:55 NY) [$/trade 1 MNQ] TRAIN n=1284 avg=12.8 t=1.59 yr=3283.26 dd=-6153.18 yrs+=4/5 | TEST n=996 avg=37.8 t=2.72 yr=9568.92 dd=-7227.51 yrs+=4/4
+ORB E in % of price                          [%/trade] TRAIN n=1284 avg=0.064 t=1.74 yr=16.49 dd=-23.33 yrs+=4/5 | TEST n=996 avg=0.090 t=2.68 yr=22.78 dd=-17.54 yrs+=4/4
+ORB E $ by year: {2017: 38.0, 2018: 1617.0, 2019: -1773.0, 2020: 4459.0, 2021: 610.0, 2022: 11503.0, 2023: 5259.0, 2024: 4371.0, 2025: 10460.0, 2026: 17557.0}
+ORB D (as E, stop 1% of price)               [$/trade 1 MNQ] TRAIN n=1284 avg=2.5 t=0.38 yr=650.50 dd=-5767.83 yrs+=1/5 | TEST n=996 avg=26.8 t=2.17 yr=6788.04 dd=-8287.31 yrs+=4/4
+ORB C (15:00-15:30 London, +/-1%, exit 18:30 London) [$/trade 1 MNQ] TRAIN n=1277 avg=0.3 t=0.09 yr=84.35 dd=-4990.63 yrs+=2/5 | TEST n=927 avg=8.0 t=1.15 yr=1893.33 dd=-7468.52 yrs+=3/4
+ORB A user original (07:30-08:20, TP 205 / SL 211 pts, exit 16:00 London) [$/trade 1 MNQ] TRAIN n=1286 avg=-2.6 t=-0.49 yr=-674.43 dd=-5735.11 yrs+=1/5 | TEST n=996 avg=19.1 t=2.18 yr=4824.38 dd=-7496.82 yrs+=3/4
+User London ORB (07:30-08:15, 5-min close entry, SL 411 / TP 205, 15:55 NY) [$/trade 1 MNQ] TRAIN n=1286 avg=10.0 t=1.38 yr=2565.14 dd=-6152.99 yrs+=3/5 | TEST n=996 avg=18.2 t=1.60 yr=4595.20 dd=-8574.47 yrs+=3/4
+NY preset (10:00-10:30 NY, TP 0.5 / SL 0.2 ADR, 15:55) [$/trade 1 MNQ] TRAIN n=1284 avg=7.5 t=1.97 yr=1923.50 dd=-3190.40 yrs+=2/5 | TEST n=934 avg=7.7 t=1.18 yr=1839.44 dd=-5352.28 yrs+=3/4
+ES ORB E, % of price                         [%/trade] TRAIN n=1276 avg=0.042 t=1.41 yr=10.66 dd=-26.24 yrs+=3/5 | TEST n=997 avg=0.029 t=1.24 yr=7.30 dd=-23.58 yrs+=3/4
+Gold ORB E, % of price                       [%/trade] TRAIN n=1288 avg=0.009 t=0.42 yr=2.19 dd=-13.53 yrs+=3/5 | TEST n=998 avg=0.028 t=0.98 yr=7.10 dd=-25.41 yrs+=2/4
+RANDOM side at E's entry (50 seeds): train avg $-2.5 (95th 7.0), test avg $-0.8 (95th 16.7) vs E train $12.8 test $37.8
+GRID NQ ORB (630 settings, % per trade): {'n_settings': 630, 'n_eligible': 630, 'pick': {'anchor': 'ny', 'start': np.int64(1000), 'len': np.int64(60), 'sl_adr': np.float64(0.5), 'tp_R': np.float64(2.0), 'exit': np.int64(1555)}, 'pick_train_t': np.float64(3.18), 'pick_train_avg': np.float64(0.07391872110727908), 'pick_test_t': np.float64(-0.79), 'pick_test_avg': np.float64(-0.015419565149360095), 'pick_test_n': np.int64(906), 'pick_test_pctile': np.float64(7.0), 'top10_test_t_median': np.float64(-0.635), 'top10_test_avg_median': np.float64(-0.01246942983642581), 'grid_train_pos': np.float64(51.0), 'grid_test_pos': np.float64(58.0), 'grid_test_t_gt2': np.float64(3.2), 'rank_corr': np.float64(0.26)}
+E inside the grid: train rank 37 of 630, test rank 1
+E neighbourhood (54 settings): train avg>0 80%, test avg>0 100%, median t train 1.21 test 0.78
