@@ -206,3 +206,9 @@ ORB E and IBS at 1 MNQ, and SFP+VOL on $10k:
 IBS carried 2013–19 while ORB lost; ORB drives everything since 2020. The daily correlation
 between ORB and IBS is low (+0.09), and they trade different accounts, so their orders never
 net off.
+
+## Monthly stop check (10 Dec 2026)
+
+- ORB E: stop when its 1-MNQ paper ledger is below its peak by more than one normal yearly swing (≈ $9,300/MNQ); restart after half the drop is won back.
+- IBS and BTC SFP+VOL (10 Dec 2026, `FINDINGS_2026-12-10_stop_rules_ibs_btc.md`): stop only when the last 12 months are negative AND the paper ledger is below its peak by more than one normal yearly swing (IBS ≈ £197 per £2,000 trade size; BTC ≈ 27 R); restart when the ledger's 12 months turn positive. Status 30 Nov 2026: BTC on (new high); IBS on but on watch (12 months −£17, £131 below peak).
+- Yearly swing = stdev of daily P&L over the last year × √(days in a year); recheck each January.

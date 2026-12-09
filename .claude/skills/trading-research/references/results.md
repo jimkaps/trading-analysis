@@ -292,3 +292,14 @@ in 2 years); in a 2013–19 replay it saves $13.2k and cuts the worst-10% loss f
 (78% false alarm). If the edge only halves, every rule costs money. Lucid: evaluation-streak rules are useless (median
 longest no-payout streak in 10 years is 16 with a real edge; 2020–26 had 12). **Adopted rule: C for own account and
 Lucid; swing ≈ $9,300/MNQ in Dec 2026; status at 30 Nov 2026: on (drawdown $539).**
+
+## 16. Stop rules for IBS and BTC SFP+VOL (10 Dec 2026, `FINDINGS_2026-12-10_stop_rules_ibs_btc.md`)
+
+Same four rules as §15. IBS 15:50, £2,000 a trade, Jul 2013 – Nov 2026: £2,517, 13/14 years up (2026 −£42 is the first
+losing year); C and D never fired, A fires on 30 Nov 2026. IBS close-decision ^NDX 1986–2013 (optimistic): lost
+1986–92; D was off Nov 1988 – Apr 1993 and beat always-on (£5,339 vs £4,730); C stayed off until 1998. BTC SFP+VOL live
+rules on Binance spot 4h, Sep 2017 – Nov 2026: 612 trades, +0.37 R/trade net, every year up; every rule cost money
+(one 2018 stop missed the Nov 2018 crash short). Monte Carlo: no rule gains on average even with no edge; they only
+trim the worst 10%. D has the fewest false alarms (IBS 10%, BTC 18% in 2 years) and costs 3–5% of 10-year profit.
+**Adopted: D for IBS and BTC, C for ORB E. Status 30 Nov 2026: BTC at a new high; IBS on watch (12 months −£17, £131
+below peak vs a £197 trigger per £2,000).**

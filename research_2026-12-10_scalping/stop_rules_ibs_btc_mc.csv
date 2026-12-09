@@ -1,0 +1,29 @@
+world,rule,stopped_within_2y,median_months_to_stop,pnl_10y_always,rule_minus_always,worst10_always,worst10_rule,strategy
+edge real,A,34%,34,1926.0,-172.8,1331.5,1070.3,IBS
+edge real,B,76%,13,1926.0,-344.8,1331.5,916.5,IBS
+edge real,C,13%,51,1926.0,-89.2,1331.5,1192.9,IBS
+edge real,D,10%,54,1926.0,-64.1,1331.5,1229.3,IBS
+half edge,A,66%,19,980.3,-246.2,409.6,135.4,IBS
+half edge,B,93%,9,980.3,-332.4,409.6,92.4,IBS
+half edge,C,37%,30,980.3,-190.3,409.6,127.9,IBS
+half edge,D,32%,33,980.3,-133.1,409.6,225.0,IBS
+no edge,A,87%,13,53.2,-27.5,-555.3,-416.1,IBS
+no edge,B,98%,7,53.2,-33.6,-555.3,-433.5,IBS
+no edge,C,67%,17,53.2,-28.9,-555.3,-363.1,IBS
+no edge,D,61%,20,53.2,-21.5,-555.3,-485.5,IBS
+1986-2012 replay,A,58%,21,1174.9,-251.9,513.3,211.8,IBS
+1986-2012 replay,B,91%,9,1174.9,-342.2,513.3,177.6,IBS
+1986-2012 replay,C,40%,30,1174.9,-248.9,513.3,165.1,IBS
+1986-2012 replay,D,32%,33,1174.9,-145.5,513.3,300.1,IBS
+edge real,A,30%,36,249.8,-21.3,170.0,136.7,BTC SFP+VOL
+edge real,B,80%,14,249.8,-45.5,170.0,119.5,BTC SFP+VOL
+edge real,C,27%,38,249.8,-18.0,170.0,142.7,BTC SFP+VOL
+edge real,D,18%,47,249.8,-13.1,170.0,151.0,BTC SFP+VOL
+half edge,A,65%,19,122.5,-32.5,47.4,13.9,BTC SFP+VOL
+half edge,B,95%,9,122.5,-44.8,47.4,11.5,BTC SFP+VOL
+half edge,C,60%,19,122.5,-35.4,47.4,7.9,BTC SFP+VOL
+half edge,D,48%,25,122.5,-23.8,47.4,22.1,BTC SFP+VOL
+no edge,A,86%,13,-0.8,-2.4,-77.1,-55.2,BTC SFP+VOL
+no edge,B,99%,7,-0.8,-2.6,-77.1,-56.0,BTC SFP+VOL
+no edge,C,84%,11,-0.8,0.4,-77.1,-44.3,BTC SFP+VOL
+no edge,D,75%,15,-0.8,-1.0,-77.1,-60.6,BTC SFP+VOL

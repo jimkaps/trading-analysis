@@ -130,6 +130,21 @@ paper test, roll dates and what can go wrong: [LUCID_AUTOMATION.md](LUCID_AUTOMA
     half the drop. Ignore evaluation streaks: 12–16 in a row without a payout is normal even with a real edge.
     See `FINDINGS_2026-12-10_orb_stop_rule.md`.
 
+## Monthly stop check (all live strategies, 10 Dec 2026)
+
+Keep a paper ledger of each strategy at a fixed size (ORB E 1 MNQ, IBS £2,000 a trade, BTC in R) and check it on
+the last trading day of each month:
+
+| Strategy | Stop when | Restart when |
+|---|---|---|
+| ORB E (own account and Lucid) | below peak by more than one normal yearly swing (≈ $9,300 per MNQ) | ledger wins back half the drop |
+| IBS | last 12 months negative **and** below peak by more than one yearly swing (≈ £197 per £2,000) | ledger's 12 months positive |
+| BTC SFP+VOL | last 12 months negative **and** below peak by more than one yearly swing (≈ 27 R) | ledger's 12 months positive |
+
+Yearly swing = stdev of daily P&L over the last year × √(days in a year); recheck each January. Status 30 Nov 2026:
+all on; IBS on watch (12 months −£17, £131 below peak). See `FINDINGS_2026-12-10_orb_stop_rule.md` and
+`FINDINGS_2026-12-10_stop_rules_ibs_btc.md`.
+
 ## Candidate under test (not live)
 
 **BTC wick catcher** (`execution/wick_catcher.py`): every minute, a post-only buy 1.5% below the previous

@@ -51,7 +51,7 @@ round numbers are a real but tiny effect (don't rest limits/stops right at $X,00
 independently: same answer as 9 Dec; kept only as an optional paper test (rule U1-P: US 500 CFD, IBS size, thirds on
 the 6th/5th/4th-from-last day, fade SPY − TLT month to date if |R| ≥ 2%, no U1 short while IBS long). BTC strategies
 on crypto prop firms: rejected (drawdowns too deep for 3–6% limits). Only ORB E fits a funded account. P&L curves of
-all passing strategies: `research_2026-12-10_scalping/pnl_curves.png`. ORB E stop rule (`FINDINGS_2026-12-10_orb_stop_rule.md`): stop when E's 1-MNQ paper ledger is below its peak by more than one normal yearly swing (≈ $9,300/MNQ), restart after half the drop is won back; ignore evaluation streaks.
+all passing strategies: `research_2026-12-10_scalping/pnl_curves.png`. ORB E stop rule (`FINDINGS_2026-12-10_orb_stop_rule.md`): stop when E's 1-MNQ paper ledger is below its peak by more than one normal yearly swing (≈ $9,300/MNQ), restart after half the drop is won back; ignore evaluation streaks. IBS and BTC (`FINDINGS_2026-12-10_stop_rules_ibs_btc.md`): stop only if 12 months are negative AND drawdown > one yearly swing (IBS ≈ £197 per £2,000, BTC ≈ 27 R); IBS is on watch as of 30 Nov 2026.
 
 **Exits tested on 9 Dec** (`FINDINGS_2026-12-09_exits.md`): swing stops, Parabolic SAR, volatility-regime exits,
 partials, break-even, and stops/targets at prior-day/week levels, Fibonacci, swing points and equal-high/low pools
