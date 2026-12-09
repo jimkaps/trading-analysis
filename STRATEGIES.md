@@ -129,6 +129,20 @@ forward test (e.g. $1–2k per trade); stop after ~30 fills averaging under +10 
 SFP+VOL. Suggested start: separate sub-account or hedge mode at 0.5% risk; review after 6 months or 20+ trades.
 No Pine script yet.
 
+**NQ intraday volatility breakout** (`nq_vol_breakout.pine`, TradingView "NQ Volatility Breakout";
+[FINDINGS_2026-12-09_prop.md](FINDINGS_2026-12-09_prop.md)):
+- **Rules:** at 09:30 New York, a buy stop at open + 0.3 × yesterday's session range and a sell stop at open − 0.3 × it.
+  The first fill is the day's only trade. Stop 0.15 × the 14-session average range; target 1 × that average
+  (none for MFFU Builder); flat at 15:55.
+- **Narrow-day filter (own money):** trade only if yesterday's range was below its 20-session average. That gives
+  about 11 trades a month instead of 19.
+- **Backtest, 3 MNQ own money, 2018–Nov 2026:** $58.1k with the filter vs $64.0k without. The worst fall was
+  −$6.4k vs −$9.6k, and the longest flat spell 359 days vs 634. It held on unseen 2023–26 data.
+- **Prop:** turn the filter off and run it at a different firm from ORB E (it trades the opposite way on half the
+  days). Lucid Flex 50K ≈ $23k and MFFU Builder ≈ $14k over 2018–26 at 3 MNQ, with dry spells of up to ~2 years.
+- **Status:** paper-track first. The script has not yet been checked in TradingView against the Python backtest
+  (`split_2018_2023/vb_downtime.py`).
+
 ## All three together
 
 Backtest, Jun 2013 – Nov 2026 (ORB and IBS at 1 MNQ, SFP+VOL on $10k from Dec 2022): **+$97.0k, max drawdown
