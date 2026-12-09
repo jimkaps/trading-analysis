@@ -1,0 +1,35 @@
+Run A: first days only in TradingView: ['2024-02-28', '2024-03-25', '2024-03-26', '2024-04-15', '2024-04-29', '2024-06-03', '2024-06-07', '2024-06-10']
+Run A: first days only in Python:      ['2024-01-26', '2024-03-22', '2024-03-28', '2024-04-01', '2024-09-17', '2024-10-24', '2025-02-21', '2025-07-08']
+
+run                rule                   dates  tv_trades  py_trades  same_day  same_side  same_minute  tv_pts  py_pts   tv_usd   py_usd  corr  exit_agree
+  A    early-close rule 2023-12-14 - 2026-12-03      165.0        129     115.0      115.0         98.0   -3.05   -5.66 -1006.60 -1461.19  0.96        0.97
+  A no early-close rule                     NaN        NaN        128       NaN        NaN          NaN     NaN   -5.50      NaN -1407.69   NaN         NaN
+  C    early-close rule 2023-12-14 - 2026-12-03      298.0        310     264.0      260.0        168.0    6.07    2.27  3619.48  1409.16  0.90        0.95
+  C no early-close rule                     NaN        NaN        309       NaN        NaN          NaN     NaN    2.02      NaN  1251.44   NaN         NaN
+  D    early-close rule 2023-12-29 - 2026-12-03      145.0        118      95.0       95.0         77.0    0.79    2.38   571.45  1406.65  0.96        0.98
+  D no early-close rule                     NaN        NaN        119       NaN        NaN          NaN     NaN    2.49      NaN  1480.18   NaN         NaN
+  E    early-close rule 2023-12-20 - 2026-12-04      122.0        117      96.0       96.0         82.0   -0.50   -1.23  -614.28 -1443.23  0.94        0.94
+  E no early-close rule                     NaN        NaN        117       NaN        NaN          NaN     NaN   -1.23      NaN -1443.23   NaN         NaN
+
+Trades closed in the entry minute (TradingView vs Python):
+  run A: TradingView 8 (net +17.5 pts), Python 7 (net +31.5 pts, {'target': 7})
+  run C: TradingView 10 (net -226.7 pts), Python 0 (net +0.0 pts, {})
+  run D: TradingView 4 (net +2.3 pts), Python 4 (net -2.5 pts, {'target': 4})
+  run E: TradingView 3 (net +3.6 pts), Python 5 (net +2.9 pts, {'target': 5})
+
+Futures minus Dukascopy at TradingView entries (back-adjustment test), run A, by quarter:
+        count   mean    min    max
+entry                             
+2023Q4      1  210.6  210.6  210.6
+2024Q1     13  138.8   42.7  248.5
+2024Q2     13  103.9   27.6  245.8
+2024Q3     14  134.2   24.3  241.2
+2024Q4     13  115.0   22.6  258.9
+2025Q1     13  124.0   20.7  213.1
+2025Q2     17  106.0   20.9  220.0
+2025Q3     13  144.2   66.3  242.7
+2025Q4     20  140.1   20.8  266.1
+2026Q1      8   99.8   41.6  168.0
+2026Q2     13  174.0   51.3  313.3
+2026Q3     18  144.8   27.3  305.2
+2026Q4      9  134.5   42.5  243.8

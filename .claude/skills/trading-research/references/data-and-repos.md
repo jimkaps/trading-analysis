@@ -58,7 +58,7 @@ Research gaps (`FINDINGS_2026-12-09_gaps.md`):
 - Still open: compile and run `btc_bbb_vol.pine` in TradingView (prompt in `research_2026-12-09_gaps/`);
   the BB-B forward test (pass mark written); check which trailing rule the live Phemex bot uses (live
   rule: ratchet to close − k × ATR at each 4h close); merge branch `ccr-19a8fd7f-b16q38` to main.
-- Left open on purpose: the 80% rule check's "Not done" list (rejected strategy).
+- Closed 9 Dec: the 80% rule check's "Not done" list (`market_profile/mp80_tv_match.py`, `tv_trade_check.py`).
 
 Account and execution items, as listed on 1 Dec (ask the user which are done):
 

@@ -15,7 +15,7 @@ and the doc gaps (README, skill), checked one by one. Scripts, data and outputs:
 | 3b. Forward test 1–2 months | **Open, your decision.** Pass mark written below, before the test, as the correction asks |
 | 4. Merge to main | **Closed** (8 Dec). Branch `ccr-1177ec3b-z5h09d` (Lucid automation, 1 Dec), the last one unmerged, is now merged into this work |
 | New: the reference bot uses the rebuild trailing stop | **Found and flagged.** `execution/bot/sfp_vol_bot.py` trails from the highest high, has no close-vs-EMA200 condition and uses a simple-average ATR. Those are the rebuild rules that make SFP look like 0R. Don't swap it in for the live bot without changing that |
-| 80% rule "Not done" list (8 Dec) | **Left open on purpose.** Python and TradingView both say no edge, and the advice is not to re-test. A trade-by-trade match wouldn't change that verdict |
+| 80% rule "Not done" list (8 Dec) | **Closed** (later on 9 Dec, in `FINDINGS_2026-12-08_80pct_tradingview_check.md`). Python and TradingView agree trade by trade (P&L correlation 0.90–0.96 on matched days); the holiday list is exact; TradingView data was not back-adjusted; the early-close rule changes one trade a run. No edge |
 | Docs: README, skill, handoff, correction | **Updated** (README start-here table, 4 strategies in use, skill results for 7–9 Dec, open-items list) |
 
 ## 1. The SFP leg, checked inside the repo (`sfp_vol_live.py`)
@@ -129,7 +129,7 @@ have a minimum order value per order; check the contract's trading rules before 
   local Claude in your browser is in the research folder.
 - **The forward test** (section 4): needs your decision and account.
 - **Which trailing rule the live Phemex bot uses** (section 1): needs a look at its code or its stop history.
-- **The 80% rule check's "Not done" items:** left open on purpose (rejected strategy, both methods agree).
+- ~~The 80% rule check's "Not done" items~~: closed later on 9 Dec (see the 8 Dec findings file).
 - **Lost 1 Dec scripts.** Superseded rather than re-created: `sfp_vol.py` / `sfp_checks.py` → `sfp_vol_live.py` and
   `sfp_oos.py` here; `ibs_timing.py` → `ibs-trader/` (15:50 backtester); `multicoin.py` → `altcoins/`;
   `combo_size.py` → the sizing table in `FINDINGS_2026-12-06_cfd_idle_capital.md`. The Polymarket scripts aren't
