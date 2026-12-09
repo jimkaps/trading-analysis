@@ -63,6 +63,8 @@ Research gaps (`FINDINGS_2026-12-09_gaps.md`):
   the BB-B forward test (pass mark written); check which trailing rule the live Phemex bot uses (live
   rule: ratchet to close − k × ATR at each 4h close). All 9 Dec work is on main.
 - Closed 9 Dec: the 80% rule check's "Not done" list (`market_profile/mp80_tv_match.py`, `tv_trade_check.py`).
+- Closed 9 Dec: five new ideas as grid searches (crypto momentum, month-end rebalancing incl. the IBS overlap
+  check, opex week, CME gap, ETH/BTC ratio): `FINDINGS_2026-12-09_new_ideas.md`. Nothing open from it.
 
 Account and execution items, as listed on 1 Dec (ask the user which are done):
 

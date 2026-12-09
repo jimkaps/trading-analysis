@@ -225,10 +225,15 @@ Each was picked on an early period and checked on later ones, with a luck contro
 | Test | Result | Verdict |
 |---|---|---|
 | Crypto momentum between coins: every Binance USDT coin incl. delisted (691 histories), top 20/50 by volume, lookback 7–180 d, top 3/5/10, weekly/monthly, BTC trend filter, long or long-short (1,152 cells) | Long-only best pick Sharpe 1.98 (2018–21) → −0.18 (2022–26), DD −89%; 95% of cells positive 2018–21, 1% after. Long-short best 0.96 → 0.46 (t 1.0) | Rejected; BTC above its 100-day average beat it (+20%/yr 2022–26) |
-| Month-end stock/bond rebalancing (VFINX vs VUSTX month-to-date; Nasdaq-100 and S&P 500, CFD costs, 1,500 cells each) | Nasdaq grid best t 2.2, below shuffled-signal median 2.6. Fixed test "long 4 days before to 2 after month-end when stocks lagged bonds": S&P +1.15% / +0.88% / +0.93% a trade (t 3.8 / 1.4 / 2.7) vs +0.16 / +0.19 / +0.11% when they led; shuffle p < 0.001; 76–100% of 50 nearby windows agree. Nasdaq weak (t 1.9 / 1.3 / 1.6) | Real on the S&P 500 only, small (~4 trades/yr, ≈ £430/yr per £10k); paper-track at most, check overlap with IBS first |
+| Month-end stock/bond rebalancing (VFINX vs VUSTX month-to-date; Nasdaq-100 and S&P 500, CFD costs, 1,500 cells each) | Nasdaq grid best t 2.2, below shuffled-signal median 2.6. Fixed test "long 4 days before to 2 after month-end when stocks lagged bonds": S&P +1.15% / +0.88% / +0.93% a trade (t 3.8 / 1.4 / 2.7) vs +0.16 / +0.19 / +0.11% when they led; shuffle p < 0.001; 76–100% of 50 nearby windows agree. Nasdaq weak (t 1.9 / 1.3 / 1.6) | Real on the S&P 500 only, small (~4 trades/yr, ≈ £430/yr per £10k) |
 | Options-expiry week, Nasdaq-100 and S&P 500 1986–2026 (480 cells each) | Nasdaq best t 3.7 → 0.2 / 1.9 (random calendars' picks 0.4 / 1.1); S&P 3.8 → 0.4 / 0.6; "short the week after triple witching" t −0.5 / 0.0 / −0.9 | Rejected |
 | BTC CME gap, 441 weekends Dec 2017 – May 2026 (CME 24/7 since then), 320 cells | Gaps revisited within a week 70% vs 57% for placebo windows, but every fade cell lost in 2022–26; best early pick worse than 94% of placebos | Rejected |
 | ETH/BTC ratio z-score mean reversion and trend, 4h/1d, plus 14 coin/BTC pairs (768 cells each) | Reversion positive in 1% / 3% of cells; trend 93% → 41%, best pick t 3.6 → −1.5, positive on 1 of 14 other pairs | Rejected |
 
-About 17,000 cells in total. Don't re-run these ideas with other settings.
+| Month-end rule vs the IBS app rule, day by day 1999–2026 (`month_end_ibs_overlap.py`) | 19% of month-end days are IBS days, but half the month-end profit is on them (IBS +0.60%/day inside the windows vs +0.21% outside). On IBS-free days: £212 / £130 a year per £10k, Sharpe 0.27 / 0.25; IBS + it on IBS-free days Sharpe 0.69 / 1.05 vs IBS alone 0.63 / 1.05 | Adds little to IBS; closed. Not to be used as an IBS filter |
+
+About 17,000 cells in total. All five are closed: don't re-run these ideas with other settings.
+
+Not tested on purpose: NR7/inside-bar breakouts (covered by the Bollinger and Strat searches) and post-earnings
+drift (no earnings data). See the findings file for the reasons.
 

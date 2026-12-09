@@ -43,7 +43,7 @@ each 4h close and need close vs EMA200. Any Python rebuild of SFP+VOL must use t
 not `execution/strategies.py` or `execution/bot/sfp_vol_bot.py`, which trail from the highest high.
 
 **Five more ideas rejected on 9 Dec** (crypto momentum, month-end rebalancing, opex week, CME gap, ETH/BTC ratio):
-`FINDINGS_2026-12-09_new_ideas.md`. Only month-end rebalancing showed a real signal, on the S&P 500, and it is small.
+`FINDINGS_2026-12-09_new_ideas.md`. Only month-end rebalancing showed a real signal (S&P 500), and IBS already captures most of it. All closed.
 
 **Open items and where every earlier gap stands:** `FINDINGS_2026-12-09_gaps.md` and `references/data-and-repos.md`.
 

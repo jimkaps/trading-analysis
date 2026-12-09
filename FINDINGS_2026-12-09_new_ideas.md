@@ -1,7 +1,8 @@
 # Five untested ideas, each run as a full grid search (9 Dec 2026)
 
-**Verdict: none of the five is worth trading.** Four fail outright. The month-end rebalancing signal is real
-on the S&P 500, but it is weak on the Nasdaq-100 and small in money. At most it is something to paper-track.
+**Verdict: none of the five is worth trading. All five are closed.** Four fail outright. The month-end rebalancing
+signal is real on the S&P 500, but it is weak on the Nasdaq-100. On the follow-up check, about half its profit came
+on days the IBS app rule already holds. On IBS-free days it makes only £130–210 a year per £10k (section 2b).
 
 Scripts and full grids: [`research_2026-12-09_new_ideas/`](research_2026-12-09_new_ideas/). About 17,000 grid
 cells were run in all (1,152 + 3,000 + 960 + 320 + 11,520), plus about 600 luck runs of the whole grid. Results
@@ -10,7 +11,7 @@ were picked on an early period and checked on a later one. Costs are realistic.
 | # | Idea | Grid | Best early-period pick, checked on later data | Luck test | Verdict |
 |---|---|---|---|---|---|
 | 1 | Crypto momentum: hold the coins that rose most over the last weeks/months (≈ 700 coins, delisted included) | 1,152 | Long-only: Sharpe 1.98 (2018–21) → **−0.18 (2022–26)**, CAGR −29%, drawdown −89%. 95% of settings made money in 2018–21, **1% in 2022–26** | Picks beat random coins in 2018–21, not after | **Rejected.** Holding BTC above its 100-day average did better (2022–26: +20%/yr, drawdown −37%) |
-| 2 | Month-end fund rebalancing: buy stocks into month-end when they lagged bonds that month, sell when they led | 1,500 per index | Nasdaq-100: t 2.2 → 1.7 / 1.2. Best "lagged" window on the S&P 500: +1.15% / +0.88% / +0.93% a trade (t 3.8 / 1.4 / 2.7) | Nasdaq grid: no better than shuffled signals (72% as good). Fixed S&P test: p < 0.001 | **The only real signal, S&P 500 only.** ~4 trades a year, ≈ £430/yr per £10k. Paper-track at most |
+| 2 | Month-end fund rebalancing: buy stocks into month-end when they lagged bonds that month, sell when they led | 1,500 per index | Nasdaq-100: t 2.2 → 1.7 / 1.2. Best "lagged" window on the S&P 500: +1.15% / +0.88% / +0.93% a trade (t 3.8 / 1.4 / 2.7) | Nasdaq grid: no better than shuffled signals (72% as good). Fixed S&P test: p < 0.001 | **Real on the S&P 500 only, but IBS already captures most of it** (section 2b). Closed |
 | 3 | Options-expiry week (3rd Friday; quarterly "triple witching") | 480 per index | Nasdaq-100: t 3.7 → **0.2** (2006–15) / 1.9 (2016–26). S&P 500: t 3.8 → 0.4 / 0.6 | Later results no better than random calendar dates (these are just long trades riding the market's rise) | **Rejected.** "Short the week after triple witching": t −0.5 / 0.0 / −0.9 |
 | 4 | BTC "CME gap fill" (Dec 2017 – May 2026, the last month before CME went 24/7) | 320 | Best pick t 1.3 → 1.7 on 11 trades. **Every fade setting lost in 2022–26** | Best early pick worse than 94% of placebo windows | **Rejected.** Gaps do fill more often (70% vs 57% in a week), but trading the fill loses after costs |
 | 5 | ETH/BTC ratio mean reversion, and the opposite (ride the ratio's trend); 14 more coin/BTC pairs | 768 per pair | Mean reversion: 1% of settings positive in 2017–21, 3% in 2022–26. Trend: t 3.6 → **−1.5** | Best pick inside the top 6% of random-walk copies, then lost | **Rejected.** The pick worked on 1 of 14 other pairs |
@@ -90,8 +91,30 @@ Don't re-test these with other settings. The grids above already cover the usual
   - The window was chosen after seeing the grid, though the nearby windows say the effect is broad.
   - It is S&P 500, not your US Tech 100 CFD.
   - About 4 trades a year, so a forward test takes years.
-  - It overlaps with IBS, which also buys weakness; the overlap hasn't been measured.
-  - Money: about £430 a year per £10k at 1×, vs about £900 per £10k for the IBS app rule.
+  - Money: about £430 a year per £10k at 1×, vs about £900–1,050 per £10k for the IBS app rule.
+
+## 2b. Overlap with the IBS app rule (`month_end_ibs_overlap.py`)
+
+- **Setup.** The IBS app rule was rebuilt on daily QQQ bars (decided at the close, not 15:50, so slightly
+  optimistic) and compared day by day with the fixed month-end rule.
+- **Days in common.** IBS holds on 19% of the month-end days, about its usual 16%. So the two rarely trade the
+  same day.
+- **But the profit sits on those shared days.** Inside the month-end windows, IBS made +0.60% a day vs +0.21%
+  elsewhere. On IBS-free days the month-end rule made only:
+
+| Per £10k, CFD costs | 1999–2012 | 2013–2026 |
+|---|---|---|
+| IBS alone (Nasdaq-100) | £1,052/yr, Sharpe 0.63, DD −£2,582 | £1,067/yr, Sharpe 1.05, DD −£1,154 |
+| Month-end alone (S&P 500) | £432/yr, Sharpe 0.46 | £362/yr, Sharpe 0.61 |
+| Month-end on IBS-free days only | £212/yr, Sharpe 0.27 | £130/yr, Sharpe 0.25 |
+| IBS + month-end on IBS-free days | £1,264/yr, Sharpe 0.69 | £1,197/yr, Sharpe 1.05 |
+| IBS + month-end (both, up to 2× on shared days) | £1,484/yr, Sharpe 0.71 | £1,429/yr, Sharpe 1.14 |
+
+- **On the Nasdaq-100** the month-end rule loses on IBS-free days in 1999–2012 (−£155/yr), with a −£6k
+  drawdown.
+- **Verdict.** It doesn't add enough to run a second rule. Running both mostly means more size on days IBS is
+  already in, and the plan already says to size IBS up in steps. **Closed.** Don't turn it into an IBS filter
+  either: IBS filters were tested and rejected (`references/results.md` §2).
 
 ## 3. Options-expiry week (`opex.py`)
 
@@ -132,6 +155,18 @@ Don't re-test these with other settings. The grids above already cover the usual
   positive, median t −0.2, and the best pick went to t −1.5. The pick made money in 2022–26 on only 1 of 14
   other coin/BTC pairs (ADA, AVAX, BCH, BNB, DOGE, DOT, EOS, ETC, LINK, LTC, SOL, TRX, XLM, XRP).
 
+## Not tested on purpose, and why
+
+So the next search doesn't start here either:
+
+- **NR7 / NR4 / inside-bar breakouts.** Volatility-contraction breakouts are already covered: Bollinger
+  breakouts and squeezes (11,520-setting grid, BB60, BB-B) and The Strat's inside bars (2-1-2, 3-1-2) in the
+  pattern searches.
+- **Funding / basis carry, weekend effects, hour of day, FOMC / CPI days, turn of month, Halloween, weekdays,
+  ETF pairs.** Already tested earlier (README "Already tested" table).
+- **Post-earnings drift and other single-stock ideas.** Needs stock-level earnings data that isn't available
+  here. Stock momentum/reversal was tested on 6 Dec and lost to holding the market.
+
 ## Data (not committed; re-download)
 
 | Data | Script |
@@ -146,9 +181,5 @@ Every grid is saved as a CSV in `results/`, with the printed summaries in `resul
 
 ## What this changes
 
-Nothing in the live lineup. Possible next steps, in order:
-
-1. Measure how much the month-end S&P signal overlaps with IBS trades.
-2. Only if it adds something, paper-track it on the Trading 212 US 500 CFD.
-
-It is not worth real money yet.
+Nothing in the live lineup, and nothing is left open from this study. All five ideas, including month-end
+rebalancing after the IBS overlap check, are closed.

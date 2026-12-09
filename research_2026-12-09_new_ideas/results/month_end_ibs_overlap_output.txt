@@ -1,0 +1,31 @@
+Days in market 1999-2026: IBS 1122, month-end 756, both 145 (19% of month-end days are also IBS days; on random days IBS is in 16% of the time)
+
+Month-end on the S&P 500:
+  correlation of daily P&L with IBS (days either is in): 0.21
+  1999-2012  IBS alone            £  1052/yr  worst DD £ -2582  Sharpe 0.63  years up 10/14
+  1999-2012  month-end alone      £   432/yr  worst DD £ -1484  Sharpe 0.46  years up 10/14
+  1999-2012  month-end, IBS-free days only £   212/yr  worst DD £ -1835  Sharpe 0.27  years up 10/14
+  1999-2012  IBS + month-end      £  1484/yr  worst DD £ -2545  Sharpe 0.71  years up 14/14
+  1999-2012  IBS + month-end on IBS-free days £  1264/yr  worst DD £ -2510  Sharpe 0.69  years up 12/14
+  2013-2026  IBS alone            £  1067/yr  worst DD £ -1154  Sharpe 1.05  years up 14/14
+  2013-2026  month-end alone      £   362/yr  worst DD £ -1297  Sharpe 0.61  years up 11/14
+  2013-2026  month-end, IBS-free days only £   130/yr  worst DD £ -1208  Sharpe 0.25  years up 9/14
+  2013-2026  IBS + month-end      £  1429/yr  worst DD £ -1418  Sharpe 1.14  years up 14/14
+  2013-2026  IBS + month-end on IBS-free days £  1197/yr  worst DD £ -1358  Sharpe 1.05  years up 14/14
+  IBS days inside month-end windows: n=145, mean +0.595% a day
+  IBS days outside: n=977, mean +0.211% a day
+
+Month-end on the Nasdaq-100:
+  correlation of daily P&L with IBS (days either is in): 0.26
+  1999-2012  IBS alone            £  1052/yr  worst DD £ -2582  Sharpe 0.63  years up 10/14
+  1999-2012  month-end alone      £   209/yr  worst DD £ -5802  Sharpe 0.15  years up 10/14
+  1999-2012  month-end, IBS-free days only £  -155/yr  worst DD £ -6117  Sharpe -0.13  years up 9/14
+  1999-2012  IBS + month-end      £  1260/yr  worst DD £ -5589  Sharpe 0.50  years up 11/14
+  1999-2012  IBS + month-end on IBS-free days £   896/yr  worst DD £ -5441  Sharpe 0.44  years up 9/14
+  2013-2026  IBS alone            £  1067/yr  worst DD £ -1154  Sharpe 1.05  years up 14/14
+  2013-2026  month-end alone      £   337/yr  worst DD £ -1999  Sharpe 0.44  years up 8/14
+  2013-2026  month-end, IBS-free days only £    61/yr  worst DD £ -1772  Sharpe 0.09  years up 8/14
+  2013-2026  IBS + month-end      £  1403/yr  worst DD £ -1714  Sharpe 1.02  years up 13/14
+  2013-2026  IBS + month-end on IBS-free days £  1127/yr  worst DD £ -1579  Sharpe 0.92  years up 13/14
+  IBS days inside month-end windows: n=145, mean +0.595% a day
+  IBS days outside: n=977, mean +0.211% a day
