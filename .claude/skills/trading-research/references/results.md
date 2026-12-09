@@ -236,5 +236,6 @@ Dukascopy NQ/ES 1-min and Binance BTC 1-min, Dec 2016 – Nov 2026; A = to 2021,
 | **U1 month-end rebalancing**: R = SPY − TLT month to date; |R| ≥ 2% → fade it (short Nasdaq if stocks won) from the 4th–6th-from-last close to the last close | Signal from previous close: 12/12 positive, enter 5th-from-last +0.48%/trade t 2.5 (2002–16 +0.54, 2017–21 +0.41, 2022–26 +0.40); 20/20 hold-to-month-end neighbours positive; TLT leg t +2.0; holding into next month loses | **Lead: paper-trade (rule U1-P in the findings)** |
 
 | U1 vs IBS overlap (`u1_ibs_overlap.py`; IBS app rule at 15:50 2016–26, QQQ closes 2002–26) | IBS long on 16% of U1 days (same as any day); conflicts ~5 days/yr; correlation ≈ 0. IBS still wins on conflict days (+0.54%/day), so never filter IBS. Best: U1 half size, no U1 short while IBS long: £267 vs £221/yr (score 1,184 vs 1,004) last 10 y; £215 vs £182 (745 vs 743) since 2002 | Run beside IBS at half size, IBS has priority (paper) |
+| U1 on SPY / IWM (`u1_spy_iwm.py`, `u1_spy_1550.py`; signal unchanged) | U1-P with CFD costs 2002–26: QQQ +2.6%/yr (DD −15.5%, month t 1.9), **SPY +3.7%/yr (DD −11%, t 3.3, 20/25 yrs)**, IWM +4.3%/yr but fading (5.3 → 3.8 → 2.1); correlation 0.84–0.92, split no help. 15:50 last 10 y: S&P +2.6%/yr vs NQ +2.0%. Weak 2023–26 | Paper-trade U1 on the US 500 CFD at half IBS size |
 
-Don't re-run the six scalps. U1 next steps: SPY/IWM, paper log.
+Don't re-run the six scalps. U1 next step: paper log on US 500.

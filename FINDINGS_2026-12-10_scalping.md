@@ -88,7 +88,7 @@ IBS's ~26 trades a year.
   (≈ +0.39%/trade with the lagged signal).
 - QQQ daily closes stand in for the CFD. A 15:50 decision falls between the same-close and
   previous-close versions; both are shown.
-- Overlap with IBS: checked, see the next section. Not yet checked: SPY/IWM as alternatives.
+- Overlap with IBS and SPY/IWM: checked, see the next two sections.
 
 **Suggested paper rule (U1-P):** on each of the 6th-, 5th- and 4th-from-last trading days of the month,
 at 15:50 New York, compute R = SPY month-to-date − TLT month-to-date. If |R| ≥ 2%, add one third of a
@@ -150,6 +150,36 @@ while IBS is long, the two never need opposite positions on the same CFD at once
 Caveats: 8 combinations were compared and the winner chosen after seeing them. It came first or second in
 both samples, but the gain is small (one extra trade's worth a year). U1 alone is weak in the strict 15:50
 version (£39 a year per £2,000), so this stays a paper trade.
+
+## U1 on SPY and IWM
+
+Scripts: `u1_spy_iwm.py` (Yahoo daily 2002–26), `u1_spy_1550.py` (15:50 on 1-minute index data, last 10 years).
+The signal is unchanged (SPY − TLT month to date); only the traded instrument changes. Nothing was re-tuned.
+
+| Check | QQQ | **SPY** | IWM |
+|---|---|---|---|
+| 20 neighbours (same-close signal): positive / positive in all 3 periods | 20 / 12 | 20 / **17** | 20 / 20 |
+| Neighbour t range | 0.8 – 3.1 | **2.2 – 4.4** | 1.9 – 3.9 |
+| No look-ahead, enter 4th-from-last, k 2%: %/trade (t) | +0.24 (1.6) | **+0.37 (3.0)** | +0.55 (3.3) |
+| Paper rule U1-P, CFD costs, %/yr on the money used | +2.6 | **+3.7** | +4.3 |
+| ...2002–16 / 2017–21 / 2022–26 | 2.7 / 2.5 / 2.4 | **4.3 / 3.2 / 2.6** | 5.3 / 3.8 / 2.1 |
+| Worst drawdown | −15.5% | **−11.0%** | −13.5% |
+| Years positive | 16/25 | **20/25** | 19/25 |
+| Monthly t-stat | 1.9 | **3.3** | 2.9 |
+| 15:50 on 1-minute data, last 10 years | +2.0%/yr, DD −£251 per £2k, month t 1.0 | **+2.6%/yr, DD −£160 per £2k, month t 1.6** | no minute data |
+
+- **SPY is the best fit.** It has the steadiest results and the smallest drawdown, and it's what balanced
+  funds actually rebalance. IWM makes the most, but it's fading: 5.3 → 3.8 → 2.1%/yr, with 2023 and 2024
+  negative.
+- **Splitting across all three doesn't help:** the instruments' monthly results correlate 0.84–0.92, and
+  the equal split made +3.6%/yr with a −13.4% drawdown.
+- **2008 was a big year** (+22% on SPY). Without it SPY still makes about +3.0%/yr.
+- **It's weaker recently.** On SPY, 2023–26 made −0.2 / +3.2 / +1.5 / +0.3%. At 15:50 the S&P made about
+  £7 a year per £2,000 over those 4 years. This is the main reason it stays a paper trade.
+
+**Change to the paper rule:** trade U1-P on the **US 500 CFD** (S&P 500) instead of US Tech 100, at the same
+half size. A side benefit: it's then on a different CFD from IBS, so the two positions never net against
+each other in the account.
 
 ## S6 – NQ–ES spread
 
