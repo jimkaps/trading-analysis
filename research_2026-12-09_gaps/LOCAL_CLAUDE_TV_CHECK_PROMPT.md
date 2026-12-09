@@ -6,8 +6,8 @@ I'd like you to run a TradingView backtest for me in my own logged-in browser (C
 - If anything needs a purchase, an upgrade or a login, stop and tell me.
 
 **1. Get the script**
-It's `btc_bbb_vol.pine` in my GitHub repo `jimkaps/trading-analysis`, branch `ccr-19a8fd7f-b16q38`. Raw link:
-https://raw.githubusercontent.com/jimkaps/trading-analysis/ccr-19a8fd7f-b16q38/btc_bbb_vol.pine
+It's `btc_bbb_vol.pine` in my GitHub repo `jimkaps/trading-analysis`, branch `main`. Raw link:
+https://raw.githubusercontent.com/jimkaps/trading-analysis/main/btc_bbb_vol.pine
 Copy the whole file. The background is in `FINDINGS_2026-12-09_gaps.md` (section 2) on the same branch.
 
 **2. Add it to a chart**

@@ -4,7 +4,7 @@
 
 | Repo / branch | What's there |
 |---|---|
-| `jimkaps/trading-analysis` main | ORB (`FINDINGS_orb_prop.md`), Bollinger (`FINDINGS_bollinger.md`), 24 Nov and 30 Nov findings, pattern/IBS summary, `STRATEGIES.md`, TradingView scripts (`nq_orb_strategy.pine`, `nq_orb_prop.pine`, `btc_bb_breakout.pine`, `ibs_long_strategy.pine`, `nq_bb_ema_strategy.pine`, `tv_fixed/`), all research scripts |
+| `jimkaps/trading-analysis` main | ORB (`FINDINGS_orb_prop.md`), Bollinger (`FINDINGS_bollinger.md`), 24 Nov and 30 Nov findings, pattern/IBS summary, `STRATEGIES.md`, TradingView scripts (`nq_orb_strategy.pine`, `nq_orb_prop.pine`, `btc_bb_breakout.pine`, `ibs_long_strategy.pine`, `nq_bb_ema_strategy.pine`, `btc_bbb_vol.pine`, `mp80_rule_strategy.pine`, `tv_fixed/`), `LUCID_AUTOMATION.md`, all research scripts and folders (`adaptive/`, `altcoins/`, `market_profile/`, `research_2026-12_*`, `research_2026-12-09_gaps/`). `README.md` is the one-page index |
 | `jimkaps/trading-analysis` main, `execution/` | `ACTION_PLAN_2026-12-01.md`, `execution/` (maker vs taker, deep search, wick catcher, `bot/maker_entry.py`, `bot/sfp_vol_bot.py`, tests); merged from branch `ccr-503af036-gy6phq` on 1 Dec 2026 |
 | `jimkaps/android_kernel_samsung_crespo` branch `ccr-8e1b69d6-fr2870` | Latest IBS project: `HANDOFF_FOR_AI_AGENT.md` (full IBS brief), `HOW_TO_USE.md`, `ibs_assistant/` (desktop app, Raspberry Pi service), `android_app/` (Kotlin app, GitHub Actions build `build-ibs-app.yml`, releases `ibs-app-build-N`), `qqq_ibs_bot/`, `research/` (IBS, trend, Chart Champions, pattern tests) |
 | `jimkaps/android_kernel_samsung_crespo` branch `claude/sharp-franklin-o9bmsa` | Same IBS project up to 23 Nov, plus BTC versions of the intraday pattern tests (`research/intraday/btc/`) |
@@ -54,12 +54,12 @@ backtester); `multicoin.py` → `altcoins/`; `combo_size.py` → the sizing tabl
 The single up-to-date list is the "Open items" table in the repo's `README.md`; keep the two in step.
 
 Research gaps (`FINDINGS_2026-12-09_gaps.md`):
-- Done 9 Dec: SFP leg checked against the TradingView trades (keep it); exact SFP rules tested on 2017–22;
+- Done 9 Dec (on main): SFP leg checked against the TradingView trades (keep it); exact SFP rules tested on 2017–22;
   BB-B + VOL Pine script written with a Python twin; minimum order size for half-size shorts; Lucid
   automation branch merged into the work branch; README and skill brought up to date.
 - Still open: compile and run `btc_bbb_vol.pine` in TradingView (prompt in `research_2026-12-09_gaps/`);
   the BB-B forward test (pass mark written); check which trailing rule the live Phemex bot uses (live
-  rule: ratchet to close − k × ATR at each 4h close); merge branch `ccr-19a8fd7f-b16q38` to main.
+  rule: ratchet to close − k × ATR at each 4h close). All 9 Dec work is on main.
 - Closed 9 Dec: the 80% rule check's "Not done" list (`market_profile/mp80_tv_match.py`, `tv_trade_check.py`).
 
 Account and execution items, as listed on 1 Dec (ask the user which are done):
