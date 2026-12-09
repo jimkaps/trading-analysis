@@ -90,3 +90,6 @@ Use `scripts/lucidflex_sim.py`:
 - More than one live account is only by request to the risk manager, for high performers
   with a long live record. The Builder plan caps it at one.
 - MFFU Pro fits preset E worst of the plans modelled, because of its news rule.
+- Train 2018–22 / unseen 2023–26 with blown accounts re-bought (`FINDINGS_2026-12-09_prop.md` section 2,
+  `split_2018_2023/prop_mffu.py`): Builder 50K profits in both periods (second to Lucid Flex), Rapid only in
+  2023–26, Pro loses in training. Random direction nets about $0 at MFFU, unlike Lucid at $88.

@@ -1,5 +1,7 @@
 # Prop firm only, re-buying blown accounts: what makes money? (train 2018–22, unseen 2023–26, 9 Dec 2026)
 
+*Section 2, comparing MyFundedFutures with Lucid, was added the same day.*
+
 **Verdict:** Yes, **ORB E** makes money at a prop firm in both periods, even after paying for every blown
 account:
 - **On NQ at 2 MNQ:** about $3.1k a year in 2018–22 and $5.5k in 2023–26.
@@ -88,3 +90,84 @@ year.
   comparison shows its prop profit isn't just luck, but expect less than the 2023–26 figures.
 - **Variants:** 7 strategy set-ups × 3 sizes, plus 4 set-ups × 3 prices × 2 floor rules. Random controls:
   20 draws × 3 sizes on NQ, and 6–12 draws for each of the 24 price checks.
+
+
+---
+
+# 2. MyFundedFutures vs Lucid (added 9 Dec 2026)
+
+**Verdict:**
+- **MFFU Builder 50K also makes money with ORB E in both periods**, beating random direction. It earns somewhat
+  less than Lucid Flex in training and about the same unseen.
+- **MFFU Rapid 50K** made good money in 2023–26 but **little or nothing in 2018–22** on NQ, so it is less reliable.
+- **MFFU Pro 50K is the worst fit:** it often lost in training. Avoid it.
+- **Lucid Flex is still the best firm for E.**
+- **Unlike Lucid at $88, random trading does not make money at MFFU**, so MFFU's profits come from E's edge, not
+  from cheap resets.
+
+Engine: the repo's multi-firm model, `prop_firms.py`, with plan rules read from the firms' sites on 23 Nov 2026.
+It covers:
+- per-minute drawdown checks, including MFFU Rapid's intraday trailing drawdown in funded accounts;
+- Builder's $1,000 daily loss limit;
+- the Tier 1 news rule (flat around CPI, jobs and FOMC) on Rapid and Pro;
+- payout buffers, gaps between payouts, splits, and the number of payouts before live.
+
+No daily take-profit in evaluations. Lucid Flex is re-run in the same engine so the comparison is like for like.
+Its numbers differ a little from section 1 because of the evaluation cap and the ATR definition. Script:
+`split_2018_2023/prop_mffu.py`. Table: `results/prop_mffu.csv`.
+
+Size is written as evaluation / funded contracts.
+
+## ORB E on NQ (MNQ), net per year after all fees (median start; worst start in brackets)
+
+| Plan | Best size in training | 2018–22 | 2023–26 | Random side 2018–22 / 2023–26 | Evaluations a year |
+|---|---|---|---|---|---|
+| **Lucid Flex 50K** | 3/3 | **$5,130** ($3,100) | **$3,740** ($2,540) | $200 / −$20 | 15–24 |
+| Lucid Flex 50K | 2/1 | $2,800 ($1,680) | $3,660 ($3,060) | $170 / $440 | 10–13 |
+| **MFFU Builder 50K** | 3/2 | **$2,790** ($1,770) | **$4,230** ($2,770) | $200 / $70 | 17–21 |
+| MFFU Builder 50K | 2/1 | $2,300 ($1,300) | $4,410 ($3,110) | $180 / −$280 | 7–8 |
+| MFFU Rapid 50K | 2/1 | $800 ($450) | $4,760 ($3,960) | −$330 / −$800 | 8–14 |
+| MFFU Pro 50K | 2/2 | $1,750 ($810) | $650 (−$290) | −$960 / −$1,420 | 13–18 |
+
+## ORB E on ES (MES)
+
+| Plan | Best size in training | 2018–22 | 2023–26 | Random side 2018–22 / 2023–26 | Evaluations a year |
+|---|---|---|---|---|---|
+| **Lucid Flex 50K** | 6/6 | **$6,450** ($4,110) | **$9,660** ($5,910) | $850 / −$690 | 28 |
+| Lucid Flex 50K | 4/4 | $6,440 ($4,040) | $6,440 ($4,020) | −$130 / −$530 | 16–17 |
+| **MFFU Builder 50K** | 4/4 | **$4,660** ($2,900) | **$4,300** ($2,670) | $60 / −$980 | 9–17 |
+| MFFU Rapid 50K | 4/4 | $1,430 ($740) | $5,430 ($3,100) | −$610 / −$750 | 19–21 |
+| MFFU Pro 50K | 2/2 | $130 (−$780) | $2,390 ($1,280) | −$1,080 / −$630 | 6–7 |
+
+Other points:
+- The size picked in training for MFFU Builder (NQ 3/2, ES 4/4) made money from every monthly start in both
+  periods. It beat random direction in 90–100% of draws.
+- **MFFU Rapid on NQ lost money in 2018–22 at most sizes** (−$1,950 to +$800). Its intraday trailing drawdown and
+  the news rule cost more in choppier years. 2023–26 flattered it.
+- **MFFU Pro:** the news rule, 14-day payout wait, 80% split and $1,000 minimum payout together leave too little.
+  Pro lost in training at 3/3 on NQ and at every size above 2/2 on ES.
+
+## What this means
+
+1. **If you use MFFU, use Builder 50K:** 2/1 or 3/2 MNQ on NQ, or 4/4 MES on ES. Expect about $2.3–4.7k a year,
+   depending on size and period, after re-buying accounts.
+2. **Lucid Flex remains the first choice.** It is ahead in training on both markets (NQ $5.1k vs $2.8k; ES $6.4k
+   vs $4.7k) and about level or ahead unseen.
+3. **Running both firms at once** (one account each, same trades) roughly adds the two incomes, because each
+   firm's fees and payouts are separate. But the accounts will win and blow on the same days. Whether trading
+   the same strategy at two firms is allowed hasn't been verified: check both firms' terms first.
+4. **Avoid MFFU Pro.** Treat Rapid as a bet that 2023–26 conditions continue.
+
+## Caveats (MFFU)
+
+- **The rules are from 23 Nov 2026 and some are assumptions:**
+  - Rapid: no payout cap is assumed.
+  - Builder: a "qualifying day" is assumed to be any winning day.
+  - MFFU's sim accounts merge into one live account when you are picked for live.
+
+  Recheck the plan pages before buying.
+- **The 2018–19 news dates** (for Rapid and Pro) were typed in from memory of the official calendars. They may
+  be off by a day here and there.
+- **Everything else is as in section 1:** CFD index data, E was a hindsight pick, and fills are at the stop level
+  plus slippage.
+- **Variants:** 4 plans × 5 sizes × 2 markets, each with 10 random-direction draws.

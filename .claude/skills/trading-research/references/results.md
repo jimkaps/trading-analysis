@@ -256,4 +256,8 @@ Lucid Flex 50K model, intraday worst open loss from 1-min data, run start every 
 | Bigger (3 MNQ, 6 MES, NQ 3 + ES 6 combined) | Too many blow-ups; combined goes −$2,010 unseen | No |
 | Gold ORB E, daily vol breakout | Lose in training (vol breakout loses everywhere) | No |
 | Reset price $150 / $250 | NQ 2 MNQ $4,410 / $2,600; ES 4 MES $7,060 / $5,100; random ≈ 0 / −$2.5k | E holds; $88 partly subsidises |
+| MFFU Builder 50K (prop_mffu.py, same engine as prop_firms.py) | NQ 3/2 $2,790 → $4,230; ES 4/4 $4,660 → $4,300; random ≈ $0 | Second choice after Lucid Flex |
+| MFFU Rapid 50K | NQ 2/1 $800 → $4,760 (most NQ sizes lose in training); ES 4/4 $1,430 → $5,430 | Only good in 2023–26 |
+| MFFU Pro 50K | NQ 2/2 $1,750 → $650; ES loses in training at most sizes | Avoid |
+| Lucid Flex 50K, same engine | NQ 3/3 $5,130 → $3,740; ES 4/4 $6,440 → $6,440 | Still first choice |
 
