@@ -1,0 +1,78 @@
+Continuous run Sep 2020 - Oct 2026 (6.2 years), one account at a time, $10k accounts:
+strategy        firm  risk  challenges  passed  funded_breaches  fees  payouts   net  net_per_year
+  sfpvol breakout_1s 0.25%           6       1                1   510        0  -510           -82
+  sfpvol breakout_1s 0.50%          16       1                1  1360        0 -1360          -218
+  sfpvol breakout_1s 0.75%          20       6                6  1700      318 -1382          -221
+  sfpvol breakout_1s 1.00%          39       8                8  3315      311 -3004          -481
+  sfpvol breakout_1s 1.50%          67      15               15  5695      654 -5041          -807
+  sfpvol     hyro_1s 0.25%           2       1                1   318     1358  1040           167
+  sfpvol     hyro_1s 0.50%          10       2                2  1590        0 -1590          -255
+  sfpvol     hyro_1s 0.75%          14       5                5  2226      985 -1241          -199
+  sfpvol     hyro_1s 1.00%          21       9                9  3339     1243 -2096          -336
+  sfpvol     hyro_1s 1.50%          42      13               13  6678      615 -6063          -971
+  sfpvol     hyro_2s 0.25%           2       1                1   318      947   629           101
+  sfpvol     hyro_2s 0.50%           7       1                1  1113      760  -353           -56
+  sfpvol     hyro_2s 0.75%           7       3                3  1113     1170    57             9
+  sfpvol     hyro_2s 1.00%          11       4                4  1749        0 -1749          -280
+  sfpvol     hyro_2s 1.50%          21       8                8  3339      469 -2870          -460
+  sfpvol    trail_1s 0.25%           2       1                1   240     1358  1118           179
+  sfpvol    trail_1s 0.50%          11       3                3  1320      127 -1193          -191
+  sfpvol    trail_1s 0.75%          19       5                5  2280      369 -1911          -306
+  sfpvol    trail_1s 1.00%          25      11               11  3000     1002 -1998          -320
+  sfpvol    trail_1s 1.50%          56      14               14  6720      854 -5866          -939
+     bbb breakout_1s 0.25%           5       2                1   425      216  -209           -33
+     bbb breakout_1s 0.50%          12       4                3  1020      158  -862          -138
+     bbb breakout_1s 0.75%          23       6                6  1955        0 -1955          -313
+     bbb breakout_1s 1.00%          36       7                7  3060      413 -2647          -424
+     bbb breakout_1s 1.50%          55      13               13  4675      706 -3969          -636
+     bbb     hyro_1s 0.25%           3       2                2   477      584   107            17
+     bbb     hyro_1s 0.50%           5       4                3   795      892    97            16
+     bbb     hyro_1s 0.75%          15       6                5  2385      990 -1395          -223
+     bbb     hyro_1s 1.00%          22       9                8  3498      413 -3085          -494
+     bbb     hyro_1s 1.50%          40      13               13  6360      706 -5654          -905
+     bbb     hyro_2s 0.25%           2       1                1   318      631   313            50
+     bbb     hyro_2s 0.50%           4       2                2   636     1203   567            91
+     bbb     hyro_2s 0.75%           9       2                2  1431      753  -678          -109
+     bbb     hyro_2s 1.00%          12       5                5  1908        0 -1908          -306
+     bbb     hyro_2s 1.50%          19       7                7  3021      114 -2907          -466
+     bbb    trail_1s 0.25%           3       2                2   360      584   224            36
+     bbb    trail_1s 0.50%           7       6                6   840      897    57             9
+     bbb    trail_1s 0.75%          20       6                5  2400     1281 -1119          -179
+     bbb    trail_1s 1.00%          30       9                9  3600      413 -3187          -510
+     bbb    trail_1s 1.50%          55      13               13  6600      706 -5894          -944
+
+Own $10k account, same fixed risk (no limits), profit per year and worst drop:
+  sfpvol risk 0.25%: $565/yr, worst drop $-507 (-5.1%), worst day $-101
+  sfpvol risk 0.50%: $1,130/yr, worst drop $-1,015 (-10.1%), worst day $-203
+  sfpvol risk 0.75%: $1,695/yr, worst drop $-1,522 (-15.2%), worst day $-304
+  sfpvol risk 1.00%: $2,260/yr, worst drop $-2,030 (-20.3%), worst day $-406
+  bbb    risk 0.25%: $825/yr, worst drop $-944 (-9.4%), worst day $-226
+  bbb    risk 0.50%: $1,650/yr, worst drop $-1,887 (-18.9%), worst day $-453
+  bbb    risk 0.75%: $2,475/yr, worst drop $-2,831 (-28.3%), worst day $-679
+  bbb    risk 1.00%: $3,300/yr, worst drop $-3,775 (-37.7%), worst day $-905
+
+12-month runs started every month (61 starts): median and worst net $, share of runs with net > 0
+  sfpvol breakout_1s  risk 0.50%: median $-255, worst $-595, best $-85, positive 0%
+  sfpvol breakout_1s  risk 0.75%: median $-255, worst $-510, best $-22, positive 0%
+  sfpvol breakout_1s  risk 1.00%: median $-510, worst $-765, best $-38, positive 0%
+  sfpvol hyro_1s      risk 0.50%: median $-318, worst $-795, best $-32, positive 0%
+  sfpvol hyro_1s      risk 0.75%: median $-398, worst $-636, best $+410, positive 6%
+  sfpvol hyro_1s      risk 1.00%: median $-477, worst $-1,113, best $-14, positive 0%
+  sfpvol hyro_2s      risk 0.50%: median $-318, worst $-636, best $-159, positive 0%
+  sfpvol hyro_2s      risk 0.75%: median $-318, worst $-477, best $+614, positive 10%
+  sfpvol hyro_2s      risk 1.00%: median $-318, worst $-477, best $+106, positive 11%
+  sfpvol trail_1s     risk 0.50%: median $-240, worst $-600, best $+7, positive 2%
+  sfpvol trail_1s     risk 0.75%: median $-445, worst $-720, best $-61, positive 0%
+  sfpvol trail_1s     risk 1.00%: median $-449, worst $-743, best $+41, positive 2%
+  bbb    breakout_1s  risk 0.50%: median $-170, worst $-425, best $-12, positive 0%
+  bbb    breakout_1s  risk 0.75%: median $-340, worst $-595, best $+789, positive 2%
+  bbb    breakout_1s  risk 1.00%: median $-510, worst $-850, best $+712, positive 3%
+  bbb    hyro_1s      risk 0.50%: median $-159, worst $-477, best $+382, positive 18%
+  bbb    hyro_1s      risk 0.75%: median $-318, worst $-795, best $+594, positive 19%
+  bbb    hyro_1s      risk 1.00%: median $-716, worst $-1,113, best $-64, positive 0%
+  bbb    hyro_2s      risk 0.50%: median $-159, worst $-318, best $+378, positive 11%
+  bbb    hyro_2s      risk 0.75%: median $-238, worst $-636, best $+726, positive 27%
+  bbb    hyro_2s      risk 1.00%: median $-318, worst $-795, best $+167, positive 13%
+  bbb    trail_1s     risk 0.50%: median $-120, worst $-360, best $+313, positive 16%
+  bbb    trail_1s     risk 0.75%: median $-360, worst $-600, best $+801, positive 18%
+  bbb    trail_1s     risk 1.00%: median $-720, worst $-960, best $-67, positive 0%

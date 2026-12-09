@@ -90,3 +90,13 @@ Use `scripts/lucidflex_sim.py`:
 - More than one live account is only by request to the risk manager, for high performers
   with a long live record. The Builder plan caps it at one.
 - MFFU Pro fits preset E worst of the plans modelled, because of its news rule.
+
+## Crypto prop firms (10 Dec 2026, `FINDINGS_2026-12-10_crypto_prop.md`)
+
+- Rules from 2026 third-party reviews only (firm sites blocked from cloud sessions; UNVERIFIED): Breakout
+  Classic 1-step 10% target / 3% daily / 6% static, $60–110; HyroTrader 1-step 10% / 4% / 6%, 2-step 10%+5% /
+  5% / 10%, $119–159, 70–80% split; Crypto Fund Trader 1-phase 10% / 4% / 6% trailing. Weekend holds and bots
+  reported allowed.
+- Simulated SFP+VOL and BB-B + VOL (`crypto_prop_sim.py`): 30 of 40 setups lose, median 12-month result negative
+  in all 24. Their drawdowns (20–38 risk units with open P&L) need ≤ 0.3% risk to survive 6%, and then the 10%
+  target takes ~1.5 years. **Verdict: keep the BTC strategies on the user's own Phemex account.**
