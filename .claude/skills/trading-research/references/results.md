@@ -217,3 +217,12 @@ one evaluation and keeps one funded account alive for a year, so budget for seve
 | VWAP (side, bands, pullback, cross; profile-weighted for NQ/ES) | NQ side-at-noon t 2.2 → −2.0; pullback = shifted VWAP | Rejected |
 | 80% rule (TPO, 24 versions/market) | No better than fake VAs | Rejected (again) |
 | Daily patterns (NR7/NR4/inside/outside, Williams breakout, 3 down days, Turnaround Tuesday, candles) | BTC NR7 t 3.4 → −0.1; ES 3-down-days beats buy-any-day (IBS effect) | Rejected; nothing beyond IBS |
+
+## 12. Combinations on the same split (`FINDINGS_2026-12-09_combinations.md`)
+
+| Combination type | Result 2018–22 → 2023–26 | Verdict |
+|---|---|---|
+| Indicator trend × timing, trend × trend, votes (3,168) | Combo beats its better part 19% → 14%; 5 of 72 picks beat luck unseen (≈ chance); survivors: BTC 4h trend vote / SMA100+ADX (trend bet), ES 1h Stoch dip-buy with SMA100 (+3.3%/yr) | Rejected; BTC = existing bet |
+| 12 confluence filters × 43 intraday setups, singles and pairs (12,859) | Filters that helped in training helped again 50% (NQ/ES/gold), 71% BTC (daily trend filters); 4 of 80 top picks beat random subsets | Rejected |
+| ORB E on high-volatility days (ADR14 > 100-day median) | 0.134%/trade t 2.3 → 0.152% t 2.7 on half the trades; low-vol half ≈ 0 | Paper-track only (E is a hindsight pick) |
+| Blends of top-10 training rules per market | BTC long-only Sharpe 1.30 → 0.95, DD −25%; NQ/ES/gold no better than random blends | BTC trend only |
