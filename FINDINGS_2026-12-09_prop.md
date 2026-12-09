@@ -349,3 +349,47 @@ VB trades: `results/vb_trades_tg1.csv` and `vb_trades_notg.csv`.
 
 Adding VB to E + IBS raised profit by about $2.4k a year at the same worst drawdown, and lifted the Sharpe from 1.07
 to 1.33. In 2023–26 alone the monthly correlation of VB with E was higher (0.22).
+
+
+## Funded-account P&L year by year (added 9 Dec 2026, `split_2018_2023/vb_funded.py`, `results/vb_funded.txt`)
+
+One continuous run from January 2018, buying a new evaluation after every failure or blown funded account.
+Net = money received (after the split) − evaluation fees. "Own account" is the same trades with no firm.
+
+| Year | Lucid Flex 50K, 3 MNQ, target 1 ADR: evals / payouts / net | MFFU Builder 50K, 3 MNQ, no target: evals / payouts / net | Own account, 3 MNQ (Lucid version) |
+|---|---|---|---|
+| 2018 | 2 / 2 / +$1,322 | 2 / 1 / +$786 | +$4,083 |
+| 2019 | 1 / 2 / +$1,096 | 0 / 0 / $0 | +$1,373 |
+| 2020 | 5 / 0 / −$441 | 5 / 1 / +$960 | −$3,844 |
+| 2021 | 1 / 3 / +$2,846 | 2 / 1 / +$1,416 | +$8,568 |
+| 2022 | 3 / 7 / +$11,629 | 1 / 4 / +$6,308 | +$24,607 |
+| 2023 | 4 / 0 / −$353 | 4 / 0 / −$368 | −$2,514 |
+| 2024 | 6 / 0 / −$529 | 7 / 0 / −$644 | +$1,435 |
+| 2025 | 9 / 3 / +$1,672 | 8 / 0 / −$736 | +$7,970 |
+| 2026 (to 13 Nov) | 7 / 4 / +$5,961 | 0 / 4 / +$6,400 | +$22,292 |
+| **Total** | **38 / 21 / +$23,203** | **29 / 11 / +$14,123** | +$63,971 |
+
+Smaller sizes, total 2018–26:
+
+| Size | Lucid Flex 50K | MFFU Builder 50K |
+|---|---|---|
+| 1 MNQ | +$8,521 (7 evals) | +$8,602 (3 evals) |
+| 2 MNQ | +$15,843 (19 evals) | +$13,053 (15 evals) |
+
+Net a year across monthly start dates (median / worst), 2018–22 → 2023–26:
+
+| Plan, size | 2018–22 | 2023–26 |
+|---|---|---|
+| Lucid 3 MNQ | $4,640 / $3,016 | $3,278 / $1,726 |
+| Lucid 2 MNQ | $3,214 / $2,056 | $2,563 / $1,424 |
+| Builder 3 MNQ | $2,435 / $1,722 | $2,438 / $1,181 |
+| Builder 2 MNQ | $2,124 / $1,441 | $2,185 / $1,314 |
+
+**Points to note:**
+- **Funded accounts paid out about a third of the own-account profit.** The payout caps (at most $2,000 and 50% of
+  profit at Lucid; a buffer at MFFU) and the account resets eat the big trend years.
+- **There are long dry spells.** At Lucid 3 MNQ, 2023–24 meant 10 evaluations and no payouts (−$880). At MFFU,
+  2023–25 cost about $1,750 with no payouts. The money then came in bursts (2022, 2026).
+- **This is about as much as ORB E earns in the same engine** (Lucid 3/3: $5,130 → $3,740 a year; Builder 3/2:
+  $2,790 → $4,230), and it is almost unrelated to E day to day. But it trades opposite to E on half the days, so it
+  needs a different firm.
