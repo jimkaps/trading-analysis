@@ -147,19 +147,20 @@ def analyse(label, ibs_pos, close, dates):
     return u1, ibs
 
 
-# ---- 1) 15:50 decisions on Nasdaq-100 1-minute, Dec 2016 - Nov 2026
-m = pd.read_parquet("/home/user/trading-analysis/data/nq_1m_2016.parquet")
-m.columns = [c.capitalize() for c in m.columns]
-full, snap = decision_bars(m)
-res = run_backtest(full, StrategyConfig(), BacktestConfig(), start="2016-12-01", snap=snap)
-dates = res.position.index
-close = snap["Close"].reindex(dates)
-print(f"IBS 15:50 rebuild: {len(res.trades)} trades, {res.metrics.get('trades_per_year', np.nan) if res.metrics else ''}")
-analyse("Nasdaq-100 at 15:50 (last 10 years)", res.position, close, dates)
+if __name__ == "__main__":
+    # ---- 1) 15:50 decisions on Nasdaq-100 1-minute, Dec 2016 - Nov 2026
+    m = pd.read_parquet("/home/user/trading-analysis/data/nq_1m_2016.parquet")
+    m.columns = [c.capitalize() for c in m.columns]
+    full, snap = decision_bars(m)
+    res = run_backtest(full, StrategyConfig(), BacktestConfig(), start="2016-12-01", snap=snap)
+    dates = res.position.index
+    close = snap["Close"].reindex(dates)
+    print(f"IBS 15:50 rebuild: {len(res.trades)} trades, {res.metrics.get('trades_per_year', np.nan) if res.metrics else ''}")
+    analyse("Nasdaq-100 at 15:50 (last 10 years)", res.position, close, dates)
 
-# ---- 2) QQQ daily closes, 2002 - Nov 2026 (longer history; both rules fill at the close)
-q = px.xs("QQQ", axis=1, level=1)[["Open", "High", "Low", "Close"]].dropna()
-q.index = pd.DatetimeIndex(q.index).tz_localize(None)
-res_q = run_backtest(q, StrategyConfig(), BacktestConfig(), start="2002-09-01")
-dq = res_q.position.index
-analyse("QQQ daily closes (2002-2026)", res_q.position, q["Close"].reindex(dq), dq)
+    # ---- 2) QQQ daily closes, 2002 - Nov 2026 (longer history; both rules fill at the close)
+    q = px.xs("QQQ", axis=1, level=1)[["Open", "High", "Low", "Close"]].dropna()
+    q.index = pd.DatetimeIndex(q.index).tz_localize(None)
+    res_q = run_backtest(q, StrategyConfig(), BacktestConfig(), start="2002-09-01")
+    dq = res_q.position.index
+    analyse("QQQ daily closes (2002-2026)", res_q.position, q["Close"].reindex(dq), dq)

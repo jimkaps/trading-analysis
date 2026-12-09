@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 sys.path.insert(0, "/home/user/trading-analysis/ibs-trader")
 from ibs_trader.data import decision_bars  # noqa: E402
-import u1_ibs_overlap as o  # noqa: E402  (re-uses u1_positions, pnl_series, score; runs its own report first)
+import u1_ibs_overlap as o  # noqa: E402  (re-uses u1_positions, pnl_series, score)
 
 print("\n\n######## U1-P at 15:50, by instrument ########")
 for name, f in (("S&P 500 (US 500 CFD / SPY)", "es_1m_2016.parquet"), ("Nasdaq-100 (US Tech 100 / QQQ)", "nq_1m_2016.parquet")):

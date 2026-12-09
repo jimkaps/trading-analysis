@@ -93,7 +93,8 @@ IBS's ~26 trades a year.
 **Suggested paper rule (U1-P):** on each of the 6th-, 5th- and 4th-from-last trading days of the month,
 at 15:50 New York, compute R = SPY month-to-date − TLT month-to-date. If |R| ≥ 2%, add one third of a
 position in US Tech 100: short if R > 0, long if R < 0. Close everything at the last trading day's close.
-Run it at half the IBS size and skip U1 shorts while IBS is long (see the overlap check). Log it for 12
+Final version (after the SPY/IWM and US 500 overlap checks): trade it on the US 500 CFD at the same £ size as
+IBS, and skip U1 shorts while IBS is long. Log it for 12
 months next to IBS. Pass mark: a positive average after costs over the ~8–10 trades,
 judged together with the backtest rather than alone, since 10 trades prove little either way.
 
@@ -177,9 +178,52 @@ The signal is unchanged (SPY − TLT month to date); only the traded instrument 
 - **It's weaker recently.** On SPY, 2023–26 made −0.2 / +3.2 / +1.5 / +0.3%. At 15:50 the S&P made about
   £7 a year per £2,000 over those 4 years. This is the main reason it stays a paper trade.
 
-**Change to the paper rule:** trade U1-P on the **US 500 CFD** (S&P 500) instead of US Tech 100, at the same
-half size. A side benefit: it's then on a different CFD from IBS, so the two positions never net against
-each other in the account.
+**Change to the paper rule:** trade U1-P on the **US 500 CFD** (S&P 500) instead of the US Tech 100.
+The IBS overlap check redone with U1 on the US 500 is below.
+
+### IBS (US Tech 100) + U1 (US 500): overlap re-run
+
+Script: `u1_ibs_overlap_us500.py`. Same rules and costs as the US Tech 100 check. The P&L of the two CFDs is
+added together; positions never net.
+
+| | Last 10 years, 15:50 | Daily closes 2002–26 (QQQ + SPY) |
+|---|---|---|
+| IBS long on U1 days | 16% (14% on any day) | 16% (15%) |
+| Conflict days (U1 short, IBS long) | 49 | 105 |
+| Daily P&L correlation | −0.06 | +0.08 |
+| On conflict days: Nasdaq / S&P / long Nasdaq + short S&P | +0.54 / +0.27 / **+0.27%** a day | +0.14 / +0.06 / **+0.08%** a day |
+
+On conflict days, holding both (long Nasdaq, short S&P) still made money, because Nasdaq bounced harder
+than the S&P. So on separate CFDs a conflict is no longer costly the way it was on a single CFD.
+
+| Combination (£2,000 a unit) | Last 10 years: £/yr, worst DD, score | 2002–26: £/yr, worst DD, score |
+|---|---|---|
+| IBS alone | £221, −£220, 1,004 | £182, −£244, 743 |
+| U1 alone (US 500) | £51, −£160, 321 | £79, −£219, 362 |
+| Stack (run both independently) | £273, −£207, 1,319 | £261, −£293, 889 |
+| Stack, U1 half | £247, −£194, 1,271 | £221, −£262, 845 |
+| **Skip U1 shorts while IBS long, full size** | **£301, −£209, 1,438** | **£267, −£293, 911** |
+| Same, U1 half | £261, −£196, 1,335 | £224, −£262, 857 |
+| Skip IBS buys while U1 short, U1 half | £198, −£188, 1,054 | £212, −£262, 810 |
+| Previous pick: U1 half on US Tech 100 | £266, −£225, 1,180 | £215, −£288, 745 |
+
+- **The US 500 is better than the US Tech 100 for U1 in every combination.** Score 1,438 vs 1,180 over the
+  last 10 years, and 911 vs 745 since 2002.
+- **Full size now beats half size** in both samples. On a separate CFD the drawdown hardly grows: since
+  2002 it's −£293 vs −£244 for IBS alone, for +47% profit. In the US Tech 100 test full size wasn't worth it.
+- **Skipping U1 shorts while IBS is long is only slightly better than simply running both independently**
+  (1,438 vs 1,319; 911 vs 889). Either is fine. Never filter IBS.
+- The worst drawdowns are still Jan 2022 and Oct 2008. U1's weak 2023–26 is unchanged.
+
+**Paper rule, final:**
+- **U1 on the US 500 CFD at the same £ size as an IBS unit**: one third on each of the 6th-, 5th- and
+  4th-from-last trading days.
+- Skip a U1 short entry (and close an open U1 short) on any day IBS is long. Running both
+  independently is an acceptable simpler version.
+- Never skip an IBS buy because of U1.
+
+Caveats: 7 combinations were compared and the winner chosen after seeing them, but it ranked first in both
+samples. The gain over IBS alone is about £45–85 a year per £2,000 unit.
 
 ## S6 – NQ–ES spread
 
