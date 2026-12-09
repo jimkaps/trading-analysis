@@ -1,0 +1,12 @@
+
+Strike grid 100 points, points/trade net (14:00 -> 15:55)
+ expiry days, strike level      n   42/  30  A  -5.69 (t -1.4)  B  -9.53 (t -0.8)
+ expiry days, control level +37 n   45/  21  A  -2.43 (t -0.5)  B -25.79 (t -1.9)
+ other Fridays, strike level    n  143/  83  A  -3.17 (t -1.2)  B +10.87 (t +2.7)
+ all other days, strike level   n  920/ 500  A  -2.78 (t -2.4)  B  +0.86 (t +0.4)
+
+Strike grid 50 points, points/trade net (14:00 -> 15:55)
+ expiry days, strike level      n   30/   5  A  +3.14 (t +1.0)  B -13.65 (t -0.6)
+ expiry days, control level +37 n   30/   5  A  +2.69 (t +0.8)  B  -5.43 (t -0.2)
+ other Fridays, strike level    n  108/  18  A  -3.86 (t -1.4)  B  +3.87 (t +0.4)
+ all other days, strike level   n  631/  92  A  -1.61 (t -1.7)  B  +0.45 (t +0.1)

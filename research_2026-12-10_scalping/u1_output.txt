@@ -1,0 +1,13 @@
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+NQ points per trade, net of 1.62 pts (x $2 per MNQ). A = Dec 2016-2021, B = 2022-Nov 2026
+V1 3-day  k 0%: n 116  rule +17.209 (t +0.6; A -5.205 n60, B +41.224 n56)  always-long +23.565  beats 73% of random  | long when bonds won +60.781, long when stocks won +4.982
+V1 3-day  k 2%: n  76  rule +64.056 (t +1.7; A +14.027 n44, B +132.844 n32)  always-long +12.433  beats 96% of random  | long when bonds won +131.725, long when stocks won -37.013
+V1 3-day  k 4%: n  46  rule +15.859 (t +0.3; A -1.407 n27, B +40.395 n19)  always-long -18.814  beats 63% of random  | long when bonds won +0.506, long when stocks won -24.166
+V2 15:00-16:00 k 0%: n 117  rule +12.195 (t +1.9; A -6.531 n60, B +31.908 n57)  always-long  +5.653  beats 98% of random  | long when bonds won +28.690, long when stocks won -5.172
+V2 15:00-16:00 k 2%: n  81  rule +21.244 (t +3.0; A -3.903 n40, B +45.778 n41)  always-long  -1.559  beats 100% of random  | long when bonds won +35.710, long when stocks won -16.791
+V2 15:00-16:00 k 4%: n  51  rule +16.599 (t +1.7; A -4.640 n30, B +46.939 n21)  always-long  +6.074  beats 96% of random  | long when bonds won +36.710, long when stocks won -8.133
+
+QQQ daily 2002-2016 (% per trade, 0.02% cost); A/B split not meaningful here, all are before 2017
+V1 QQQ 3-day k 0%: n 171  rule  +0.132 (t +0.9; A +0.132 n171, B +nan n0)  always-long  +0.097  beats 85% of random  | long when bonds won +0.288, long when stocks won -0.033
+V1 QQQ 3-day k 2%: n 126  rule  +0.262 (t +1.3; A +0.262 n126, B +nan n0)  always-long  +0.014  beats 92% of random  | long when bonds won +0.376, long when stocks won -0.214
+V1 QQQ 3-day k 4%: n  79  rule  +0.416 (t +1.6; A +0.416 n79, B +nan n0)  always-long  -0.234  beats 94% of random  | long when bonds won +0.282, long when stocks won -0.535

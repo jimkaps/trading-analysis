@@ -1,0 +1,108 @@
+# Untested scalping methods + one new idea, last 10 years (10 Dec 2026)
+
+**Verdict: none of the six untested scalping methods works after costs. The one new idea, a month-end
+rebalancing trade on the Nasdaq-100, is a real-looking lead (positive in 2002–16, 2017–21 and 2022–26)
+but it isn't a scalp: it holds 3–6 days, and it's not proven yet. Paper-trade it next to IBS; don't fund it.**
+
+Scripts and outputs: [`research_2026-12-10_scalping/`](research_2026-12-10_scalping/). Rules were written into each
+script's header before it was run. Data: Dukascopy Nasdaq-100 and S&P 500 1-minute, Nov 2016 – Nov 2026
+(`fetch_duka_monthly.py`, resumable); Binance BTCUSDT spot 1-minute, Aug 2017 – Nov 2026
+(`fetch_btc_binance_1m.py`); Yahoo daily SPY/TLT/QQQ/IEF 2002–26.
+Periods: **A = Dec 2016 – 2021, B = 2022 – Nov 2026** unless stated.
+Costs: MNQ 1.62 points a round trip (2 ticks a side + fees), MES 0.75 points, BTC 0.10% a round trip.
+
+## What had not been tested before
+
+The repo had already covered Bollinger fades/breakouts (1–15 min), ORB in every form, ICT, The Strat,
+Market Profile, VWAP, liquidity grabs, order flow, gap fades, intraday momentum, hour-of-day, lead-lag
+and Polymarket latency (README "Already tested"). Still untested were:
+
+| # | Method | Market |
+|---|---|---|
+| S1 | Round-number levels: fade the first touch, or trade the break (Osler's stop/take-profit clustering) | NQ (100-pt levels), BTC ($1,000 levels) |
+| S2 | First minutes after CPI, NFP and FOMC releases: continuation or fade | NQ |
+| S3 | Night-session (20:00–02:00 NY) fade back to the session average | NQ |
+| S4 | BTC "CME gap fill": fade the weekend move at the Sunday CME reopen | BTC |
+| S5 | Options-expiry pinning to round strikes (3rd Friday, 14:00 → 15:55) | NQ |
+| S6 | NQ–ES relative-value scalp (1-minute spread z-score) | NQ + ES |
+| U1 | **New idea:** month-end pension/balanced-fund rebalancing flow | NQ / QQQ |
+
+## Results
+
+| # | Variants | Best net result | Luck check | Verdict |
+|---|---|---|---|---|
+| S1 NQ | 54 (9 stop/target × fade/break × round + 2 control level sets) | Every setting loses in both periods: best −0.78 pts (A), −0.57 pts (B); fades ≈ zero gross | Round levels no different from levels offset by 37/63 points (the edge flips sign between A and B) | **No edge** |
+| S1 BTC | 54 | Every setting loses after 0.10% (best −0.095%/trade) | **Round numbers are special:** breaks through $X,000 beat control levels by +0.07–0.12% (A) and +0.01–0.06% (B) in all 9 settings; fades AT round numbers are worse than at control levels by 0.14–0.19% (A) / 0.04–0.07% (B) | **Real effect, too small to trade** (see use below) |
+| S2 | 68 (3 events + combined × cont/fade × 4 holds × stop/no stop, + delayed fade) | Signs flip between 2020–22 and 2023–26 in almost every row; e.g. CPI continuation 30m +33 pts (A) → −11 pts (B) | Typically beats 45–90% of random-sign draws, as expected by chance with 68 tries | **No edge**; 24–46 trades per row is too few anyway |
+| S3 | 4 | −1.6 to −4.0 pts/trade, 0–1 of 9 years positive | Random side at the same times: −1.1 to −2.8 | **Loses** (night data only from 2018) |
+| S4 | 36 + fill-rate test | 0/36 settings positive in 2022–26 (t ≈ −1.2 to −3.8) | Weekend-gap price touched within the week 80% of the time, **the mirror level 81%**: the "gap fill" is just volatility | **Myth; loses** |
+| S5 | 8 | Expiry days −5.7 / −9.5 pts (A/B); control levels and other days similar | No pinning vs control levels or non-expiry Fridays | **No edge** |
+| S6 | 9 | _see S6 section below_ | | |
+| **U1** | 40 neighbours + 12 decision-time checks | **+0.24–0.67% per trade, t 1.6–3.0** with a signal from the previous close | Beats always-long and 96% of random-sign draws; bond leg adds information (TLT coefficient t +2.0) | **Promising lead; paper-trade** |
+
+Total variants in this session: about 330. With that many, a single t ≈ 3 is expected by chance;
+U1 is kept only because its whole neighbourhood is positive and it held in three separate periods,
+including 2002–16, which was never used to design it.
+
+### S1 BTC: a practical use for the round-number effect
+
+The effect matches Osler's FX finding: stop orders sit just beyond round numbers, so price punches
+through them more than through random levels. It's too small to trade alone at retail fees, but it
+matters for orders you already place:
+
+- **Don't rest a limit buy exactly on $X,000** (e.g. the wick catcher). Fades at round numbers did
+  0.04–0.19% worse than at random levels, so price is more likely to run through it.
+- **Don't put a stop just beyond a round number** (e.g. $59,950 under $60,000). That's where stops get
+  run. Put it a bit further away, or before the round number.
+
+## U1 – month-end rebalancing (the new idea)
+
+**Why it should work:** pension and balanced funds hold fixed stock/bond weights. After a month in which
+stocks beat bonds, they must sell stocks before month end; after bonds win, they must buy. That's forced,
+price-insensitive flow, known in advance from public prices: the same kind of reason IBS works.
+Academic work on pension rebalancing reports a pattern in the same direction.
+
+**Rule tested (fixed before running):** R = month-to-date return of SPY minus TLT. If |R| ≥ 2%, at the
+close of the 4th-from-last trading day go **short Nasdaq if stocks beat bonds, long if bonds beat
+stocks**; exit at the close of the last trading day.
+
+| Check | Result |
+|---|---|
+| NQ 1-min, last 10 years (MNQ costs) | +64 pts/trade, t 1.7, n 76; 2017–21 +14, 2022–26 +133 pts |
+| QQQ daily 2002–16 (untouched period) | +0.26%/trade, t 1.3, n 126 |
+| QQQ 2002–26, all 20 "hold to last day" neighbours (enter 3rd–6th from last, k 0–4%) | 20/20 positive; 12/20 positive in all three periods; t 0.8–3.1 |
+| Same but holding into the 2nd day of next month | Mostly negative: the effect ends at the month turn, as rebalancing predicts |
+| What drives it | Window return vs SPY MTD coef −0.04 (t −1.2), TLT MTD coef **+0.07 (t +2.0)**: bond moves matter, so it's not just "fade the stock month" |
+| No look-ahead (signal from the previous day's close) | 12/12 positive; enter 5th-from-last, k 2%: **+0.48%/trade, t 2.5**, 2002–16 +0.54, 2017–21 +0.41, 2022–26 +0.40 |
+| Year by year (base rule, QQQ) | 16/25 years positive; win rate 55%; last 10 years n 79, +0.42%/trade, t 1.7 |
+| Closing-hour version (last day 15:00 → 16:00 only) | t 3.0 overall but −3.9 pts in 2017–21 and +46 pts in 2022–26: recent only, not trusted |
+
+**Size of the prize:** about 8 trades a year × ~0.4% ≈ 3% a year on the money exposed, with
+3–6-day holds. On the Trading 212 CFD, financing (~0.07% for 4 nights) plus spread and FX cost about
+0.1% a trade, which leaves roughly +0.3%. It's small, but it's mostly a different time of the month from
+IBS's ~26 trades a year.
+
+**Not done / caveats:**
+- About 120 months in the last 10 years, so the t-stats are modest. The 5th-from-last entry looks best,
+  but it was spotted after the fact. For a paper test, blend the 4th/5th/6th-from-last entries
+  (≈ +0.39%/trade with the lagged signal).
+- QQQ daily closes stand in for the CFD. A 15:50 decision falls between the same-close and
+  previous-close versions; both are shown.
+- Not yet checked: overlap with IBS days (sizing when both are on) and SPY/IWM as alternatives.
+
+**Suggested paper rule (U1-P):** on each of the 6th-, 5th- and 4th-from-last trading days of the month,
+at 15:50 New York, compute R = SPY month-to-date − TLT month-to-date. If |R| ≥ 2%, add one third of a
+position in US Tech 100: short if R > 0, long if R < 0. Close everything at the last trading day's close.
+Log it for 12 months next to IBS. Pass mark: a positive average after costs over the ~8–10 trades,
+judged together with the backtest rather than alone, since 10 trades prove little either way.
+
+## S6 – NQ–ES spread
+
+_Filled in below once the S&P download finished._
+
+## Bottom line
+
+The scalping verdict from earlier sessions stands, and is now 10-year tested on six more methods. On
+1-minute to 1-hour horizons, nothing on NQ or BTC beats retail costs. Where a real effect exists (BTC
+round numbers), it's a few basis points, smaller than the fees. The edges that work have a forced-flow
+or behavioural reason and hold for days: IBS, BTC trend, and now possibly the month-end rebalance.
