@@ -1,0 +1,74 @@
+spot 2017-19 (untouched) done
+perp 2020-22 done
+perp 2022-26 (built on) done
+
+Main variant: 5 bp pull-back within 5 minutes (net R after fees; R/yr = total net R per year)
+                  period            variant   n    fill  Rnet    Ryr   dRyr
+spot 2017-19 (untouched)      base (market)  88 100.000 0.251  9.119  0.000
+spot 2017-19 (untouched)             cancel  71     NaN 0.301  8.843 -0.276
+spot 2017-19 (untouched) cancel (taker fee)  71     NaN 0.289  8.495 -0.624
+spot 2017-19 (untouched)              chase  88  76.136 0.257  9.347  0.228
+spot 2017-19 (untouched)  chase (taker fee)  88  76.136 0.248  9.013 -0.106
+            perp 2020-22      base (market) 115 100.000 0.275 10.866  0.000
+            perp 2020-22             cancel  98     NaN 0.256  8.617 -2.248
+            perp 2020-22 cancel (taker fee)  98     NaN 0.245  8.224 -2.641
+            perp 2020-22              chase 114  82.456 0.294 11.481  0.616
+            perp 2020-22  chase (taker fee) 114  82.456 0.284 11.114  0.249
+ perp 2022-26 (built on)      base (market) 169 100.000 0.327 13.918  0.000
+ perp 2022-26 (built on)             cancel 128     NaN 0.354 11.383 -2.535
+ perp 2022-26 (built on) cancel (taker fee) 128     NaN 0.334 10.766 -3.152
+ perp 2022-26 (built on)              chase 169  70.414 0.341 14.506  0.587
+ perp 2022-26 (built on)  chase (taker fee) 169  70.414 0.328 13.943  0.024
+
+Which base trades the filter keeps (W = 5 min): net R of kept vs skipped; p = share of random subsets of the same size doing as well
+                  period  off   n  kept  R_kept  R_skipped  p_random
+spot 2017-19 (untouched)    0  88    78   0.287     -0.031     0.405
+spot 2017-19 (untouched)    2  88    73   0.310     -0.040     0.343
+spot 2017-19 (untouched)    5  88    67   0.257      0.230     0.602
+spot 2017-19 (untouched)   10  88    54   0.203      0.326     0.593
+            perp 2020-22    0 115   112   0.266      0.623     0.747
+            perp 2020-22    2 115   106   0.224      0.882     0.879
+            perp 2020-22    5 115    95   0.083      1.188     0.988
+            perp 2020-22   10 115    81   0.190      0.479     0.791
+ perp 2022-26 (built on)    0 169   159   0.360     -0.187     0.247
+ perp 2022-26 (built on)    2 169   144   0.279      0.607     0.773
+ perp 2022-26 (built on)    5 169   119   0.289      0.418     0.659
+ perp 2022-26 (built on)   10 169    70   0.245      0.386     0.662
+
+All settings: change in total net R per year vs the market entry
+period             spot 2017-19 (untouched)  perp 2020-22  perp 2022-26 (built on)  all 3 > 0
+variant off  W                                                                               
+cancel  0.0  1.0                       1.81          0.59                     0.34       True
+             5.0                       1.64         -0.26                     1.27      False
+             15.0                      0.46          0.58                     0.92       True
+             60.0                      0.34          0.47                     1.05       True
+        2.0  1.0                       1.09         -0.51                    -5.23      False
+             5.0                       1.86         -1.88                    -3.06      False
+             15.0                     -0.18         -1.08                    -1.48      False
+             60.0                     -0.73          1.12                     1.21      False
+        5.0  1.0                      -8.05         -4.57                    -6.77      False
+             5.0                      -0.28         -2.25                    -2.53      False
+             15.0                     -1.11         -2.17                    -2.68      False
+             60.0                     -1.54         -0.05                     2.05      False
+        10.0 1.0                     -11.30         -3.61                    -9.80      False
+             5.0                      -2.76         -0.97                    -3.05      False
+             15.0                     -2.00         -0.39                    -3.06      False
+             60.0                     -3.01         -1.04                     1.79      False
+chase   0.0  1.0                       0.27          0.34                     0.67       True
+             5.0                       0.24          0.42                     0.71       True
+             15.0                      0.17          0.45                     0.77       True
+             60.0                      0.04          0.47                     0.77       True
+        2.0  1.0                       0.25          0.26                     0.57       True
+             5.0                       0.24          0.65                     0.68       True
+             15.0                      0.21          0.64                     0.87       True
+             60.0                      0.12          0.80                     0.41       True
+        5.0  1.0                       0.19          0.26                     0.39       True
+             5.0                       0.23          0.62                     0.59       True
+             15.0                      0.21          0.66                     0.76       True
+             60.0                      0.06          0.76                     0.25       True
+        10.0 1.0                       0.15          0.29                     0.15       True
+             5.0                       0.10          0.33                     0.27       True
+             15.0                      0.19          0.82                     0.47       True
+             60.0                     -0.01          1.00                     0.12      False
+
+Settings better in all three periods: 18 of 32

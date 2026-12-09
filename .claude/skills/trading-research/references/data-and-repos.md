@@ -86,7 +86,6 @@ Decide:
 
 Optional:
 - Wick catcher forward test.
-- SFP pull-back filter test.
 - QQQ opening-range fade paper trade.
 - Check whether the bot ran on 8–9 Nov.
 - Deploy the desktop IBS assistant on the Raspberry Pi.

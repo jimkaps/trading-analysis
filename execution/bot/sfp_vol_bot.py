@@ -1,14 +1,17 @@
 """BTC 4h SFP + VOL on Phemex with maker-first entries (reference implementation).
 
-Strategy rules as written in STRATEGIES.md (strategy 3), rebuilt in execution/strategies.py:
-  SFP : 4h wick through the prior 20-bar low (high) that closes back inside, with the EMA50/EMA200 trend.
-        Chandelier stop 2.0 x ATR14(4h).
-  VOL : 4h volume > 2 x its prior 50-bar average, body > 0.8 x ATR14, bar in the trend direction.
-        Chandelier stop 2.5 x ATR14(4h).
+Strategy rules: the LIVE TradingView rules, as rebuilt and matched trade by trade in
+research_2026-12-09_gaps/sfp_vol_live.py (262 of 298 TradingView trades; FINDINGS_2026-12-09_gaps.md, section 1):
+  trend: EMA50 > EMA200 and close > EMA200 for longs; EMA50 < EMA200 and close < EMA200 for shorts.
+  SFP : 4h wick through the prior 20-bar low (high) that closes back inside, with the trend. Stop 2.0 x ATR14(4h).
+  VOL : 4h volume > 2 x its prior 50-bar average, body > 0.8 x ATR14, bar in the trend direction. Stop 2.5 x ATR14.
+  ATR : TradingView's ta.atr (Wilder average), not a simple average.
+  Stop: entry -/+ k x ATR; at each 4h close it ratchets to close -/+ k x ATR of that bar, never backwards.
+        It does NOT trail from the highest high every minute (that version made the SFP leg ~0R a trade).
   Both: risk 1% of equity per half, max 3x leverage, time exit after 60 bars (10 days).
 Execution: entries through MakerEntry (post-only, market fallback after 60 s), 3 s after each 4h close;
-stops are stop-market orders triggered on last price, placed from the real fill price and trailed every
-minute; time exits are market orders. Your production bot may differ in details (e.g. "smaller in
+stops are stop-market orders triggered on last price, placed from the real fill price and moved only at
+4h closes (a move that fails is retried every minute); time exits are market orders. Your production bot may differ in details (e.g. "smaller in
 volatile markets"): if so, keep your bot and only swap its entry call for MakerEntry.enter() (see README.md).
 
 Safety (live mode): a trailed stop is placed before the old one is cancelled, so a failed request never
@@ -39,7 +42,7 @@ import pandas as pd
 from maker_entry import DEAD, EntryUnsettled, MakerEntry, make_exchange
 
 SYMBOL = "BTC/USDT:USDT"
-HALVES = {"SFP": 2.0, "VOL": 2.5}          # ATR multiple of the chandelier stop
+HALVES = {"SFP": 2.0, "VOL": 2.5}          # ATR multiple of the stop (k)
 RISK, LEV_CAP, TIME_BARS = 0.01, 3.0, 60
 H4 = 4 * 3600_000                          # 4h in ms
 BAR_DELAY_S = 3                            # act this many seconds after each 4h close
@@ -54,31 +57,39 @@ class Position:
     entry: float
     dist: float          # stop distance in price (k x ATR at the signal)
     stop: float
-    ext: float           # best price since entry (for the chandelier)
+    ext: float           # unused since the 9 Dec 2026 switch to the live ratchet; kept so old state files load
     opened: int          # ms timestamp of the signal bar close
     stop_id: str | None = None
     maker_share: float = 0.0
     entry_bp_vs_close: float = 0.0
+    target: float | None = None   # where the stop should be after the last 4h ratchet (retried if a move failed)
+
+
+def wilder_atr(df: pd.DataFrame, n: int = 14) -> pd.Series:
+    """TradingView ta.atr: true range smoothed with Wilder's average (RMA)."""
+    pc = df.close.shift()
+    tr = pd.concat([df.high - df.low, (df.high - pc).abs(), (df.low - pc).abs()], axis=1).max(axis=1)
+    return tr.ewm(alpha=1 / n, adjust=False).mean()
 
 
 def signals(df: pd.DataFrame) -> dict:
     """df: closed 4h bars (open high low close volume). Returns {half: (side, atr)} for the last bar."""
     c, o, h, l, v = df.close, df.open, df.high, df.low, df.volume
-    pc = c.shift()
-    tr = pd.concat([h - l, (h - pc).abs(), (l - pc).abs()], axis=1).max(axis=1)
-    atr = tr.rolling(14).mean()
-    up = c.ewm(span=50, adjust=False).mean() > c.ewm(span=200, adjust=False).mean()
+    atr = wilder_atr(df)
+    e50, e200 = c.ewm(span=50, adjust=False).mean(), c.ewm(span=200, adjust=False).mean()
+    up = (e50 > e200) & (c > e200)
+    dn = (e50 < e200) & (c < e200)
     lo20, hi20 = l.rolling(20).min().shift(), h.rolling(20).max().shift()
     big = (v > 2 * v.rolling(50).mean().shift()) & ((c - o).abs() > 0.8 * atr)
     i = -1
     out = {}
     if l.iloc[i] < lo20.iloc[i] < c.iloc[i] and up.iloc[i]:
         out["SFP"] = ("buy", atr.iloc[i])
-    elif h.iloc[i] > hi20.iloc[i] > c.iloc[i] and not up.iloc[i]:
+    elif h.iloc[i] > hi20.iloc[i] > c.iloc[i] and dn.iloc[i]:
         out["SFP"] = ("sell", atr.iloc[i])
     if big.iloc[i] and c.iloc[i] > o.iloc[i] and up.iloc[i]:
         out["VOL"] = ("buy", atr.iloc[i])
-    elif big.iloc[i] and c.iloc[i] < o.iloc[i] and not up.iloc[i]:
+    elif big.iloc[i] and c.iloc[i] < o.iloc[i] and dn.iloc[i]:
         out["VOL"] = ("sell", atr.iloc[i])
     return out
 
@@ -229,6 +240,7 @@ class Bot:
                     self.close(half, "time")
                 except Exception:
                     log.exception("%s: time exit failed; position and stop kept, retrying every minute", half)
+        self.ratchet(close, float(wilder_atr(df).iloc[-1]))         # before entries: new ones start at entry - k x ATR
         eq = self.equity()
         for half, (side, atr) in sig.items():
             if half in self.pos or not atr > 0:
@@ -275,7 +287,21 @@ class Bot:
             log.info("%s %s %.4f @ %.1f (close %.1f, %+.1f bp, maker %.0f%%), stop %.1f",
                      half, side, r.filled, r.avg_price, close, r.improvement_bp(), 100 * r.maker_share, p.stop)
 
+    def ratchet(self, close: float, atr: float):
+        """At a 4h close: move each open stop to close -/+ k x ATR if that is tighter (never loosen it)."""
+        if not atr > 0:
+            return
+        for half, p in list(self.pos.items()):
+            d = 1 if p.side == "buy" else -1
+            new = float(self.ex.price_to_precision(SYMBOL, close - d * HALVES[half] * atr))
+            p.target = new if p.target is None else (max(p.target, new) if d > 0 else min(p.target, new))
+            if d * (p.target - p.stop) >= self.entry.tick:
+                self.move_stop(half, p, p.target, self.last_price(close))
+                self.save()
+
     def trail(self):
+        """Every minute: notice stop fills, re-place missing stops, retry failed time exits and retry a 4h
+        ratchet whose stop move failed. The stop itself only moves at 4h closes (ratchet)."""
         if not self.pos:
             return
         m1 = self.bars("1m", 5)
@@ -310,11 +336,8 @@ class Bot:
                 except Exception:
                     log.exception("%s: time exit failed again; retrying next minute", half)
                 continue
-            p.ext = max(p.ext, last.high) if d > 0 else min(p.ext, last.low)
-            new = p.ext - d * p.dist
-            if d * (new - p.stop) >= self.entry.tick:
-                new = float(self.ex.price_to_precision(SYMBOL, new))
-                self.move_stop(half, p, new, self.last_price(float(last.close)))
+            if p.target is not None and d * (p.target - p.stop) >= self.entry.tick:   # a failed ratchet
+                self.move_stop(half, p, p.target, self.last_price(float(last.close)))
                 self.save()
 
     def close(self, half: str, kind: str):
@@ -361,9 +384,7 @@ class Bot:
 
 
 def signals_atr(df):
-    pc = df.close.shift()
-    tr = pd.concat([df.high - df.low, (df.high - pc).abs(), (df.low - pc).abs()], axis=1).max(axis=1)
-    return float(tr.rolling(14).mean().iloc[-1])
+    return float(wilder_atr(df).iloc[-1])
 
 
 if __name__ == "__main__":
