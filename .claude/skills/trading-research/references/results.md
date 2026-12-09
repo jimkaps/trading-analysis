@@ -244,3 +244,16 @@ shifted or fake data.
 Bug found by the fake-VWAP control: the VWAP band fade (`vwap_mp.py`) put the stop on the profitable side when price was already
 past z = k + 1 → phantom wins (fake-line t ≈ 20). Fixed; band fade loses everywhere (verdict unchanged). Lesson: run the fake-line /
 shifted-data control on any striking result before believing it.
+
+## 14. Prop firm only, re-buying blown accounts (`FINDINGS_2026-12-09_prop.md`, `split_2018_2023/prop_grid.py`, `prop_check.py`)
+
+Lucid Flex 50K model, intraday worst open loss from 1-min data, run start every month, evaluation cap $600 per MNQ-equivalent.
+
+| Set-up | Net/yr 2018–22 → 2023–26 (median) | Verdict |
+|---|---|---|
+| ORB E NQ 2 MNQ | $3,140 → $5,550 (worst start $1,990 / $4,600), 13–18 evals/yr; random side $530 / $1,780 | Use |
+| ORB E ES 4 MES | $4,420 → $8,280 (worst $2,810 / $5,640); random side $330 / $1,720 | Use after paper/1-account trial |
+| Bigger (3 MNQ, 6 MES, NQ 3 + ES 6 combined) | Too many blow-ups; combined goes −$2,010 unseen | No |
+| Gold ORB E, daily vol breakout | Lose in training (vol breakout loses everywhere) | No |
+| Reset price $150 / $250 | NQ 2 MNQ $4,410 / $2,600; ES 4 MES $7,060 / $5,100; random ≈ 0 / −$2.5k | E holds; $88 partly subsidises |
+
