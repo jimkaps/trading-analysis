@@ -42,11 +42,14 @@ Checked inside the repo on 9 Dec (`FINDINGS_2026-12-09_gaps.md`): the live rules
 each 4h close and need close vs EMA200. Any Python rebuild of SFP+VOL must use those rules (`research_2026-12-09_gaps/sfp_vol_live.py`),
 not `execution/strategies.py` or `execution/bot/sfp_vol_bot.py`, which trail from the highest high.
 
+**Five more ideas rejected on 9 Dec** (crypto momentum, month-end rebalancing, opex week, CME gap, ETH/BTC ratio):
+`FINDINGS_2026-12-09_new_ideas.md`. Only month-end rebalancing showed a real signal, on the S&P 500, and it is small.
+
 **Open items and where every earlier gap stands:** `FINDINGS_2026-12-09_gaps.md` and `references/data-and-repos.md`.
 
 ## Before proposing or testing anything new
 
-About 80,000 strategies have already been tested (`references/results.md`; the repo README's
+About 97,000 strategy versions have already been tested (`references/results.md`; the repo README's
 "Already tested" table is the one-page version with links). Read that file
 before suggesting an idea, so you don't re-run a search that already failed. When the user
 asks for "something better" or "faster money", give the honest answer the evidence supports.
