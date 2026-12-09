@@ -1,0 +1,52 @@
+== Neighbouring settings: trade only if prior day's range < thr x its N-day average (1 MNQ own money) ==
+                        keep | train $/yr flat days  ratio | unseen $/yr flat days  ratio
+No filter               100% |      2,310       634   0.95 |       2,504       521   0.79
+N=10 thr=0.8             36% |      1,237       469   1.10 |       1,078       393   0.50
+N=10 thr=0.9             48% |      1,753       507   1.13 |       1,908       468   0.60
+N=10 thr=1.0             59% |      1,780       438   1.40 |       2,237       242   0.76
+N=10 thr=1.1             69% |      1,957       322   1.45 |       1,712       284   0.50
+N=10 thr=1.2             76% |      2,008       443   1.44 |       1,945       287   0.67
+N=20 thr=0.8             38% |      1,580       491   1.33 |       1,891       598   1.04
+N=20 thr=0.9             49% |      2,022       504   1.50 |       2,021       297   0.72
+N=20 thr=1.0             59% |      1,819       359   1.21 |       2,633       247   1.24
+N=20 thr=1.1             68% |      2,231       378   1.36 |       2,577       282   0.91
+N=20 thr=1.2             75% |      2,111       356   1.33 |       3,038       261   1.43
+N=30 thr=0.8             39% |      1,715       359   2.25 |       1,555       250   0.86
+N=30 thr=0.9             50% |      2,006       356   1.76 |       1,870       288   0.76
+N=30 thr=1.0             59% |      1,729       990   1.04 |       1,927       242   0.67
+N=30 thr=1.1             68% |      1,945       560   0.96 |       3,236       261   1.46
+N=30 thr=1.2             74% |      2,026       371   1.42 |       2,960       371   1.25
+N=40 thr=0.8             39% |      1,593       207   2.32 |       1,669       350   0.94
+N=40 thr=0.9             50% |      1,765       378   1.37 |       1,916       239   0.92
+N=40 thr=1.0             59% |      1,885       485   1.19 |       2,214       256   0.98
+N=40 thr=1.1             67% |      1,785       560   0.92 |       2,890       350   0.95
+N=40 thr=1.2             74% |      1,951       491   1.07 |       2,980       261   1.05
+NR4 (narrowest of 4)     27% |      1,100       302   0.98 |         738       428   0.39
+NR7 (narrowest of 7)     17% |        637       290   0.51 |         332       424   0.24
+
+== Funded accounts at 3 MNQ, 2018-26 one run, blown accounts re-bought ==
+                                     2018  2019  2020  2021   2022  2023  2024  2025   2026
+Lucid Flex 50K, all days             1322  1096  -441  2846  11629  -353  -529  1672   5961
+Own money 3 MNQ, all days            4083  1373 -3844  8568  24607 -2514  1435  7970  22292
+Lucid Flex 50K, narrow-day filter     -88     0   876   753   7571  -176  1578  -353   5224
+Own money 3 MNQ, narrow-day filter   2019  1886  1083  3779  18629  -701  9008  4110  18271
+MFFU Builder 50K, all days            786     0   960  1416   6308  -368  -644  -736   6400
+MFFU Builder 50K, narrow-day filter  -184     0  1324   -92   4800     0  1600  1232   3190
+
+Lucid Flex 50K, all days                 total $  23,203  (2018-22 $ 16,453, 2023-26 $  6,750)  worst fall $ -1,499  longest without a new high  996 days
+Own money 3 MNQ, all days                total $  63,971  (2018-22 $ 34,788, 2023-26 $ 29,183)  worst fall $ -9,557  longest without a new high  634 days
+Lucid Flex 50K, narrow-day filter        total $  15,385  (2018-22 $  9,112, 2023-26 $  6,273)  worst fall $   -353  longest without a new high  809 days
+Own money 3 MNQ, narrow-day filter       total $  58,084  (2018-22 $ 27,396, 2023-26 $ 30,687)  worst fall $ -6,382  longest without a new high  359 days
+MFFU Builder 50K, all days               total $  14,123  (2018-22 $  9,471, 2023-26 $  4,652)  worst fall $ -1,748  longest without a new high 1152 days
+MFFU Builder 50K, narrow-day filter      total $  11,870  (2018-22 $  5,848, 2023-26 $  6,022)  worst fall $   -368  longest without a new high  809 days
+
+== Next to ORB E and IBS (1 MNQ each; IBS GBP 2,000 a trade) ==
+ORB E + IBS                    2018-22: $ 3,534/yr  worst fall $ -6,279  longest flat  291 days  months up  55%
+ORB E + IBS                    2023-26: $ 9,879/yr  worst fall $ -7,232  longest flat  190 days  months up  64%
+ORB E + IBS                    2018-26: $ 6,302/yr  worst fall $ -7,232  longest flat  291 days  months up  59%
+VB all days + ORB E + IBS      2018-22: $ 5,845/yr  worst fall $ -5,135  longest flat  387 days  months up  58%
+VB all days + ORB E + IBS      2023-26: $12,383/yr  worst fall $ -7,109  longest flat  182 days  months up  62%
+VB all days + ORB E + IBS      2018-26: $ 8,697/yr  worst fall $ -7,109  longest flat  387 days  months up  60%
+VB narrow-day + ORB E + IBS    2018-22: $ 5,354/yr  worst fall $ -5,452  longest flat  365 days  months up  55%
+VB narrow-day + ORB E + IBS    2023-26: $12,512/yr  worst fall $ -6,591  longest flat  171 days  months up  64%
+VB narrow-day + ORB E + IBS    2018-26: $ 8,477/yr  worst fall $ -6,591  longest flat  365 days  months up  59%

@@ -422,3 +422,37 @@ blown accounts are re-bought and the totals are payouts after the split minus ev
   rather than falling in bad years, because a blown account costs only the reset.
 - **A sensible order:** prove it at a prop firm first (separate from ORB E). Move it to your own money only if
   2027 behaves like the backtest.
+
+### Cutting the down time (`split_2018_2023/vb_downtime.py`, `vb_downtime_check.py`, `vb_downtime_chart.py`)
+
+Down time here means the longest stretch from an equity high to the next new high. I tried a fixed list of changes,
+judged on 2018–22 first and then checked on 2023–26. Each filter was also compared with 200 random skips of the same
+share of trades. Figures are at 1 MNQ, own money.
+
+| Change | 2018–22 $/yr | longest flat | 2023–26 $/yr | longest flat | vs random (unseen) |
+|---|---|---|---|---|---|
+| None (base) | 2,310 | 634 d | 2,504 | 521 d | — |
+| **Only after a narrower-than-average day** (prior range < its 20-day avg) | 1,819 | **359 d** | **2,633** | **247 d** | better than 92–100% |
+| Trade with the 200-day trend | 1,640 | 411 d | **−205** | 822 d | failed |
+| Trade with the 50-day trend | 1,507 | 411 d | 1,084 | 653 d | chance |
+| 14-day ADR above its 100-day average | 1,363 | 608 d | 1,018 | 682 d | chance or worse |
+| Only after a wider-than-average day | 491 | 733 d | −129 | 1,029 d | worse |
+| No entries after 10:30 | 2,237 | 605 d | 3,351 | 261 d | strong unseen, but no help in training |
+| Break-even stop after +1R / +2R | 1,752 / 2,328 | 525 / 472 d | 2,375 / 1,701 | 365 / 1,057 d | mixed |
+| Equal-risk sizing | 1,750 | 608 d | 1,464 | 518 d | smaller falls, same flat time |
+
+- **The narrow-day filter is the one that works.** It is an old, published idea (quiet days tend to be followed by
+  moves), not something dug out of this data. It had the shortest flat spell in training and kept that in the unseen
+  years. Neighbouring settings (10–40 day average, 0.8–1.2 × threshold) mostly shorten the flat spells too. The
+  stricter NR4/NR7 versions trade too rarely. It keeps 59% of the trades, about 11 a month.
+- **Own money, 3 MNQ, 2018–26:** $58.1k vs $64.0k unfiltered. The worst fall is −$6.4k vs −$9.6k, and the longest flat
+  spell is 359 days vs 634. In 2023–26 it made slightly more ($30.7k vs $29.2k).
+- **Funded accounts gain less.** Lucid makes $15.4k vs $23.2k and MFFU Builder $11.9k vs $14.1k. The longest spell
+  without a payout gain is still about 809 days (it was 996 and 1,152). Prop rules already cap the falls, so the
+  filter mainly removes trades.
+- **The 200-day trend filter shows why the random check matters.** It looked best in training on profit ÷ drawdown,
+  then lost money unseen.
+- **Running it next to ORB E and IBS** cuts the flat time to 365–387 days over 2018–26, and to 171–182 days in 2023–26.
+  The portfolio, more than any filter, is what smooths the ride.
+
+![down time](split_2018_2023/results/vb_downtime.png)
