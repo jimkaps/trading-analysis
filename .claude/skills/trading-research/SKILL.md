@@ -45,6 +45,10 @@ not `execution/strategies.py` or `execution/bot/sfp_vol_bot.py`, which trail fro
 **Five more ideas rejected on 9 Dec** (crypto momentum, month-end rebalancing, opex week, CME gap, ETH/BTC ratio):
 `FINDINGS_2026-12-09_new_ideas.md`. Only month-end rebalancing showed a real signal (S&P 500), and IBS already captures most of it. All closed.
 
+**Exits tested on 9 Dec** (`FINDINGS_2026-12-09_exits.md`): swing stops, Parabolic SAR, volatility-regime exits,
+partials, break-even, and stops/targets at prior-day/week levels, Fibonacci, swing points and equal-high/low pools
+(127 variants on SFP, VOL, BB-B, IBS, ORB E). None beats the current exits; targets hurt the trend strategies. Closed.
+
 **Open items and where every earlier gap stands:** `FINDINGS_2026-12-09_gaps.md` and `references/data-and-repos.md`.
 
 ## Before proposing or testing anything new

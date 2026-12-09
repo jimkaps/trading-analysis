@@ -21,6 +21,8 @@ repo" (`jimkaps/android_kernel_samsung_crespo`, branch `ccr-8e1b69d6-fr2870` or
 9. Prop-firm routes
 10. Adaptive parameters (7 Dec)
 11. SFP leg and BB-B + VOL Pine twin (9 Dec)
+12. Five more ideas as grid searches (9 Dec)
+13. Exit methods and chart-level stops/targets (9 Dec)
 
 ## 1. Opening range breakout (`FINDINGS_orb_prop.md`, `FINDINGS_2026-11-30_user_orb.md`)
 
@@ -237,3 +239,17 @@ About 17,000 cells in total. All five are closed: don't re-run these ideas with 
 Not tested on purpose: NR7/inside-bar breakouts (covered by the Bollinger and Strat searches) and post-earnings
 drift (no earnings data). See the findings file for the reasons.
 
+## 13. Exit methods (9 Dec 2026, `FINDINGS_2026-12-09_exits.md`, `research_2026-12-09_exits/`)
+
+87 variants, entries fixed (paired with the current exit), 3 periods each (IBS 2). Methods: swing-structure trail
+and first stop, Parabolic SAR, volatility-regime wider/tighter stops and regime-switched TP or SAR, partial
+profits, break-even, partial + break-even.
+
+| Strategy | Result | Verdict |
+|---|---|---|
+| BTC SFP / VOL / BB-B (2017–19, 2020–22, 2022–26) | 9 of 117 beat the current exit in all periods (≈ 15 by luck). Partials, SAR, swing first stops lose on every leg and period. BB-B wider stop when volatile: +0.03 to +0.47R but drawdown 11.6R → 23–33R in 2022–26, random regime labels as good in 2017–22. BB-B swing trail n 5–8: gain mostly 2017–19, t ≤ 1.2. VOL break-even at 1R: +0.01–0.02R (the ratchet already does it) | Keep current exits |
+| IBS app rule (QQQ daily 2001–14 / 2015–26) | 14 variants, none better in both periods; structure stops worst (score 95–122 vs 743 in 2001–14) | Keep next-close exit |
+| NQ ORB E (2014–19, 2020–23, 2024–26) | 34 variants, none beats E in all periods ($ or $/DD). 5-min swing trails and SAR cost $5–14k/yr in 2020–26; break-even at 0.5 ADR helps 2014–19 (+$310/yr) but costs later; nothing rescues 2014–19 | Keep E |
+| Stops / targets at chart levels: prior-day and prior-week high/low/close, today's open, Fibonacci extensions and retracements, untaken swing highs/lows, equal-high/low pools (40 variants; luck check = level distances shuffled between trades) | Targets cut profit on SFP, BB-B and ORB E almost everywhere. BTC: 3 of 39 pass three periods (≈ 5 by luck), none beats shuffled distances. ORB: none beats E; prior-day target makes 2014–19 ≈ break-even (luck 0.05) but costs $2–3.9k/yr in 2020–26. IBS: signal-day-high target 833 / 681 vs 743 / 756; equal-lows stop +£1–2/yr (rare) | Don't use level-based exits |
+
+Don't re-test exit families or level-based stops/targets on these strategies.
