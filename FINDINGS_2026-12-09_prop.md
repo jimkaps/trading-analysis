@@ -1,6 +1,6 @@
 # Prop firm only, re-buying blown accounts: what makes money? (train 2018–22, unseen 2023–26, 9 Dec 2026)
 
-*Section 2 (MyFundedFutures vs Lucid) and section 3 (non-ORB strategies) were added the same day.*
+*Sections 2 (MyFundedFutures vs Lucid), 3 (non-ORB strategies) and 4 (stop/target grids and a new intraday volatility breakout) were added the same day.*
 
 **Verdict:** Yes, **ORB E** makes money at a prop firm in both periods, even after paying for every blown
 account:
@@ -220,3 +220,96 @@ failure. Full table: `results/prop_other.csv`. Script: `split_2018_2023/prop_oth
   re-apply stops, so it is rough for B and C.
 - **C was rebuilt long-only** (breakouts from below), whereas the levels pick also allowed shorts from above.
 - **Same data and rule caveats as sections 1–2.**
+
+
+---
+
+# 4. Stop / target grids judged on prop profit, and a new method (added 9 Dec 2026)
+
+**Verdict:**
+- **New stops and targets did not rescue** noise-band momentum or the two level breakouts. Their best training
+  settings were no better than what random direction achieves with the same grid, and they fell apart in 2023–26.
+- **One new method passed every check: an intraday volatility breakout on NQ.**
+  - At 09:30, place a buy-stop 0.3 × yesterday's RTH range above the open and a sell-stop the same distance below.
+  - Take the first one hit. Stop 0.15 × ADR, target 1 × ADR (or none), flat at 15:55.
+  - At 3 MNQ on Lucid Flex it netted **$4,640 a year in 2018–22 and $3,280 in 2023–26**.
+  - On the unseen years it beat all 20 random-direction runs.
+- **It is a cousin of ORB** (a breakout away from the New York open), and its profits come in lumps. Treat it as a
+  paper-trade candidate, not a replacement for E.
+
+Script: `split_2018_2023/prop_tpsl.py` (grids), `ana_prop_tpsl.py` (picks), `prop_tpsl_check.py` (unseen-period
+luck and overlap with E). Tables: `results/prop_tpsl*.csv`, `prop_tpsl_check.txt`.
+
+## The grids (each × size 1–3 MNQ or 2–6 MES × Lucid Flex 50K / MFFU Builder 50K)
+
+| Strategy | Grid |
+|---|---|
+| A. NQ noise-band momentum | Daily stop none / $150 / $250 / $400 per MNQ × daily take-profit none / $200 / $400 / $800 |
+| B. ES pivot R1 breakout | Stop 0.1–0.4 × ADR × target 0.25–1.0 × ADR or none |
+| C. NQ prior-week-high breakout | Stop 0.1–0.4 × ADR × target 0.25–1.0 × ADR or none |
+| D. NQ intraday volatility breakout (new) | k 0.3 / 0.5 / 0.7 × stop 0.15 / 0.25 / 0.4 ADR × target 0.5 / 1.0 ADR or none |
+
+**Luck control:** the whole grid re-run with a random side each day, with stops and targets re-applied. That
+gives the best training profit chance can produce from this many settings.
+
+## Results (net a year after all fees, median monthly start)
+
+| Strategy, plan | Training pick (size) | 2018–22 | 2023–26 | Best training result with random sides |
+|---|---|---|---|---|
+| A noise band, Lucid | day stop $150, day TP $200 (3 MNQ) | $2,870 | $1,290 | **$2,980** (random did better) |
+| A noise band, MFFU Builder | day stop $150, day TP $400 (3 MNQ) | $3,350 | **−$545** | $1,690 |
+| B ES pivot R1, Lucid | stop 0.25, target 1.0 ADR (6 MES) | $2,770 | **−$300** | $2,330 |
+| B ES pivot R1, MFFU Builder | stop 0.25, target 1.0 ADR (6 MES) | $2,360 | $80 | $1,680 |
+| C NQ week high, Lucid / Builder | stop 0.4 ADR (3 MNQ) | $510 / $150 | $60 / −$195 | $520 / $105 |
+| **D intraday vol breakout, Lucid** | **k 0.3, stop 0.15, target 1.0 ADR (3 MNQ)** | **$4,640** | **$3,280** | $4,010 |
+| **D intraday vol breakout, MFFU Builder** | k 0.3, stop 0.4 ADR, no target (3 MNQ) | $2,690 | $1,340 | $2,620 |
+| D, MFFU Builder (plateau pick) | k 0.3, stop 0.15 ADR, no target (3 MNQ) | $2,440 | $2,440 | |
+
+**The luck control matters here.** With random direction, the best training setting already makes $1.7–4.0k a
+year at these firms. Picking the best of many settings, plus the firms' payout structure, makes even coin-flipping
+look good in a backtest. A–C don't beat that.
+
+## Why D is worth noting
+
+- **On the unseen years, the same settings with random direction** made a median of −$555 (Lucid) and −$300 to
+  −$560 (Builder). The real picks beat all 20 random runs.
+- **The whole D grid did better than random in 2023–26:** 68–70% of settings made money, against 16–26% with
+  random sides.
+- **On its own account at 1 MNQ:** about 210–240 trades a year, 27% winners. It earned $9.80 a trade (t 2.4) in
+  2018–22 and $11.90 a trade (t 1.7) in 2023–26, which is about $2,300 → $2,500 a year. The no-target version
+  earned $3,200 a year unseen.
+
+**Its weaknesses:**
+- **Lumpy profits.** By year at 1 MNQ:
+  - 2018 +$1.4k
+  - 2019 +$0.5k
+  - 2020 −$1.3k
+  - 2021 +$2.9k
+  - 2022 +$8.2k
+  - 2023 −$0.8k
+  - 2024 +$0.5k
+  - 2025 +$2.7k
+  - 2026 +$7.4k
+
+  Most of the money came in two big years (2022, 2026), and some years lost.
+- **It conflicts with ORB E.** Both trade on most days, and they take opposite directions 49% of the time. Firms
+  treat opposite positions across accounts as hedging, so **don't run D at the same firm as E.** Their daily P&L
+  correlation is only 0.05, so at a different firm, or on an own account, they would complement each other.
+- **It was found in this search:** one of 4 strategies × 2 plans × 3 sizes, and its own grid of 27 settings. It
+  beat the luck controls, but expect less than the backtest.
+
+## What this means
+
+1. **No new stop/target settings make A–C prop-worthy.** Drop them.
+2. **D (intraday volatility breakout) is the first non-E rule on this split to pass the prop checks.** The next
+   step is a paper trade, or one cheap evaluation at a firm where E isn't running.
+3. **Keep E as the main prop strategy.** If you add D, the cleanest set-up is: E at Lucid Flex, D at MFFU Builder
+   (k 0.3, stop 0.15 ADR, no target, 3 MNQ). That way the two never hold opposite positions at the same firm.
+   Check that both firms allow it.
+
+## Caveats
+
+- **Same data and rule caveats as sections 1–3:** CFD index data, fills at the stop level plus 1 pt slippage, and
+  unconfirmed payout rules.
+- **Variants:** A 16, B 20, C 16, D 27 settings, × 3 sizes × 2 plans × 2 periods. Random-side grids: 3 draws.
+  Unseen-period random checks: 20 draws per pick.
