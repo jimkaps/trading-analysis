@@ -6,6 +6,8 @@ volatility regime, partial profits and break-even stops. None beat the current e
 The few that won on profit per trade either made the drawdown worse or won mainly in one period. Fewer of them
 passed than chance alone would produce.
 
+**Part 3 (section 5): swing stops on 1-hour bars with bigger buffers** (0.5–2 × 1h ATR, n 2/3/5, first stop / trail / both): 180 strategy-and-variant pairs, none worth using.
+
 **Part 2 (section 4): stops and targets at chart levels** (prior-day / week highs and lows, Fibonacci, swing
 points, equal-high/low liquidity pools): 40 more variants. None helps; the few level stops that edged ahead did
 no better than the same stop distances given to trades at random.
@@ -222,6 +224,92 @@ Score = £ a year per £1,000 of worst drawdown, at £2,000 a trade.
 - **Signal day's high as a target** helps in 2001–14 and hurts in 2015–26, so the period decides the result.
   This was my guess for the likeliest winner, and it didn't hold.
 - **Prior-week low stop:** best in 2001–14 (it cut the 2008 losses), clearly worse in 2015–26.
+
+## 5. Swing stops on 1-hour bars with bigger buffers
+
+**Verdict: no.** 1-hour swing lows/highs with buffers of 0.5–2 × the 1h ATR don't beat the current exits on any
+strategy. That was 36 variants per strategy, 180 strategy-and-variant pairs.
+
+- **BTC:** 0 of 108 beat the current exit in all three periods.
+- **NQ ORB:** none beats E.
+- **IBS:** a stop cuts the 2013–19 drawdown but costs profit in 2020–26. The one variant with a better score in
+  both periods earns less in 2020–26 and fails the luck check.
+
+Scripts: `btc_swing1h.py`, `orb_swing1h.py`, `ibs_swing1h.py`, each with `_output.txt` and `_results.csv`.
+BTC 1h data: `fetch_binance_1h.py`.
+
+**Rules (written into the scripts before running):**
+- **Swing:** a 1h bar whose low (high) is the lowest (highest) of n bars each side, usable once confirmed. n = 2, 3, 5.
+- **Buffer:** k × ATR14 of the 1h bars, k = 0.5, 1.0, 1.5, 2.0. Typical NQ 1h ATR is about 89 points, against an
+  ADR of about 478.
+- **First stop:** the first stop goes at the most recent confirmed 1h swing low below the entry, minus the buffer.
+  It is used only within sensible bounds (BTC and NQ: 0.25–3 × the normal stop; IBS: 0.2–3 × the daily ATR).
+- **Trail:** the stop ratchets to the last 1h swing low minus the buffer at every 1h close.
+- **First + trail:** both together.
+- **Luck check:** first-stop variants are re-run 100 times with stop distances shuffled between trades.
+
+**How each strategy was simulated:**
+- **BTC:** entries fixed, simulated on Binance 1h bars. The 1h simulation reproduces the 4h results of the
+  current exits to ±0.002R.
+- **NQ:** minute by minute.
+- **IBS:** rebuilt on Nasdaq-100 1-minute data at the real 15:50 decision time, with stops checked overnight.
+  It reproduces the 1 Dec result: 0.36% per trade, t 4.3, 26 trades a year, vs 0.35%, t 3.9. After a stop-out
+  the rule can buy again at a later 15:50.
+
+### BTC 4h legs: change in R per trade vs the current exit (median across the 12 settings, then min to max)
+
+| Leg | Mode | 2017–19 | 2020–22 | 2022–26 |
+|---|---|---|---|---|
+| SFP | First stop | +0.08 (−0.31 to +0.27) | +0.08 (−0.16 to +0.31) | **−0.10 (−0.18 to −0.06)** |
+| SFP | Trail | −0.15 | −0.19 | −0.20 |
+| SFP | First + trail | −0.11 | −0.18 | −0.19 |
+| VOL | First stop | −0.06 | −0.09 | −0.11 |
+| VOL | Trail | −0.55 | −0.06 | −0.22 |
+| VOL | First + trail | −0.56 | −0.18 | −0.22 |
+| BB-B | First stop | −0.54 | −0.32 | −0.38 |
+| BB-B | Trail | −0.49 | −0.50 | −0.45 |
+| BB-B | First + trail | −0.89 | −0.57 | −0.65 |
+
+- **0 of 108 variants beat the current exit in all three periods**, and none had a better total R per unit of
+  drawdown in all three.
+- **SFP first stop is the closest.** It helps in 2017–22 but loses in every setting in 2022–26, the period the
+  live rules were checked on.
+
+### NQ ORB preset E: change in $ a year on 1 MNQ vs E
+
+| Mode | 2014–19 | 2020–23 | 2024–26 |
+|---|---|---|---|
+| E ($ a year) | −$353 | +$6,046 | +$12,827 |
+| First stop (12 settings) | −$65 to −$688 | −$1,963 to +$462 | −$3,239 to +$612 |
+| Trail | −$597 to +$215 | −$781 to −$4,159 | −$2,212 to −$5,555 |
+| First + trail | −$590 to +$226 | −$319 to −$3,880 | −$2,385 to −$5,393 |
+
+- **None beats E in all three periods**, either in $ or in $ per unit of drawdown.
+- **Trailing a 1h swing low costs $800–5,600 a year** in 2020–26. The bigger buffers lose least, but still lose.
+- **The luck check is mixed.** In 2020–26 the real 1h swing levels beat randomly assigned distances (luck often
+  0.00–0.20), so the swing does place the stop better than a random distance would. It just doesn't place it
+  better than E's plain 1 × ADR stop.
+
+### IBS app rule (15:50, Nasdaq-100 1-minute)
+
+£2,000 a trade.
+
+| Mode | £/yr 2013–19 | £/yr 2020–26 | Worst drawdown 2013–19 / 2020–26 | Score 2013–19 / 2020–26 | Trades stopped |
+|---|---|---|---|---|---|
+| **No stop (current)** | **£93** | **£277** | **£310 / £194** | **300 / 1,430** | 0% |
+| First stop (12 settings) | £80–108 | £196–252 | £119–235 / £163–248 | 386–869 / 828–1,548 | 24–37% |
+| Trail | £21–62 | £16–134 | £80–160 / £159–286 | 201–553 / 61–602 | 74–93% |
+| First + trail | £19–62 | £18–138 | £80–160 / £165–281 | 180–567 / 72–630 | 74–93% |
+
+- **A 1h swing first stop cuts the 2013–19 drawdown by up to two-thirds.** All 12 settings scored better there.
+- **But every setting earns less in 2020–26**, by £25–80 a year at £2,000 a trade.
+- **Only n 5 with a 0.5 ATR buffer scores better in both periods** (869 / 1,548 vs 300 / 1,430). Its neighbours
+  don't, and shuffled stop distances did as well 20% and 13% of the time. Any stop of a similar size would do the
+  same; the swing level adds nothing.
+- **Trailing stops close 74–93% of trades early** and wipe out most of the edge (t 0.4–2.3 in 2020–26, vs 4.1
+  with no stop).
+- This matches the earlier finding: a stop on IBS trades profit for a smaller drawdown in some periods. Keep the
+  rule without a stop. If a smaller drawdown matters more than profit, size down instead.
 
 ## Caveats
 
