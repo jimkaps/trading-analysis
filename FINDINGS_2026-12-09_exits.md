@@ -1,7 +1,7 @@
 # Exit methods not tested before (9 Dec 2026)
 
-**Verdict: keep every strategy's current exit.** 166 new exit variants were run on five strategies: the three
-BTC 4h legs, IBS and NQ ORB E. The methods were swing-structure stops, Parabolic SAR, exits that switch with the
+**Verdict: keep every strategy's current exit.** 87 new exit variants were run on five strategies (165
+strategy-and-variant pairs): the three BTC 4h legs, IBS and NQ ORB E. The methods were swing-structure stops, Parabolic SAR, exits that switch with the
 volatility regime, partial profits and break-even stops. None beat the current exit cleanly in every period.
 The few that won on profit per trade either made the drawdown worse or won mainly in one period. Fewer of them
 passed than chance alone would produce.
@@ -97,11 +97,37 @@ on 2015–26 at the 16:00 close and loses on 2001–14. The app can't see the cl
 
 ## 3. NQ ORB preset E
 
-ORB_PLACEHOLDER
+34 variants. $ per year on 1 MNQ after costs; Nasdaq-100 1-minute data, Jun 2013 – 4 Dec 2026.
+
+| Exit | 2014–19 | 2020–23 | 2024–26 | Worst DD 2024–26 | Years positive |
+|---|---|---|---|---|---|
+| **E: 1 × ADR stop, no TP, flat 15:55 NY** | **−$353** | **+$6,046** | **+$12,827** | $7,164 | 2/6, 4/4, 3/3 |
+| Swing trail, 5-min bars (n 2/3/5) | −$558 to −$625 | −$459 to −$1,138 | −$565 to +$583 | | 0–1 of 6, 0–1 of 4 |
+| Swing trail, 15-min bars (n 2/3/5) | −$250 to −$603 | −$583 to +$3,980 | −$2,831 to +$7,769 | | |
+| Swing first stop (5/15-min, n 2/3/5) | −$563 to −$720 | +$1,411 to +$3,092 | +$2,567 to +$7,246 | $7.5–8.2k | |
+| Parabolic SAR, 5-min | −$488 to −$699 | −$885 to +$701 | −$438 to −$1,209 | | |
+| Parabolic SAR, 15-min | −$427 to −$755 | +$1,162 to +$2,363 | −$1,259 to +$8,038 | | |
+| Regime wider stop when volatile (× 1.25 / 1.5) | −$391 / −$335 | +$6,030 / +$5,867 | +$12,908 / +$12,321 | $6.9k / $6.5k | |
+| Regime tighter stop when volatile (× 1.25 / 1.5) | −$611 / −$629 | +$6,049 / +$5,492 | +$11,923 / +$10,051 | | |
+| Regime 0.5 × ADR TP, volatile / calm only | −$523 / −$186 | +$4,621 / +$5,582 | +$8,947 / +$11,184 | | |
+| Regime SAR, volatile / calm only | −$801 / −$40 | +$886 / +$4,276 | +$2,809 / +$8,809 | | |
+| Half off at 0.25 / 0.5 / 1 × ADR | −$463 / −$354 / −$442 | +$4,277 / +$5,101 / +$5,837 | +$8,158 / +$10,065 / +$11,908 | | |
+| Break-even at 0.25 / 0.5 / 1 × ADR | −$240 / −$43 / −$331 | +$4,793 / +$5,920 / +$5,864 | +$11,536 / +$12,292 / +$12,853 | | |
+| Half off + break-even at 0.25 / 0.5 × ADR | −$406 / −$199 | +$3,650 / +$5,038 | +$7,512 / +$9,798 | | |
+
+**No variant beats E in all three periods**, either in $ a year or in $ a year per $ of drawdown.
+
+- **Swing trails and SAR are the worst.** On 5-minute bars they cost $5–14k a year in 2020–26 (t of the loss
+  −2 to −3). They shake E out of the trend days that make all its money, the same way the 9 moving-average trails
+  did.
+- **Exits that help in 2014–19 cost money in 2020–26.** Break-even at 0.5 × ADR (+$310/yr in 2014–19, t 1.7) and
+  SAR only in calm markets (+$313/yr) cut the losses in the bad years. They give back $125–4,000 a year in the good
+  years, and 2014–19 still loses. No exit rescues 2014–19.
+- **Wider stop when volatile × 1.25** is a coin toss: −$38 / −$16 / +$81 a year vs E (t ≈ 0). Not worth a change.
 
 ## Caveats
 
-- 166 variants in all. At that count, a few pass every period by luck. The pass rate here was below what luck
+- 165 strategy-and-variant pairs in all. At that count, a few pass every period by luck. The pass rate here was below what luck
   would give.
 - BTC: Binance prices, not Phemex; fees and funding approximate. The legs are rebuilt (SFP+VOL matches 262 of 298
   TradingView trades). BB-B's starting stop is often the middle band, close to entry, so its R figures are large.
