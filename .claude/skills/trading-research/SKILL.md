@@ -40,7 +40,7 @@ are in `references/strategies.md`.
 **SFP correction:** do not drop the live SFP leg on the 3-4 Dec rebuild results; see `CORRECTION_2026-12-04_sfp.md`.
 Checked inside the repo on 9 Dec (`FINDINGS_2026-12-09_gaps.md`): the live rules ratchet the stop to close − k × ATR at
 each 4h close and need close vs EMA200. Any Python rebuild of SFP+VOL must use those rules (`research_2026-12-09_gaps/sfp_vol_live.py`),
-not `execution/strategies.py` or `execution/bot/sfp_vol_bot.py`, which trail from the highest high.
+not `execution/strategies.py`, which trails from the highest high. `execution/bot/sfp_vol_bot.py` uses the live rules since 9 Dec.
 
 **Five more ideas rejected on 9 Dec** (crypto momentum, month-end rebalancing, opex week, CME gap, ETH/BTC ratio):
 `FINDINGS_2026-12-09_new_ideas.md`. Only month-end rebalancing showed a real signal (S&P 500), and IBS already captures most of it. All closed.
@@ -56,6 +56,8 @@ all passing strategies: `research_2026-12-10_scalping/pnl_curves.png`. ORB E sto
 **Exits tested on 9 Dec** (`FINDINGS_2026-12-09_exits.md`): swing stops, Parabolic SAR, volatility-regime exits,
 partials, break-even, and stops/targets at prior-day/week levels, Fibonacci, swing points and equal-high/low pools
 (127 variants on SFP, VOL, BB-B, IBS, ORB E), plus 1h swing stops with 0.5–2 ATR buffers (180 pairs). None beats the current exits; targets hurt the trend strategies. Closed.
+Also 9 Dec: the SFP 5 bp pull-back entry filter, re-tested on the live rules with 1-minute data, is rejected (it
+skips winners; `FINDINGS_2026-12-09_gaps.md` section 7), and `execution/bot/sfp_vol_bot.py` now uses the live rules.
 
 **Open items and where every earlier gap stands:** `FINDINGS_2026-12-09_gaps.md` and `references/data-and-repos.md`.
 

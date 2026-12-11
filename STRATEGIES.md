@@ -51,8 +51,8 @@ Planned changes: [ACTION_PLAN_2026-12-01.md](ACTION_PLAN_2026-12-01.md).
   [FINDINGS_2026-12-09_gaps.md](FINDINGS_2026-12-09_gaps.md)): the trend also needs **close above (below) the EMA200**;
   ATR is TradingView's `ta.atr` (Wilder); the stop starts at k × ATR from entry and is **ratcheted at each 4h close to
   close − k × ATR**, never trailed from the highest high. With a highest-high trail the SFP leg drops from +0.38R to
-  ~0R a trade. `execution/bot/sfp_vol_bot.py` uses the highest-high trail, so don't swap it in for the live bot
-  unchanged.
+  ~0R a trade. `execution/bot/sfp_vol_bot.py` follows the live rules since 9 Dec 2026 (it used the highest-high trail
+  before).
 - **The SFP leg:** 161 of the TradingView trades, +$3,665, positive every year 2023–26: keep it. Random entries with
   the same trend filter and stops do about as well, so think of it as a second trend-following leg (it diversifies
   BB-B: monthly correlation 0.08), not a special pattern.

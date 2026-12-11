@@ -54,6 +54,7 @@ book is thinner, so this is a lower bound there.
 - **One exception to re-test as a signal rule, not execution:** SFP entering only after a 5 bp pull-back
   within 5 minutes (cancel otherwise) beat a market order by +0.26% (2023–24) and +0.22% (2025–26). That's
   a filter on SFP signals, so it needs its own test on the real TradingView SFP rules before use.
+  **Tested 9 Dec 2026: rejected** on the live rules (`../FINDINGS_2026-12-09_gaps.md`, section 7).
 
 ## 4. What it's worth in dollars
 

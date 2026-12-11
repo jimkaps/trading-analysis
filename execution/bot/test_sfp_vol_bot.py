@@ -103,47 +103,103 @@ def bar(high, low, close=None):
     return pd.DataFrame({"high": [high], "low": [low], "close": [close if close is not None else (high + low) / 2]})
 
 
-# ---- trailing ---------------------------------------------------------------------------------------
+# ---- stop ratchet at 4h closes (live rule: close - k x ATR, never backwards) ------------------------
+# long_pos: SFP (k = 2.0), stop 98,000. A close of 102,000 with ATR 1,500 gives 99,000.
 
-def test_trail_places_new_stop_before_cancelling_old():
+def test_ratchet_places_new_stop_before_cancelling_old():
     b = make_bot()
     p = long_pos(b)
     old = p.stop_id
-    b.bars = lambda tf, n: bar(101_000, 100_500)
-    b.trail()
+    b.ratchet(102_000.0, 1_500.0)
     assert p.stop == 99_000.0 and p.stop_id != old
     assert b.ex.orders[old]["status"] == "canceled"
     assert [o["trigger"] for o in b.ex.live_stops()] == [99_000.0]
 
 
-def test_trail_network_error_keeps_old_stop_then_retries():
+def test_ratchet_never_loosens():
+    b = make_bot()
+    p = long_pos(b)
+    b.ratchet(102_000.0, 1_500.0)
+    b.ratchet(100_500.0, 1_500.0)                               # close - 2 ATR = 97,500: below the stop
+    assert p.stop == 99_000.0 and [o["trigger"] for o in b.ex.live_stops()] == [99_000.0]
+
+
+def test_ratchet_uses_k_of_each_half_and_short_side():
+    b = make_bot()
+    p = bot.Position("VOL", "sell", 0.05, 100_000.0, 2_500.0, 102_500.0, 100_000.0, b.ex.now - H4)
+    p.stop_id = b.place_stop(p)
+    b.pos["VOL"] = p
+    b.ratchet(98_000.0, 1_000.0)                                # 98,000 + 2.5 x 1,000
+    assert p.stop == 100_500.0
+
+
+def test_stop_does_not_move_between_4h_closes():
+    b = make_bot()
+    p = long_pos(b)
+    b.bars = lambda tf, n: bar(105_000, 104_000)                # a big rise inside the bar
+    b.trail()
+    assert p.stop == 98_000.0 and [o["trigger"] for o in b.ex.live_stops()] == [98_000.0]
+
+
+def test_ratchet_network_error_keeps_old_stop_then_retries_next_minute():
     b = make_bot()
     p = long_pos(b)
     b.ex.fail["stop"] = [ccxt.NetworkError("timeout")]
-    b.bars = lambda tf, n: bar(101_000, 100_500)
-    b.trail()                                                   # placing the trailed stop fails once
+    b.ratchet(102_000.0, 1_500.0)                               # placing the new stop fails once
     assert p.stop == 98_000.0 and [o["trigger"] for o in b.ex.live_stops()] == [98_000.0]
-    b.bars = lambda tf, n: bar(100_400, 99_500)                 # no new high: the move is retried anyway
-    b.trail()
+    b.bars = lambda tf, n: bar(100_400, 99_500)
+    b.trail()                                                   # the minute check retries it
     assert p.stop == 99_000.0 and [o["trigger"] for o in b.ex.live_stops()] == [99_000.0]
 
 
-def test_trail_swaps_if_phemex_refuses_two_stops():
+def test_ratchet_swaps_if_phemex_refuses_two_stops():
     b = make_bot()
     p = long_pos(b)
     b.ex.fail["stop"] = [ccxt.InvalidOrder("reduce-only qty exceeds position")]
-    b.bars = lambda tf, n: bar(101_000, 100_500)
-    b.trail()
+    b.ratchet(102_000.0, 1_500.0)
     assert p.stop == 99_000.0 and [o["trigger"] for o in b.ex.live_stops()] == [99_000.0]
 
 
-def test_trail_exits_at_market_if_price_already_through_new_stop():
-    b = make_bot(last=98_900.0)                                 # spiked to 101k and crashed in the same minute
+def test_ratchet_exits_at_market_if_price_already_through_new_stop():
+    b = make_bot(last=98_900.0)                                 # crashed in the seconds after the close
     long_pos(b)
-    b.bars = lambda tf, n: bar(101_000, 98_800, 98_900)
-    b.trail()
+    b.ratchet(102_000.0, 1_500.0)
     assert "SFP" not in b.pos and not b.ex.live_stops()
     assert b.rows[-1]["event"] == "exit" and b.rows[-1]["kind"] == "stop" and b.rows[-1]["px"] == 98_900.0
+
+
+def test_bar_close_ratchets_open_position_but_not_the_new_entry():
+    b = _entry_bot()
+    p = long_pos(b)
+    b.entry.result = me.EntryResult("buy", 0.2, filled=0.2, avg_price=100_000.0, maker_qty=0.2, ref_price=100_000.0)
+    b.on_bar_close(force="VOL:buy")                             # flat bars: close 100,000, ATR 1,000
+    assert p.stop == 98_000.0                                   # 100,000 - 2 x 1,000: not tighter, unchanged
+    assert b.pos["VOL"].stop == 100_000.0 - 2.5 * 1_000.0      # the new entry starts at entry - k x ATR
+
+
+# ---- signals: live rules ----------------------------------------------------------------------------
+
+def test_atr_is_wilder_like_tradingview():
+    df = pd.DataFrame({"high": [10.0, 12, 11, 15], "low": [9.0, 10, 9, 11], "close": [9.5, 11, 10, 14]})
+    tr = [1.0, 2.5, 2.0, 5.0]
+    a = tr[0]
+    for x in tr[1:]:
+        a += (x - a) / 14
+    assert abs(bot.wilder_atr(df).iloc[-1] - a) < 1e-9
+
+
+def test_no_long_when_close_below_ema200():
+    c = [100.0 + i for i in range(300)] + [399.0 - 4 * (i + 1) for i in range(30)]   # long rise, sharp drop
+    df = pd.DataFrame({"open": [x + 0.5 for x in c], "high": [x + 1 for x in c], "low": [x - 1 for x in c],
+                       "close": c, "volume": 1.0})
+    last = len(c) - 1
+    df.loc[last, ["open", "close", "high", "low"]] = [c[-2], c[-2] + 2, c[-2] + 3, c[-2] - 80]   # SFP bar
+    e50 = df.close.ewm(span=50, adjust=False).mean().iloc[-1]
+    e200 = df.close.ewm(span=200, adjust=False).mean().iloc[-1]
+    lo20 = df.low.rolling(20).min().shift().iloc[-1]
+    assert df.low.iloc[-1] < lo20 < df.close.iloc[-1]                                  # a valid SFP wick
+    assert e50 > e200 and df.close.iloc[-1] < e200                                      # old rule would go long
+    assert "SFP" not in bot.signals(df)
 
 
 # ---- stop watchdog ----------------------------------------------------------------------------------

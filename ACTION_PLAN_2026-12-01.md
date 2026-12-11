@@ -66,6 +66,8 @@ The maker gain ≈ (taker fee − maker fee) − 0.025% (the cost of adverse sel
 
 ### 5. SFP pull-back filter (test before using)
 
+**Tested 9 Dec 2026 on the live rules: rejected** ([FINDINGS_2026-12-09_gaps.md](FINDINGS_2026-12-09_gaps.md), section 7).
+
 In the rebuild, taking SFP signals only after a 5 bp pull-back within 5 minutes added ~+0.2% a trade in both
 2023–24 and 2025–26. That's a change to the signal, and the rebuild isn't your exact bot, so test it on the
 real "BTC 4h SFP+VOL" Pine script before trading it.

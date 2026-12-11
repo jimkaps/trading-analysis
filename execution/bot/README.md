@@ -3,9 +3,9 @@
 | File | What it is |
 |---|---|
 | `maker_entry.py` | The execution module: post-only limit 1 tick better than the signal close, market fallback after 60 s, never skips a trade. Drop-in for any ccxt Phemex bot. |
-| `sfp_vol_bot.py` | A complete SFP+VOL bot using it (rules from STRATEGIES.md, as rebuilt in `../strategies.py`). Paper mode by default. **Not the live rules:** it trails the stop from the highest high every minute, has no close-vs-EMA200 condition and uses a simple-average ATR. The live TradingView rules ratchet the stop to close − k × ATR at each 4h close; that difference takes the SFP leg from +0.38R to ~0R a trade ([FINDINGS_2026-12-09_gaps.md](../../FINDINGS_2026-12-09_gaps.md)). Use it for the order handling, not as a copy of the strategy. |
+| `sfp_vol_bot.py` | A complete SFP+VOL bot using it. Paper mode by default. Since 9 Dec 2026 it follows the **live TradingView rules** as rebuilt in `research_2026-12-09_gaps/sfp_vol_live.py`: trend needs close vs EMA200 as well as EMA50 vs EMA200, ATR is Wilder's (`ta.atr`), and the stop moves only at each 4h close, to close − k × ATR, never backwards ([FINDINGS_2026-12-09_gaps.md](../../FINDINGS_2026-12-09_gaps.md), sections 1 and 6). Before that it trailed from the highest high every minute, which makes the SFP leg ~0R a trade instead of +0.38R. |
 | `test_maker_entry.py` | 15 unit tests (fake exchange): full / partial / no fill, post-only rejection, fetch lag, fill during cancel, stale price, out-of-date read after cancel, slow market fill, "rejected" status, cancel errors, unconfirmed orders. |
-| `test_sfp_vol_bot.py` | 13 unit tests of the reference bot (fake Phemex): stop trailing and its failures, missing-stop watchdog, stop fill logging, failed time exits, zero / unconfirmed fills, timing after the 4h close. |
+| `test_sfp_vol_bot.py` | 19 unit tests of the reference bot (fake Phemex): the 4h stop ratchet (tighten only, k per half, no moves between closes) and its failures, Wilder ATR, the close-vs-EMA200 condition, missing-stop watchdog, stop fill logging, failed time exits, zero / unconfirmed fills, timing after the 4h close. |
 
 Run the tests with `python test_maker_entry.py` and `python test_sfp_vol_bot.py` (or `pytest`).
 | `../pnl_curves.py` | The backtest P&L curves (`../pnl_rebuild.png`, `../pnl_tradingview.png`). |
@@ -55,16 +55,16 @@ survive a restart. Signals from a bar that closed more than 10 minutes before th
 | Post-only rejection | Handled: re-prices once at the best bid/ask, then market. Both "cancelled" and "rejected" order statuses count. |
 | Phemex order-query lag | Handled: `fetch_order` retried for ~10 s. |
 | Stops | Stop-market, triggered on **last price** (`triggerType: ByLastPrice`) like the backtest. Phemex's default is mark price, so check this in your bot. |
-| Trailing the stop (reference bot) | The new stop is placed **before** the old one is cancelled, so a failed request never leaves the position unprotected; on a network error the old stop stays and the move is retried next minute. If Phemex refuses a second reduce-only stop, the bot swaps them instead. If price is already through the new level, it exits at market, as the backtest would. Do the same in your bot. |
+| Moving the stop (reference bot) | Only at 4h closes, to close − k × ATR if tighter (the live rule). The new stop is placed **before** the old one is cancelled, so a failed request never leaves the position unprotected; on a network error the old stop stays and the move is retried every minute until it goes through. If Phemex refuses a second reduce-only stop, the bot swaps them instead. If price is already through the new level, it exits at market, as the backtest would. Do the same in your bot. |
 | Stop watchdog (reference bot) | Every minute it checks each open position has a live stop on Phemex and re-places it if it was cancelled, rejected or never placed. Stop exits are logged at the actual fill price. |
 | Exits (reference bot) | A position is dropped from the state, and its stop cancelled, only after the exit order has gone through. A failed time exit keeps the position and its stop and is retried every minute; it no longer blocks new entries on that bar. |
 | TradingView cross-check alert | Unchanged; live fills will be ~0.03% better than the TradingView backtest assumes. |
-| Rebuilt rules vs your bot | Signals in `sfp_vol_bot.py` match the backtest code on 16,798 of 16,800 bar checks (2023–26), but the rebuild is not your production bot: 108 trades/yr vs 75 in your TradingView export, and it doesn't have "smaller in volatile markets". Prefer option A. |
+| Rebuilt rules vs your bot | Signals in `sfp_vol_bot.py` match the live-rules rebuild `sfp_vol_live.py` on 16,946 of 16,948 bar-and-leg checks (Phemex Dec 2022 – Nov 2026; the 2 misses are borderline bars where the bot's 500-bar window shifts the EMA200 slightly), and that rebuild matches 262 of 298 TradingView trades. It is still not your production bot (it may lack details such as "smaller in volatile markets"). Prefer option A. |
 
 **Before real money:** run `--live --testnet` for a few entries and check in the journal that orders show
 as post-only, fallbacks fire after 60 s, and stops appear with the right trigger and direction. With the
-reference bot, also let a stop trail once and check the log: a "Phemex refused a second stop" warning means
-Phemex won't hold two reduce-only stops, so each trail briefly swaps them (safe, but worth knowing). Phemex
+reference bot, also let a stop ratchet once at a 4h close and check the log: a "Phemex refused a second stop" warning means
+Phemex won't hold two reduce-only stops, so each move briefly swaps them (safe, but worth knowing). Phemex
 parameter names (`timeInForce: PostOnly`, `triggerPrice`/`triggerDirection`, `posSide`) were taken from ccxt
 4.5's Phemex adapter source; they couldn't be tested here against an authenticated account.
 

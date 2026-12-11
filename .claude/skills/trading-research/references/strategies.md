@@ -11,7 +11,7 @@ case the user has changed something since this was written.
 2. IBS, phone-app rule
 3. BTC 4h SFP+VOL
 4. NQ ORB E, Lucid prop mode
-5. Candidates (T3 trend sleeve, wick catcher, QQQ fade, SFP pull-back filter)
+5. Candidates (T3 trend sleeve, wick catcher, QQQ fade; SFP pull-back filter rejected)
 6. Sizing the robust edges
 7. All strategies together
 
@@ -81,8 +81,8 @@ case the user has changed something since this was written.
 - **Exits:** ATR trailing stops (2 × and 2.5 ×) and a 60-bar time exit.
 - **Exact live details (9 Dec, matched to 262 of 298 TradingView trades, `FINDINGS_2026-12-09_gaps.md`):** trend =
   EMA50 vs EMA200 **and** close vs EMA200; ATR = `ta.atr` (Wilder); the stop starts k × ATR from entry and is ratcheted
-  at each 4h close to close − k × ATR. A highest-high trail (the 4 Dec rebuild and `execution/bot/sfp_vol_bot.py`)
-  takes SFP from +0.38R to ~0R a trade.
+  at each 4h close to close − k × ATR. A highest-high trail (the 4 Dec rebuild, and `execution/bot/sfp_vol_bot.py`
+  before its 9 Dec fix) takes SFP from +0.38R to ~0R a trade.
 - **SFP leg alone:** 161 TradingView trades, +$3,665, every year 2023–26 positive. Live-rules rebuild +0.28R on
   Binance spot 2017–19, +0.30R on perp 2020–22, +0.38R on 2022–26; all 9 nearby settings positive; random entries
   in the same trend state with the same stop about as good. Keep it, as a trend-following leg.
@@ -174,9 +174,9 @@ case the user has changed something since this was written.
     becomes an order, entries within 0.1% of the signal close, stops placed within a minute and moved only at 4h
     closes. An execution test, not a profit test.
   - Suggested: separate sub-account or hedge mode at 0.5% risk; review after 6 months or 20+ trades.
-- **SFP 5 bp pull-back filter:** take SFP signals only after a 5 bp pull-back within 5
-  minutes. It added about +0.2% a trade in both periods of the rebuild. Test it on the real
-  Pine script before using it.
+- **SFP 5 bp pull-back filter: rejected on 9 Dec.** On the live SFP rules with 1-minute data it loses 0.3–2.5R a
+  year in all three periods, because the trades it skips were winners (`FINDINGS_2026-12-09_gaps.md`, section 7).
+  The +0.2% a trade came from the old rebuild only.
 
 ## 6. Sizing the robust edges (backtest 2018–26, IBS and BTC trend in one account)
 

@@ -14,8 +14,10 @@ and the doc gaps (README, skill), checked one by one. Scripts, data and outputs:
 | 3a. Minimum order size for half-size shorts | **Answered.** At $1,000, 20% of VOL shorts (38% in 2025–26) need less than 0.001 BTC and get skipped, and rounding trims the rest by about a quarter. At **$2,000 or more nothing is skipped** |
 | 3b. Forward test 1–2 months | **Open, your decision.** Pass mark written below, before the test, as the correction asks |
 | 4. Merge to main | **Closed** (8 Dec). Branch `ccr-1177ec3b-z5h09d` (Lucid automation, 1 Dec), the last one unmerged, is now merged into this work |
-| New: the reference bot uses the rebuild trailing stop | **Found and flagged.** `execution/bot/sfp_vol_bot.py` trails from the highest high, has no close-vs-EMA200 condition and uses a simple-average ATR. Those are the rebuild rules that make SFP look like 0R. Don't swap it in for the live bot without changing that |
+| New: the reference bot uses the rebuild trailing stop | **Found and flagged.** `execution/bot/sfp_vol_bot.py` trails from the highest high, has no close-vs-EMA200 condition and uses a simple-average ATR. Those are the rebuild rules that make SFP look like 0R. Don't swap it in for the live bot without changing that. **Fixed later on 9 Dec** (section 6) |
 | 80% rule "Not done" list (8 Dec) | **Closed** (later on 9 Dec, in `FINDINGS_2026-12-08_80pct_tradingview_check.md`). Python and TradingView agree trade by trade (P&L correlation 0.90–0.96 on matched days); the holiday list is exact; TradingView data was not back-adjusted; the early-close rule changes one trade a run. No edge |
+| Later on 9 Dec: reference bot to the live rules | **Done** (section 6). Close vs EMA200, Wilder ATR, stop ratcheted at 4h closes only; signals match the live-rules rebuild on 16,946 of 16,948 checks; 34 bot tests pass |
+| Later on 9 Dec: SFP 5 bp pull-back filter on the live rules | **Rejected** (section 7). Skipping unfilled signals loses 0.3–2.5R a year in all three periods; the skipped trades were winners. Only the maker-fee saving of "limit, then market" survives, which the maker-entry module already gives |
 | Docs: README, skill, handoff, correction | **Updated** (README start-here table, 4 strategies in use, skill results for 7–9 Dec, open-items list) |
 
 ## 1. The SFP leg, checked inside the repo (`sfp_vol_live.py`)
@@ -61,7 +63,7 @@ better. What makes money is the EMA trend filter plus a loose stop that ratchets
 trend-following. That agrees with the skill's earlier note that the SFP/VOL triggers matched random entries. It also
 explains why the exit rule matters so much: trailing from the highest high cuts the trend trades short.
 
-**The reference bot.** `execution/bot/sfp_vol_bot.py` follows the rebuild (highest-high trail every minute, no
+**The reference bot** (fixed later the same day: see section 6). `execution/bot/sfp_vol_bot.py` followed the rebuild (highest-high trail every minute, no
 close-vs-EMA200 condition, simple-average ATR). It was written for the maker-entry and stop-handling work, and those
 parts are fine. But it is not a copy of the live strategy. Your live bot's code isn't in the repo, so check which
 trail it uses: in the Phemex history, a live-rules stop only moves after a 4h close, by close − 2 × ATR (SFP) or
@@ -134,6 +136,59 @@ have a minimum order value per order; check the contract's trading rules before 
   `sfp_oos.py` here; `ibs_timing.py` → `ibs-trader/` (15:50 backtester); `multicoin.py` → `altcoins/`;
   `combo_size.py` → the sizing table in `FINDINGS_2026-12-06_cfd_idle_capital.md`. The Polymarket scripts aren't
   re-created (rejected, and its data hosts may be removed from the environment).
+
+## 6. Reference bot switched to the live rules (later on 9 Dec)
+
+`execution/bot/sfp_vol_bot.py` now uses the live TradingView rules from section 1. The order handling (maker entry,
+stop placed before the old one is cancelled, watchdog, retries) is unchanged.
+
+| Rule | Before | Now |
+|---|---|---|
+| Trend | EMA50 vs EMA200 only (shorts whenever not up) | EMA50 vs EMA200 **and** close vs EMA200, both sides |
+| ATR | Simple 14-bar average | Wilder (TradingView `ta.atr`) |
+| Stop | Trailed every minute from the highest high since entry | Entry −/+ k × ATR, then **at each 4h close** moved to close −/+ k × ATR if tighter; never between closes |
+| A stop move that fails | Retried at the next minute's trail | Retried every minute until it goes through (the stop to aim for is kept in the state) |
+
+**Checks.** On Phemex 4h bars Dec 2022 – Nov 2026, the bot's signals (from a 500-bar window, as live) match
+`sfp_vol_live.py` on 16,946 of 16,948 bar-and-leg checks. The 2 misses are borderline bars where the shorter window
+moves the EMA200 slightly. The bot tests went from 13 to 19 and all 34 bot tests pass (`test_sfp_vol_bot.py`,
+`test_maker_entry.py`). The new tests cover the ratchet (tighten only, k per half, short side), no moves between
+closes, retries after a failed move, Wilder ATR, and no long when the close is below the EMA200.
+This doesn't touch your live bot. It is still a reference: check your own bot's stop rule (section 1).
+
+## 7. SFP 5 bp pull-back filter on the live rules (`sfp_pullback.py`)
+
+The 30 Nov execution replay (old rebuild rules) found that taking SFP only after a 5 bp pull-back within 5 minutes
+added about +0.2% a trade. Here it is on the live SFP rules with 1-minute Binance data (`fetch_binance_1m.py`).
+- **The filter:** a post-only limit 5 bp (plus 1 tick) better than the signal close. It counts as filled once a
+  1-minute bar trades 1 tick through it. If it isn't filled within 5 minutes, the trade is skipped.
+- **Fees:** 0.01% maker on a filled limit, 0.06% taker otherwise.
+- **The base** reproduces `sfp_vol_live.py` exactly (284 trades, same R).
+
+**Verdict: don't add it.** It makes less in total in all three periods. The trades it skips are not the bad ones.
+
+| Period | Base: trades, net R/trade, R/yr | Filter (skip if not filled): trades, R/trade, R/yr | Change R/yr | Net R of skipped trades | Luck p |
+|---|---|---|---|---|---|
+| Spot 2017–19 (untouched) | 88, +0.25, 9.1 | 71, +0.30, 8.8 | **−0.3** | +0.23 | 0.60 |
+| Perp 2020–22 | 115, +0.28, 10.9 | 98, +0.26, 8.6 | **−2.2** | +1.19 | 0.99 |
+| Perp 2022–26 (rules built on) | 169, +0.33, 13.9 | 128, +0.35, 11.4 | **−2.5** | +0.42 | 0.66 |
+
+The luck p is the share of random subsets of the base trades, of the same size, that do as well as the kept trades.
+None of the three is close to 0.05.
+
+- **Skipping costs more than the better price saves.** The skipped trades were winners on average in every period.
+  In the old rebuild they were losers (−0.3 to −0.6% gross), which is where the +0.2% came from. On the live rules that
+  selection doesn't exist.
+- **Other skip settings** (0–10 bp, 1–60 minutes; 16 in all): 5 and 10 bp lose in all three periods at 1–15 minutes. At 60 minutes they gain
+  only in 2022–26. Only the 1-tick limit (0 bp) is positive in all three, at 3 of 4 windows. It skips just 3–10 trades per
+  period, and its luck p is 0.25–0.75: chance.
+- **"Limit first, then market" (never skip)** is positive in all three periods at 15 of 16 settings (+0.1 to
+  +1.0R a year). With the taker fee charged on fills as well, the main setting is −0.1, +0.2 and +0.0R a year. So the
+  gain is the maker fee saving, not a better signal. That is the maker-first entry already in
+  `execution/bot/maker_entry.py` (1 tick, 60 s, then market): +0.3, +0.3 and +0.7R a year here. At 1% risk on $10k
+  that is about $30–70 a year, in line with the 30 Nov estimate.
+- 32 skip/chase settings were run. 18 pass all three periods, but every pass is a chase setting whose gain is the
+  fee saving.
 
 ## Caveats
 
