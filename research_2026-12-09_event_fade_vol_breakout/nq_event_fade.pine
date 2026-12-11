@@ -1,0 +1,198 @@
+//@version=6
+// NQ event-bar fade v2 (frozen pick 115 + 60-min entry window + skip marginal first closes < 0.05 x range, 2026-12-09). Signal alerts only (alert() calls), no webhooks, no orders.
+// Use on a 5-minute NQ / MNQ chart (e.g. MNQ1! or NQ1!). All times are New York.
+//
+// Event bar  = the 5m bar opening at a chosen slot (08:30 / 10:00 / 14:00) whose high-low range is
+//              >= k x the average range of that same slot over the previous L trading days.
+// Entry      = first later 5m CLOSE beyond the event bar within W minutes.
+//              Fade: close above its high -> short, close below its low -> long (Follow = opposite).
+// Exits      = stop sm x event range, target tm x event range (from entry), or the slot's time exit.
+// Costs      = 1 tick slippage per fill + $0.62 per contract per side (= 2 ticks + $1.24 round trip on MNQ).
+strategy("NQ Event-Bar Fade TEST", overlay = true, process_orders_on_close = true, pyramiding = 0,
+     default_qty_type = strategy.fixed, default_qty_value = 1, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     commission_type = strategy.commission.cash_per_contract, commission_value = 0.62, slippage = 1,
+     max_bars_back = 500)
+
+// ---------------------------------------------------------------- inputs (defaults = v2; original: W 90, skip 0)
+grpE = "Event"
+use0830 = input.bool(true,  "08:30 slot",  group = grpE, inline = "s")
+use1000 = input.bool(false, "10:00 slot",  group = grpE, inline = "s")
+use1400 = input.bool(true,  "14:00 slot",  group = grpE, inline = "s")
+kMult   = input.float(3.0, "Range multiple k (event if range >= k x slot average)", minval = 1.0, step = 0.25, group = grpE)
+lookN   = input.int(10, "Slot average lookback L (days)", minval = 2, maxval = 60, group = grpE)
+
+grpT = "Trade"
+mode     = input.string("Fade", "Mode", options = ["Fade", "Follow"], group = grpT)
+winMin   = input.int(60, "Entry window W (minutes after event bar)", minval = 10, maxval = 300, step = 5, group = grpT)
+stopMult = input.float(1.0, "Stop  (x event range)", minval = 0.1, step = 0.25, group = grpT)
+tgtMult  = input.float(1.0, "Target (x event range)", minval = 0.1, step = 0.25, group = grpT)
+minExt   = input.float(0.05, "Skip event if first close is < this x range beyond the bar (0 = off)", minval = 0.0, step = 0.05, group = grpT)
+
+grpX = "Time exits (HHMM, New York)"
+ex0830 = input.int(1100, "08:30 events exit", group = grpX)
+ex1000 = input.int(1200, "10:00 events exit", group = grpX)
+ex1400 = input.int(1555, "14:00 events exit", group = grpX)
+
+grpA = "Alerts (create one alert: condition = this script, 'alert() function calls only')"
+useAlerts = input.bool(true, "Send alert messages", group = grpA)
+qtyTxt    = input.int(1, "Contracts quoted in the messages", minval = 1, group = grpA)
+
+grpD = "Backtest window"
+fromT = input.time(timestamp("2013-01-01T00:00:00"), "From", group = grpD)
+toT   = input.time(timestamp("2099-01-01T00:00:00"), "To",   group = grpD)
+
+// ---------------------------------------------------------------- helpers
+TZ = "America/New_York"
+if timeframe.period != "5"
+    runtime.error("Use a 5-minute chart: the rules are defined on 5m bars.")
+
+hhmm2min(int v) => int(v / 100) * 60 + v % 100
+hm(int m) => str.format("{0,number,00}:{1,number,00}", int(m / 60), m % 60)
+px(float v) => str.tostring(v, format.mintick)
+// every message goes to the alert and to Pine Logs (so past messages can be checked on the chart history)
+say(string m) =>
+    alert(m, alert.freq_once_per_bar_close)
+    log.info(m)
+
+mod    = hour(time, TZ) * 60 + minute(time, TZ)               // bar OPEN time, minutes after midnight NY
+dayKey = year(time, TZ) * 10000 + month(time, TZ) * 100 + dayofmonth(time, TZ)
+rng    = high - low
+inWin  = time >= fromT and time < toT
+
+slotAvg(array<float> a, int n) =>
+    float out = na
+    int sz = a.size()
+    if sz >= n
+        float s = 0.0
+        for i = sz - n to sz - 1
+            s += a.get(i)
+        out := s / n
+    out
+
+// per-slot range history and pending-event state
+var array<float> h0830 = array.new<float>()
+var array<float> h1000 = array.new<float>()
+var array<float> h1400 = array.new<float>()
+
+type Pending
+    bool  on   = false
+    float hi   = na
+    float lo   = na
+    float rg   = na
+    int   slot = na
+    int   ex   = na
+    int   day  = na
+    int   bar  = na
+    float avg  = na
+
+var Pending p0830 = Pending.new()
+var Pending p1000 = Pending.new()
+var Pending p1400 = Pending.new()
+
+var int tradeExit = na
+var int tradeDay  = na
+bool evNow = false
+
+// update one slot: record range, flag an event if it qualifies
+checkSlot(array<float> hist, Pending pend, int slotMin, int exMin, bool enabled) =>
+    bool fired = false
+    if mod == slotMin
+        float avg = slotAvg(hist, lookN)
+        if enabled and inWin and not na(avg) and rng >= kMult * avg
+            pend.on   := true
+            pend.hi   := high
+            pend.lo   := low
+            pend.rg   := rng
+            pend.slot := slotMin
+            pend.ex   := exMin
+            pend.day  := dayKey
+            pend.bar  := bar_index
+            pend.avg  := avg
+            fired     := true
+        hist.push(rng)
+        if hist.size() > 60
+            hist.shift()
+    fired
+
+e1 = checkSlot(h0830, p0830, 510, hhmm2min(ex0830), use0830)
+e2 = checkSlot(h1000, p1000, 600, hhmm2min(ex1000), use1000)
+e3 = checkSlot(h1400, p1400, 840, hhmm2min(ex1400), use1400)
+evNow := e1 or e2 or e3
+
+eventMsg(Pending p) =>
+    int lastBar = math.min(p.slot + winMin - 5, p.ex - 10)
+    str.format("EVENT {0} NQ bar: range {1} pts (>= {2}x the {3}-day avg {4}). Until the {5} bar closes: 5m close ABOVE {6} -> {7}, close BELOW {8} -> {9}.",
+         hm(p.slot), str.tostring(p.rg, "#.##"), str.tostring(kMult), lookN, str.tostring(p.avg, "#.##"), hm(lastBar),
+         px(p.hi), mode == "Fade" ? "SHORT" : "LONG", px(p.lo), mode == "Fade" ? "LONG" : "SHORT")
+if useAlerts and e1
+    say(eventMsg(p0830))
+if useAlerts and e2
+    say(eventMsg(p1000))
+if useAlerts and e3
+    say(eventMsg(p1400))
+
+// ---------------------------------------------------------------- time exit
+if strategy.position_size != 0 and (mod >= tradeExit - 5 or dayKey != tradeDay)
+    strategy.close_all(comment = "time")
+    if useAlerts
+        say(str.format("TIME EXIT {0} ET: close the event-fade MNQ trade now if it is still open, and cancel its stop and target.", hm(tradeExit)))
+
+// stop / target hit (your bracket should have done this already)
+if useAlerts and strategy.closedtrades > strategy.closedtrades[1]
+    int ci = strategy.closedtrades - 1
+    if strategy.closedtrades.exit_comment(ci) != "time"
+        float pl = (strategy.closedtrades.exit_price(ci) - strategy.closedtrades.entry_price(ci)) * (strategy.closedtrades.size(ci) > 0 ? 1 : -1)
+        say(str.format("CLOSED: event-fade trade hit its {0} near {1} ({2} pts). Check your bracket closed it.", pl > 0 ? "TARGET" : "STOP", px(strategy.closedtrades.exit_price(ci)), str.tostring(pl, "#.##")))
+
+// ---------------------------------------------------------------- entries
+int lastExitBar = strategy.closedtrades > 0 ? strategy.closedtrades.exit_bar_index(strategy.closedtrades - 1) : -1
+bool canEnter = strategy.position_size == 0 and bar_index > lastExitBar
+
+// expire / try one pending event; returns its time-exit minute if it entered, else na
+tryPending(Pending pend, bool allowed) =>
+    int entered = na
+    if pend.on
+        if dayKey != pend.day or mod > pend.slot + winMin - 5 or mod >= pend.ex - 5
+            pend.on := false
+            if useAlerts
+                say(str.format("NO TRADE: {0} event, no close beyond the bar{1}. Done for this event.", hm(pend.slot), allowed ? "" : " (skipped: another event-fade trade was open)"))
+        else if bar_index > pend.bar and allowed
+            int dir = close > pend.hi ? -1 : close < pend.lo ? 1 : 0
+            float extPts = dir == -1 ? close - pend.hi : dir == 1 ? pend.lo - close : na
+            if dir != 0 and extPts < minExt * pend.rg
+                pend.on := false
+                if useAlerts
+                    say(str.format("NO TRADE: {0} event, first close only {1} pts beyond the bar (needs {2}). Done for this event.", hm(pend.slot), str.tostring(extPts, "#.##"), str.tostring(minExt * pend.rg, "#.##")))
+            else if dir != 0
+                if mode == "Follow"
+                    dir := -dir
+                float stopPx = close - dir * stopMult * pend.rg
+                float tgtPx  = close + dir * tgtMult  * pend.rg
+                string id = dir == 1 ? "Long" : "Short"
+                strategy.entry(id, dir == 1 ? strategy.long : strategy.short, comment = "r" + str.tostring(stopMult * pend.rg, "#.##"))
+                strategy.exit("X" + id, from_entry = id, stop = stopPx, limit = tgtPx)
+                pend.on := false
+                entered := pend.ex
+                if useAlerts
+                    say(str.format("{0} {1} MNQ now (about {2}) | {3} event | STOP {4} pts (~{5}) | TARGET {6} pts (~{7}) | time exit {8} ET",
+                         dir == 1 ? "LONG" : "SHORT", qtyTxt, px(close), hm(pend.slot), str.tostring(stopMult * pend.rg, "#.##"), px(stopPx),
+                         str.tostring(tgtMult * pend.rg, "#.##"), px(tgtPx), hm(pend.ex)))
+    entered
+
+// earliest slot first; one position at a time
+int x1 = tryPending(p0830, canEnter)
+int x2 = tryPending(p1000, canEnter and na(x1))
+int x3 = tryPending(p1400, canEnter and na(x1) and na(x2))
+int newExit = na(x1) ? (na(x2) ? x3 : x2) : x1
+if not na(newExit)
+    tradeExit := newExit
+    tradeDay  := dayKey
+
+// ---------------------------------------------------------------- visuals
+bgcolor(evNow ? color.new(color.orange, 80) : na, title = "Event bar")
+plot(p0830.on ? p0830.hi : na, "08:30 event high", color.new(color.red, 0),   style = plot.style_linebr)
+plot(p0830.on ? p0830.lo : na, "08:30 event low",  color.new(color.green, 0), style = plot.style_linebr)
+plot(p1000.on ? p1000.hi : na, "10:00 event high", color.new(color.red, 30),   style = plot.style_linebr)
+plot(p1000.on ? p1000.lo : na, "10:00 event low",  color.new(color.green, 30), style = plot.style_linebr)
+plot(p1400.on ? p1400.hi : na, "14:00 event high", color.new(color.red, 60),   style = plot.style_linebr)
+plot(p1400.on ? p1400.lo : na, "14:00 event low",  color.new(color.green, 60), style = plot.style_linebr)

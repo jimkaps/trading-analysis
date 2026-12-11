@@ -84,7 +84,36 @@ robust edges (IBS and BTC trend) in steps, and the T3 trend sleeve. No short-ter
 | Findings files in the table above | One per study; each has its scripts and caveats |
 | [ibs-trader/](ibs-trader/README.md) | IBS bot for Trading 212 and the 15:50 decision-time backtester |
 | [execution/](execution/README.md) | BTC execution research and the maker-entry module / reference bot (`execution/bot/`; its trailing stop is not the live rule) |
-| Research folders | `adaptive/`, `altcoins/`, `market_profile/`, `research_2026-12_orderflow_bb4h/`, `research_2026-12_cfd_capital/`, `research_2026-12-09_gaps/`, `research_2026-12-09_new_ideas/` |
+| [FINDINGS_2026-12-09_train_test_split.md](FINDINGS_2026-12-09_train_test_split.md) | Every strategy re-tested on one split: train 2018–22, unseen 2023–26 (`split_2018_2023/`) |
+| [FINDINGS_2026-12-09_methods.md](FINDINGS_2026-12-09_methods.md) | Fibs, levels, pivots, VWAP, 80% rule, EMA/SMA, indicators, daily patterns on that split (~5,500 versions) |
+| [FINDINGS_2026-12-09_combinations.md](FINDINGS_2026-12-09_combinations.md) | Indicator pairs, votes, confluence filters and blends on that split (~16,000) |
+| [FINDINGS_2026-12-09_grid_search.md](FINDINGS_2026-12-09_grid_search.md) | Grid search of every method's parameters and filter combinations (~72,000 settings) |
+| [FINDINGS_2026-12-09_prop.md](FINDINGS_2026-12-09_prop.md) | Prop firm only, re-buying blown accounts: Lucid Flex vs MyFundedFutures, non-ORB strategies, NQ volatility breakout |
+| [FINDINGS_2026-12-09_event_fade_vol_breakout.md](FINDINGS_2026-12-09_event_fade_vol_breakout.md) | NQ event-bar fade and volatility breakout: TradingView builds, 18k-variant grid, Lucid vs own money (`research_2026-12-09_event_fade_vol_breakout/`) |
+| Research folders | `adaptive/`, `altcoins/`, `market_profile/`, `research_2026-12_orderflow_bb4h/`, `research_2026-12_cfd_capital/`, `research_2026-12-09_gaps/`, `research_2026-12-09_new_ideas/`, `split_2018_2023/`, `research_2026-12-09_event_fade_vol_breakout/` |
+
+## Train / unseen split, grid search and prop studies (9 Dec 2026)
+
+12. **Train 2018–22 / unseen 2023–26 re-test of everything** (9 Dec 2026): BTC VOL +0.61R → +0.60R a trade and BB-B +0.97R → +0.86R,
+   both beating random entries; IBS app rule +0.38% → +0.38% a trade (£212 → £148/yr at £2k); ORB E $3.3k → $9.6k/yr on 1 MNQ but
+   ranked only 37th of 630 ORB settings in 2018–22, and the training-best ORB lost in 2023–26; T3 Sharpe 0.80 → 0.98.
+13. **Fibs, levels, VWAP, 80% rule, EMA/SMA/indicators, daily patterns** (9 Dec 2026, ~5,500 versions): 364 indicator picks beat
+   luck on unseen data 19 times (≈ chance); fib levels no better than their neighbours; VWAP and the 80% rule no better than shifted/fake
+   lines; in-sample stars (BTC NR7 t 3.4, NQ VWAP-at-noon t 2.2) collapsed. Only BTC above-EMA trend rules held.
+14. **Combinations of all of the above** (9 Dec 2026, ~16,000): no new edge. BTC trend votes/blends hold (Sharpe ~1.0 unseen, DD −25%
+   vs −65% buy & hold) = the existing BTC bet; ORB E on high-volatility days only kept most of E's profit with half the trades (paper-track; *dropped after item 15*).
+15. **Grid search of all parameters and combinations** (9 Dec 2026, ~72,000 settings): the training-best setting ranked 57th percentile
+   unseen (plateau picks the same); 0 of 24 pooled indicator grids beat the best found on time-shifted data; NQ/ES long-only indicator
+   settings beat buy & hold unseen 4–5% of the time; only BTC above-long-MA trend rules held. ORB E high-vol filter fails under other
+   definitions (drop it); IBS: no filter beats the app rule; VWAP band-fade stop bug fixed (verdict unchanged).
+16. **Prop firm only, re-buying blown accounts** (9 Dec 2026): ORB E 2 MNQ nets $3.1k → $5.5k/yr and ES ORB E 4 MES $4.4k → $8.3k/yr
+   (all monthly starts positive, beats random direction 92–100%); going bigger or combining NQ+ES at size blows too many accounts;
+   at $88 resets random trading is +$0.3–1.8k/yr, at $250 it is −$2.5k while E stays positive. MyFundedFutures: Builder 50K
+   profits in both periods (a little below Lucid Flex), Rapid only in 2023–26, Pro loses in training (avoid).
+   Non-ORB intraday candidates (noise-band momentum, ES pivot R1, NQ week-high breakout) lose or break even at both firms
+   in 2023–26: they earn too slowly for the $2,000 drawdown, and new stops/targets don't rescue them. A new NQ intraday volatility
+   breakout (open ± 0.3 × prior RTH range, stop 0.15 ADR) passed: $4.6k → $3.3k/yr at Lucid 3 MNQ, beat random 20/20 unseen;
+   lumpy (2022/2026 carry it) and opposite to E on 49% of days → paper-track at a different firm from E.
 
 ## TradingView scripts
 
@@ -94,6 +123,7 @@ robust edges (IBS and BTC trend) in steps, and the T3 trend sleeve. No short-ter
 | `nq_orb_prop.pine` | **Live** (strategy 4): E in Lucid prop mode; optional TradersPost automation, tested by `test_nq_orb_prop_json.py` |
 | `btc_bbb_vol.pine` | **Candidate**: BB-B + VOL, half-size shorts; not yet run in TradingView |
 | `btc_bb_breakout.pine` | Reference: BTC 60-min Bollinger breakout |
+| `nq_vol_breakout.pine` | **Paper-track**: NQ intraday volatility breakout (band 0.3, stop 0.15 ADR, last entry 10:30); no alerts |
 | `mp80_rule_strategy.pine` | Rejected (80% rule); kept for reference |
 | `ibs_long_strategy.pine`, `nq_bb_ema_strategy.pine`, `tv_fixed/` | Retired / reference (see `tv_fixed/README.md`) |
 

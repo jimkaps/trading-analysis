@@ -1,0 +1,90 @@
+
+=== Correlation of daily / weekly / monthly $ P&L, 2013-2018 ===
+  daily    ORB15 +0.03  MethodE -0.04  IBSboth +0.01
+  weekly   ORB15 +0.01  MethodE -0.06  IBSboth +0.28
+  monthly  ORB15 +0.22  MethodE +0.05  IBSboth +0.30
+  days both trade with ORB15   :   49 of 123 event-fade days; corr on those days +0.20
+  days both trade with MethodE :  118 of 123 event-fade days; corr on those days -0.14
+  days both trade with IBSboth :   33 of 123 event-fade days; corr on those days +0.05
+
+=== Correlation of daily / weekly / monthly $ P&L, 2019-Nov 2026 ===
+  daily    ORB15 -0.03  MethodE +0.00  IBSboth -0.08
+  weekly   ORB15 -0.01  MethodE +0.06  IBSboth -0.09
+  monthly  ORB15 -0.10  MethodE +0.12  IBSboth +0.03
+  days both trade with ORB15   :  101 of 190 event-fade days; corr on those days -0.07
+  days both trade with MethodE :  190 of 190 event-fade days; corr on those days -0.01
+  days both trade with IBSboth :   66 of 190 event-fade days; corr on those days -0.29
+
+=== Correlation of daily / weekly / monthly $ P&L, 2022-Nov 2026 ===
+  daily    ORB15 -0.02  MethodE -0.01  IBSboth -0.10
+  weekly   ORB15 -0.01  MethodE +0.02  IBSboth -0.11
+  monthly  ORB15 -0.15  MethodE +0.10  IBSboth -0.00
+  days both trade with ORB15   :   63 of 128 event-fade days; corr on those days -0.03
+  days both trade with MethodE :  128 of 128 event-fade days; corr on those days -0.05
+  days both trade with IBSboth :   47 of 128 event-fade days; corr on those days -0.31
+
+=== Event fade on IBS-both held days vs other days ===
+  2013-18: on IBS days n 33 $-329 | other days n 90 $-96
+  2019+: on IBS days n 66 $+3,036 | other days n 124 $+5,046
+
+=== Same-day overlap (2019+) ===
+  ORB15: same day 107, open at the same time 52, of which opposite side 35
+  Method E (holds to 15:55): same day 198, opposite side 98 (all overlap in time)
+  IBS-both (long overnight): event-fade trades on held days 67, of which short (nets against the long) 41
+
+=== P&L, 1 MNQ each ===
+-- 2013-2018
+  EventFade                    $    -425  maxDD $   805  Sharpe -0.35  pos months 40%  worst month $-239
+  ORB15                        $  -3,481  maxDD $ 3,481  Sharpe -0.89  pos months 33%  worst month $-1,179
+  MethodE                      $    -941  maxDD $ 4,257  Sharpe -0.11  pos months 43%  worst month $-802
+  IBSboth                      $   4,855  maxDD $ 1,147  Sharpe 0.76  pos months 60%  worst month $-473
+  Event+IBSbo                  $   4,430  maxDD $ 1,433  Sharpe 0.68  pos months 64%  worst month $-476
+  Event+ORB15                  $  -3,905  maxDD $ 3,905  Sharpe -0.95  pos months 32%  worst month $-1,418
+  Event+Metho                  $  -1,365  maxDD $ 4,648  Sharpe -0.16  pos months 39%  worst month $-830
+  ORB15+Metho+IBSbo            $     433  maxDD $ 5,163  Sharpe 0.04  pos months 54%  worst month $-1,205
+  Event+ORB15+Metho+IBSbo      $       9  maxDD $ 5,200  Sharpe 0.00  pos months 51%  worst month $-1,179
+-- 2019-Nov 2026
+  EventFade                    $   8,081  maxDD $ 1,054  Sharpe 1.06  pos months 54%  worst month $-699
+  ORB15                        $  19,227  maxDD $ 5,514  Sharpe 0.92  pos months 65%  worst month $-2,474
+  MethodE                      $  56,060  maxDD $ 7,164  Sharpe 1.15  pos months 61%  worst month $-4,227
+  IBSboth                      $  45,373  maxDD $ 4,724  Sharpe 1.26  pos months 64%  worst month $-3,339
+  Event+IBSbo                  $  53,455  maxDD $ 4,303  Sharpe 1.48  pos months 72%  worst month $-3,162
+  Event+ORB15                  $  27,308  maxDD $ 4,781  Sharpe 1.23  pos months 69%  worst month $-2,262
+  Event+Metho                  $  64,142  maxDD $ 7,388  Sharpe 1.30  pos months 64%  worst month $-4,227
+  ORB15+Metho+IBSbo            $ 120,661  maxDD $ 7,635  Sharpe 1.85  pos months 71%  worst month $-3,098
+  Event+ORB15+Metho+IBSbo      $ 128,742  maxDD $ 8,023  Sharpe 1.98  pos months 72%  worst month $-3,159
+
+=== Event fade by year (1 MNQ, Python/CFD) ===
+  2013: $-71 (18)  2014: $+83 (22)  2015: $+209 (19)  2016: $-271 (19)  2017: $-108 (24)  2018: $-266 (21)  2019: $-107 (20)  2020: $+177 (13)  2021: $+1113 (29)  2022: $+1651 (31)  2023: $+1224 (29)  2024: $+1283 (33)  2025: $+2376 (22)  2026: $+365 (13)
+
+=== Prop eval sim: $50k, target $3,000, EOD trailing drawdown $2,000 (locks at start), starts every trading day ===
+    sessions = trading days, incl. days with no trade; "open" = neither passed nor busted in 120 sessions
+  EventFade                  1 MNQ: pass   0%  bust   0%  open 100%  median sessions to pass nan
+  EventFade                  2 MNQ: pass   5%  bust   5%  open  90%  median sessions to pass 88
+  EventFade                  3 MNQ: pass  21%  bust  13%  open  66%  median sessions to pass 82
+  EventFade                  4 MNQ: pass  37%  bust  20%  open  44%  median sessions to pass 64
+  EventFade                  6 MNQ: pass  45%  bust  31%  open  25%  median sessions to pass 39
+  EventFade+ORB15+MethodE    1 MNQ: pass  55%  bust  38%  open   6%  median sessions to pass 43
+  EventFade+ORB15+MethodE    2 MNQ: pass  38%  bust  61%  open   1%  median sessions to pass 12
+  EventFade+ORB15+MethodE    3 MNQ: pass  39%  bust  61%  open   0%  median sessions to pass 7
+  EventFade+ORB15+MethodE    4 MNQ: pass  40%  bust  60%  open   0%  median sessions to pass 5
+  EventFade+ORB15+MethodE    6 MNQ: pass  37%  bust  63%  open   0%  median sessions to pass 3
+  ORB15+MethodE (no fade)    1 MNQ: pass  50%  bust  44%  open   6%  median sessions to pass 43
+  ORB15+MethodE (no fade)    2 MNQ: pass  34%  bust  65%  open   1%  median sessions to pass 12
+  ORB15+MethodE (no fade)    3 MNQ: pass  36%  bust  64%  open   0%  median sessions to pass 7
+  ORB15+MethodE (no fade)    4 MNQ: pass  37%  bust  63%  open   0%  median sessions to pass 5
+  ORB15+MethodE (no fade)    6 MNQ: pass  36%  bust  64%  open   0%  median sessions to pass 3
+
+=== Funded phase: same $2,000 EOD trailing drawdown, no target; equity after 6 / 12 months (126 / 252 sessions) ===
+  EventFade                  1 MNQ,  6 mo: bust   0%  median end $+510  P25 $+80  P75 $+875
+  EventFade                  1 MNQ, 12 mo: bust   0%  median end $+1,149  P25 $+556  P75 $+1,588
+  EventFade                  2 MNQ,  6 mo: bust   5%  median end $+901  P25 $+81  P75 $+1,743
+  EventFade                  2 MNQ, 12 mo: bust   6%  median end $+2,220  P25 $+436  P75 $+3,176
+  EventFade                  3 MNQ,  6 mo: bust  12%  median end $+1,031  P25 $-28  P75 $+2,508
+  EventFade                  3 MNQ, 12 mo: bust  14%  median end $+3,025  P25 $+243  P75 $+4,548
+  EventFade+ORB15+MethodE    1 MNQ,  6 mo: bust  44%  median end $+1,538  P25 $-1,167  P75 $+6,143
+  EventFade+ORB15+MethodE    1 MNQ, 12 mo: bust  55%  median end $-91  P25 $-1,213  P75 $+10,564
+  EventFade+ORB15+MethodE    2 MNQ,  6 mo: bust  72%  median end $-692  P25 $-1,741  P75 $+6,806
+  EventFade+ORB15+MethodE    2 MNQ, 12 mo: bust  76%  median end $-781  P25 $-1,794  P75 $-13
+  EventFade+ORB15+MethodE    3 MNQ,  6 mo: bust  78%  median end $-928  P25 $-2,029  P75 $-49
+  EventFade+ORB15+MethodE    3 MNQ, 12 mo: bust  82%  median end $-959  P25 $-2,033  P75 $-111

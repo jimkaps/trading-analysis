@@ -1,0 +1,77 @@
+== Yearly P&L, $ (VB and ORB E at 1 MNQ; IBS at GBP 2,000 a trade ~ $2,500) ==
+      VB (tg 1 ADR)  VB (no target)  ORB E  IBS  VB + ORB E + IBS  ORB E + IBS
+2018           1361            1852   1617   61              3040         1679
+2019            458             473  -1773  233             -1083        -1540
+2020          -1281           -1322   4459  351              3529         4810
+2021           2856            2666    610   38              3504          648
+2022           8202            8616  11503  640             20345        12143
+2023           -838            -434   5259   23              4444         5283
+2024            478             501   4371  135              4985         4506
+2025           2657            2757  10460  454             13571        10914
+2026           7431            9508  17557  117             25104        17673
+
+== Summary per period ==
+-- 2018-22 --
+   VB (tg 1 ADR)      $  2,310/yr  worst DD $  -2,434  Sharpe 1.07  months positive  65%  worst month $  -967  best month $ 2,291
+   VB (no target)     $  2,447/yr  worst DD $  -2,528  Sharpe 1.08  months positive  67%  worst month $  -967  best month $ 2,287
+   ORB E              $  3,271/yr  worst DD $  -6,153  Sharpe 0.70  months positive  55%  worst month $-2,917  best month $ 5,052
+   IBS                $    264/yr  worst DD $    -232  Sharpe 1.08  months positive  63%  worst month $  -139  best month $   259
+   VB + ORB E + IBS   $  5,845/yr  worst DD $  -5,135  Sharpe 1.12  months positive  58%  worst month $-1,889  best month $ 6,059
+   ORB E + IBS        $  3,534/yr  worst DD $  -6,279  Sharpe 0.75  months positive  55%  worst month $-2,887  best month $ 5,159
+-- 2023-26 --
+   VB (tg 1 ADR)      $  2,504/yr  worst DD $  -3,186  Sharpe 0.84  months positive  57%  worst month $-1,531  best month $ 2,387
+   VB (no target)     $  3,175/yr  worst DD $  -2,768  Sharpe 0.93  months positive  53%  worst month $-1,531  best month $ 3,783
+   ORB E              $  9,691/yr  worst DD $  -7,228  Sharpe 1.36  months positive  64%  worst month $-4,267  best month $ 5,433
+   IBS                $    188/yr  worst DD $    -133  Sharpe 0.90  months positive  47%  worst month $   -64  best month $   201
+   VB + ORB E + IBS   $ 12,383/yr  worst DD $  -7,109  Sharpe 1.56  months positive  62%  worst month $-3,976  best month $ 6,111
+   ORB E + IBS        $  9,879/yr  worst DD $  -7,232  Sharpe 1.38  months positive  64%  worst month $-4,271  best month $ 5,634
+-- 2018-26 all --
+   VB (tg 1 ADR)      $  2,395/yr  worst DD $  -3,186  Sharpe 0.94  months positive  62%  worst month $-1,531  best month $ 2,387
+   VB (no target)     $  2,765/yr  worst DD $  -2,768  Sharpe 0.97  months positive  61%  worst month $-1,531  best month $ 3,783
+   ORB E              $  6,072/yr  worst DD $  -7,228  Sharpe 1.03  months positive  59%  worst month $-4,267  best month $ 5,433
+   IBS                $    230/yr  worst DD $    -232  Sharpe 1.00  months positive  56%  worst month $  -139  best month $   259
+   VB + ORB E + IBS   $  8,697/yr  worst DD $  -7,109  Sharpe 1.33  months positive  60%  worst month $-3,976  best month $ 6,111
+   ORB E + IBS        $  6,302/yr  worst DD $  -7,232  Sharpe 1.07  months positive  59%  worst month $-4,271  best month $ 5,634
+
+== Correlation 2018-22: daily ==
+                VB (tg 1 ADR)  VB (no target)  ORB E   IBS
+VB (tg 1 ADR)            1.00            0.96   0.02  0.05
+VB (no target)           0.96            1.00   0.04  0.05
+ORB E                    0.02            0.04   1.00  0.04
+IBS                      0.05            0.05   0.04  1.00
+== Correlation 2018-22: monthly ==
+                VB (tg 1 ADR)  VB (no target)  ORB E   IBS
+VB (tg 1 ADR)            1.00            0.94  -0.05  0.02
+VB (no target)           0.94            1.00  -0.08 -0.07
+ORB E                   -0.05           -0.08   1.00  0.17
+IBS                      0.02           -0.07   0.17  1.00
+
+== Correlation 2023-26: daily ==
+                VB (tg 1 ADR)  VB (no target)  ORB E   IBS
+VB (tg 1 ADR)            1.00            0.93   0.06 -0.05
+VB (no target)           0.93            1.00   0.06 -0.04
+ORB E                    0.06            0.06   1.00  0.17
+IBS                     -0.05           -0.04   0.17  1.00
+== Correlation 2023-26: monthly ==
+                VB (tg 1 ADR)  VB (no target)  ORB E   IBS
+VB (tg 1 ADR)            1.00            0.95   0.22 -0.13
+VB (no target)           0.95            1.00   0.24 -0.10
+ORB E                    0.22            0.24   1.00  0.38
+IBS                     -0.13           -0.10   0.38  1.00
+
+== Correlation 2018-26: daily ==
+                VB (tg 1 ADR)  VB (no target)  ORB E   IBS
+VB (tg 1 ADR)            1.00            0.94   0.04  0.01
+VB (no target)           0.94            1.00   0.05  0.00
+ORB E                    0.04            0.05   1.00  0.10
+IBS                      0.01            0.00   0.10  1.00
+== Correlation 2018-26: monthly ==
+                VB (tg 1 ADR)  VB (no target)  ORB E   IBS
+VB (tg 1 ADR)            1.00            0.95   0.13 -0.06
+VB (no target)           0.95            1.00   0.13 -0.08
+ORB E                    0.13            0.13   1.00  0.25
+IBS                     -0.06           -0.08   0.25  1.00
+
+Same-day direction vs ORB E: both trade on 2124 days, opposite on 49%
+On ORB E's worst 5% of days VB averaged $152 (all days $9)
+On IBS exit days VB averaged $10; IBS's worst 5% of days VB $45

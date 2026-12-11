@@ -171,6 +171,21 @@ Backtest: +3.7%/yr on SPY 2002–26 (CFD costs, DD −11%); with IBS £301 vs £
 The 9 Dec study ([FINDINGS_2026-12-09_new_ideas.md](FINDINGS_2026-12-09_new_ideas.md)) closed it as "IBS already captures
 most of it"; paper only, if at all.
 
+**NQ intraday volatility breakout** (`nq_vol_breakout.pine`, TradingView "NQ Volatility Breakout";
+[FINDINGS_2026-12-09_prop.md](FINDINGS_2026-12-09_prop.md)):
+- **Rules:** at 09:30 New York, a buy stop at open + 0.3 × yesterday's session range and a sell stop at open − 0.3 × it.
+  The first fill is the day's only trade. Stop 0.15 × the 14-session average range; target 1 × that average
+  (none for MFFU Builder); flat at 15:55.
+- **Narrow-day filter (own money):** trade only if yesterday's range was below its 20-session average. That gives
+  about 11 trades a month instead of 19.
+- **Backtest, 3 MNQ own money, 2018–Nov 2026:** $58.1k with the filter vs $64.0k without. The worst fall was
+  −$6.4k vs −$9.6k, and the longest flat spell 359 days vs 634. It held on unseen 2023–26 data.
+- **Prop:** turn the filter off and run it at a different firm from ORB E (it trades the opposite way on half the
+  days). Lucid Flex 50K ≈ $23k and MFFU Builder ≈ $14k over 2018–26 at 3 MNQ, with dry spells of up to ~2 years.
+- **Status:** paper-track first. Checked in TradingView (v3, last entry 10:30): Jan 2024 – Nov 2026, 562 trades +$11,732
+  vs Python 556 trades +$11,758. It loses in 2013–17, so the edge is a post-2018 regime
+  ([FINDINGS_2026-12-09_event_fade_vol_breakout.md](FINDINGS_2026-12-09_event_fade_vol_breakout.md)). No alerts on it.
+
 ## All three together
 
 Backtest, Jun 2013 – Nov 2026 (ORB and IBS at 1 MNQ, SFP+VOL on $10k from Dec 2022): **+$97.0k, max drawdown

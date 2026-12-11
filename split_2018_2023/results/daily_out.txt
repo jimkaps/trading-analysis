@@ -1,0 +1,43 @@
+== A. Trend sleeves (ISA costs) ==
+Buy & hold QQQ                                       TRAIN cagr   12.1% sharpe  0.57 DD  -35.1% in-mkt 100% | TEST cagr   26.3% sharpe  1.21 DD  -22.8% in-mkt 100%
+60/40 SPY/TLT (daily rebalanced, no costs)           TRAIN cagr    5.5% sharpe  0.48 DD  -27.2% in-mkt 100% | TEST cagr   10.9% sharpe  0.98 DD  -12.7% in-mkt 100%
+T3: 1/3 QQQ/TLT/GLD while 12m return > 0             TRAIN cagr    7.3% sharpe  0.80 DD  -12.3% in-mkt  88% | TEST cagr   10.5% sharpe  0.98 DD  -11.4% in-mkt  96%
+T1: QQQ above 10-month average                       TRAIN cagr   12.4% sharpe  0.68 DD  -28.6% in-mkt  72% | TEST cagr   15.3% sharpe  0.86 DD  -19.9% in-mkt  91%
+T2: dual momentum QQQ/EFA else TLT                   TRAIN cagr   10.5% sharpe  0.53 DD  -37.6% in-mkt 100% | TEST cagr   20.4% sharpe  1.03 DD  -22.8% in-mkt 100%
+   T3 variant: 6-month lookback                      TRAIN cagr    7.4% sharpe  0.85 DD  -12.3% in-mkt  87% | TEST cagr    8.8% sharpe  0.90 DD  -15.1% in-mkt  99%
+   T3 variant: 9-month lookback                      TRAIN cagr    6.8% sharpe  0.76 DD  -12.4% in-mkt  92% | TEST cagr   12.0% sharpe  1.17 DD   -9.6% in-mkt  96%
+   T3 variant: 12-month lookback                     TRAIN cagr    7.3% sharpe  0.80 DD  -12.3% in-mkt  88% | TEST cagr   10.5% sharpe  0.98 DD  -11.4% in-mkt  96%
+== B. IBS app rule at the 16:00 close (overstates vs 15:50 by ~25 %), CFD costs ==
+IBS app rule @16:00 QQQ                      [%/trade] TRAIN n=145 avg=0.478 t=2.68 yr=13.87 dd=-8.17 yrs+=5/5 | TEST n=103 avg=0.348 t=1.95 yr=9.12 dd=-8.20 yrs+=4/4
+IBS app rule @16:00 SPY                      [%/trade] TRAIN n=141 avg=0.399 t=2.35 yr=11.25 dd=-14.97 yrs+=4/5 | TEST n=106 avg=0.283 t=1.92 yr=7.64 dd=-6.90 yrs+=4/4
+IBS app rule @16:00 IWM                      [%/trade] TRAIN n=146 avg=0.199 t=1.10 yr=5.80 dd=-12.84 yrs+=4/5 | TEST n=130 avg=0.339 t=2.63 yr=11.22 dd=-6.87 yrs+=4/4
+IBS app rule @16:00 DIA                      [%/trade] TRAIN n=146 avg=0.292 t=1.87 yr=8.53 dd=-9.69 yrs+=4/5 | TEST n=118 avg=0.121 t=0.98 yr=3.64 dd=-6.81 yrs+=4/4
+== C. Ideas the repo rejected (CFD-style costs 0.02 % a round trip, financing 6.5 %/yr while long) ==
+Turn of month (last day -> day 3), QQQ               TRAIN cagr    3.4% sharpe  0.38 DD  -11.6% in-mkt  19% | TEST cagr    2.9% sharpe  0.41 DD  -12.0% in-mkt  19%
+Halloween (hold Nov-Apr), QQQ                        TRAIN cagr    1.1% sharpe  0.16 DD  -28.9% in-mkt  50% | TEST cagr    6.6% sharpe  0.47 DD  -24.4% in-mkt  49%
+Weekday: Tue close->Wed close, QQQ                   TRAIN cagr    4.1% sharpe  0.42 DD  -12.3% in-mkt  41% | TEST cagr    4.0% sharpe  0.43 DD  -12.5% in-mkt  41%
+Weekday: Wed close->Thu close, QQQ                   TRAIN cagr   -3.5% sharpe -0.23 DD  -24.9% in-mkt  41% | TEST cagr   -2.7% sharpe -0.21 DD  -28.7% in-mkt  41%
+VIX/VIX3M < 0.95 -> hold QQQ                         TRAIN cagr    0.4% sharpe  0.11 DD  -38.2% in-mkt  79% | TEST cagr    9.2% sharpe  0.62 DD  -27.6% in-mkt  86%
+QQQ above 200-day average                            TRAIN cagr    6.7% sharpe  0.46 DD  -22.2% in-mkt  74% | TEST cagr   12.5% sharpe  0.76 DD  -16.9% in-mkt  91%
+Always long QQQ (CFD financing)                      TRAIN cagr    5.0% sharpe  0.32 DD  -39.5% in-mkt 100% | TEST cagr   18.3% sharpe  0.90 DD  -24.0% in-mkt 100%
+FOMC pre-drift (NQ 14:00 d-1 -> 13:55 d)     [%/trade] TRAIN n=39 avg=0.507 t=3.14 yr=3.95 dd=-1.88 yrs+=5/5 | TEST n=27 avg=0.202 t=1.16 yr=1.38 dd=-2.45 yrs+=3/4
+Pairs QQQ/SPY |z|>2 -> |z|<0.5 or 10d        [%/trade] TRAIN n=47 avg=-0.313 t=-1.03 yr=-2.95 dd=-16.88 yrs+=0/5 | TEST n=46 avg=-0.065 t=-0.30 yr=-0.76 dd=-10.29 yrs+=2/4
+Pairs SPY/IWM |z|>2 -> |z|<0.5 or 10d        [%/trade] TRAIN n=58 avg=-0.159 t=-0.49 yr=-1.85 dd=-13.97 yrs+=2/5 | TEST n=34 avg=-0.749 t=-1.95 yr=-6.48 dd=-25.48 yrs+=1/4
+Pairs GLD/SLV |z|>2 -> |z|<0.5 or 10d        [%/trade] TRAIN n=53 avg=-1.246 t=-2.39 yr=-13.21 dd=-77.21 yrs+=2/5 | TEST n=40 avg=-0.562 t=-0.76 yr=-5.71 dd=-47.78 yrs+=2/4
+Sector momentum: top 3 by 12-1 month return          TRAIN cagr   12.0% sharpe  0.63 DD  -30.2% in-mkt 100% | TEST cagr   15.7% sharpe  1.04 DD  -17.0% in-mkt 100%
+Sector reversal: bottom 3 by last month              TRAIN cagr    3.4% sharpe  0.26 DD  -46.0% in-mkt 100% | TEST cagr    7.5% sharpe  0.53 DD  -20.8% in-mkt 100%
+Buy & hold SPY (benchmark)                           TRAIN cagr    9.3% sharpe  0.52 DD  -33.7% in-mkt 100% | TEST cagr   19.1% sharpe  1.22 DD  -18.8% in-mkt 100%
+== Cross-market predictors (sign of X's daily return -> trade QQQ next day, side fixed on 2018-22) ==
+  TLT    side +1: train avg 0.037%/day t 0.79 | test avg -0.079%/day t -1.87
+  GLD    side -1: train avg -0.061%/day t -1.30 | test avg -0.057%/day t -1.34
+  SLV    side -1: train avg -0.053%/day t -1.15 | test avg -0.035%/day t -0.87
+  EFA    side -1: train avg 0.023%/day t 0.49 | test avg 0.044%/day t 1.05
+  EEM    side -1: train avg 0.044%/day t 0.94 | test avg -0.064%/day t -1.51
+  HYG    side -1: train avg -0.003%/day t -0.06 | test avg -0.014%/day t -0.34
+  SPY    side -1: train avg 0.003%/day t 0.05 | test avg -0.004%/day t -0.09
+  IWM    side -1: train avg 0.012%/day t 0.26 | test avg 0.017%/day t 0.40
+  XLE    side -1: train avg 0.044%/day t 0.94 | test avg -0.112%/day t -2.64
+  XLF    side -1: train avg 0.014%/day t 0.30 | test avg -0.001%/day t -0.02
+  VIX    side +1: train avg 0.007%/day t 0.14 | test avg -0.039%/day t -0.92
+  VIX3M  side -1: train avg -0.059%/day t -1.26 | test avg -0.057%/day t -1.34
+  predictors with test t > 2: 0 of 12

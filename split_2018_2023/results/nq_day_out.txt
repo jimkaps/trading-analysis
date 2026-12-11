@@ -1,0 +1,16 @@
+1 Gap fade > 0.3 % to prior close            [%/trade] TRAIN n=773 avg=-0.015 t=-0.51 yr=-2.39 dd=-28.39 yrs+=3/5 | TEST n=485 avg=0.031 t=0.90 yr=3.77 dd=-8.65 yrs+=3/4
+    random side (same moves): train -0.032 test -0.001
+2 Intraday momentum 15:30->15:50             [%/trade] TRAIN n=1169 avg=-0.025 t=-3.60 yr=-5.81 dd=-34.33 yrs+=0/5 | TEST n=780 avg=-0.007 t=-1.05 yr=-1.36 dd=-8.71 yrs+=2/4
+    random side (same moves): train -0.019 test -0.005
+3 Noise-band momentum (30-min checks)        [%/trade] TRAIN n=1498 avg=0.022 t=1.27 yr=6.67 dd=-23.79 yrs+=3/5 | TEST n=996 avg=0.019 t=1.00 yr=4.82 dd=-12.07 yrs+=3/4
+    random side (same moves): train -0.018 test -0.007
+4 Afternoon washout (-1 % by 15:00, buy to 15:55) [%/trade] TRAIN n=170 avg=-0.117 t=-2.84 yr=-3.96 dd=-24.54 yrs+=1/5 | TEST n=86 avg=-0.060 t=-1.32 yr=-1.31 dd=-5.68 yrs+=2/4
+    random side (same moves): train -0.020 test -0.017
+5 PDH/PDL raid back inside -> prior mid      [%/trade] TRAIN n=691 avg=-0.035 t=-1.71 yr=-4.79 dd=-29.14 yrs+=1/5 | TEST n=465 avg=0.017 t=0.86 yr=1.98 dd=-9.09 yrs+=3/4
+    random side (same moves): train -0.019 test -0.015
+6 Opening-range fake-breakout fade           [%/trade] TRAIN n=1026 avg=-0.012 t=-1.48 yr=-2.55 dd=-13.77 yrs+=1/5 | TEST n=711 avg=-0.016 t=-1.96 yr=-2.90 dd=-15.26 yrs+=1/4
+    random side (same moves): train -0.013 test -0.009
+7 Silver Bullet (simplified FVG 10-11)       [%/trade] TRAIN n=718 avg=0.014 t=0.94 yr=2.08 dd=-6.15 yrs+=3/5 | TEST n=458 avg=-0.004 t=-0.25 yr=-0.47 dd=-5.57 yrs+=1/4
+    random side (same moves): train -0.015 test -0.008
+8 80 % rule (simplified)                     [%/trade] TRAIN n=270 avg=-0.040 t=-0.99 yr=-2.16 dd=-14.97 yrs+=1/5 | TEST n=186 avg=-0.047 t=-1.48 yr=-2.24 dd=-9.90 yrs+=0/4
+    random side (same moves): train -0.010 test 0.000

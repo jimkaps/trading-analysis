@@ -100,3 +100,6 @@ Use `scripts/lucidflex_sim.py`:
 - Simulated SFP+VOL and BB-B + VOL (`crypto_prop_sim.py`): 30 of 40 setups lose, median 12-month result negative
   in all 24. Their drawdowns (20–38 risk units with open P&L) need ≤ 0.3% risk to survive 6%, and then the 10%
   target takes ~1.5 years. **Verdict: keep the BTC strategies on the user's own Phemex account.**
+- Train 2018–22 / unseen 2023–26 with blown accounts re-bought (`FINDINGS_2026-12-09_prop.md` section 2,
+  `split_2018_2023/prop_mffu.py`): Builder 50K profits in both periods (second to Lucid Flex), Rapid only in
+  2023–26, Pro loses in training. Random direction nets about $0 at MFFU, unlike Lucid at $88.

@@ -1,0 +1,90 @@
+
+== Lucid Flex 50K, 1 MNQ (k 0.3, stop 0.15 ADR, target 1 ADR), start Jan 2018 ==
+year    evals  passed  payouts   fees $  received $    net $  own acct $
+2018        1       0        0       88           0      -88       1,361
+2019        0       0        0        0           0        0         458
+2020        1       0        0       88           0      -88      -1,281
+2021        0       1        0        0           0        0       2,856
+2022        1       0        5       88       4,655    4,567       8,202
+2023        0       0        0        0           0        0        -838
+2024        1       0        0       88           0      -88         478
+2025        2       1        2      176       1,138      962       2,657
+2026        1       1        3       88       3,345    3,257       7,431
+total       7       3       10      617       9,138    8,521      21,324
+   2018-22: net per year across monthly starts: median $1,443, worst $780
+   2023-26: net per year across monthly starts: median $1,838, worst $1,047
+
+== Lucid Flex 50K, 2 MNQ (k 0.3, stop 0.15 ADR, target 1 ADR), start Jan 2018 ==
+year    evals  passed  payouts   fees $  received $    net $  own acct $
+2018        1       1        0       88           0      -88       2,722
+2019        0       0        0        0           0        0         915
+2020        2       0        1      176         491      315      -2,562
+2021        1       1        2       88       1,347    1,259       5,712
+2022        2       2        7      176       8,950    8,774      16,405
+2023        1       0        0       88           0      -88      -1,676
+2024        3       0        0      265           0     -265         957
+2025        5       2        2      441       1,221      780       5,314
+2026        4       1        4      353       5,510    5,157      14,861
+total      19       7       16    1,676      17,519   15,843      42,647
+   2018-22: net per year across monthly starts: median $3,214, worst $2,056
+   2023-26: net per year across monthly starts: median $2,563, worst $1,424
+
+== Lucid Flex 50K, 3 MNQ (k 0.3, stop 0.15 ADR, target 1 ADR), start Jan 2018 ==
+year    evals  passed  payouts   fees $  received $    net $  own acct $
+2018        2       1        2      176       1,499    1,322       4,083
+2019        1       0        2       88       1,185    1,096       1,373
+2020        5       0        0      441           0     -441      -3,844
+2021        1       1        3       88       2,934    2,846       8,568
+2022        3       2        7      265      11,894   11,629      24,607
+2023        4       1        0      353           0     -353      -2,514
+2024        6       2        0      529           0     -529       1,435
+2025        9       2        3      794       2,465    1,672       7,970
+2026        7       1        4      617       6,578    5,961      22,292
+total      38      10       21    3,352      26,555   23,203      63,971
+   2018-22: net per year across monthly starts: median $4,640, worst $3,016
+   2023-26: net per year across monthly starts: median $3,278, worst $1,726
+
+== MFFU Builder 50K, 1 MNQ (k 0.3, stop 0.15 ADR, no target), start Jan 2018 ==
+year    evals  passed  payouts   fees $  received $    net $  own acct $
+2018        1       0        0       92           0      -92       1,852
+2019        0       0        0        0           0        0         473
+2020        1       1        0       92           0      -92      -1,322
+2021        0       1        0        0           0        0       2,666
+2022        0       0        3        0       3,496    3,496       8,616
+2023        0       0        0        0           0        0        -434
+2024        0       0        1        0       1,600    1,600         501
+2025        1       1        0       92           0      -92       2,757
+2026        0       0        3        0       3,782    3,782       9,508
+total       3       3        7      276       8,878    8,602      24,616
+   2018-22: net per year across monthly starts: median $1,084, worst $639
+   2023-26: net per year across monthly starts: median $1,560, worst $900
+
+== MFFU Builder 50K, 2 MNQ (k 0.3, stop 0.15 ADR, no target), start Jan 2018 ==
+year    evals  passed  payouts   fees $  received $    net $  own acct $
+2018        2       1        0      184           0     -184       3,703
+2019        0       0        1        0         437      437         946
+2020        2       0        1      184       1,178      994      -2,644
+2021        1       1        1       92         424      332       5,331
+2022        1       0        4       92       6,400    6,308      17,231
+2023        1       0        0       92           0      -92        -868
+2024        4       1        0      368           0     -368       1,002
+2025        4       2        0      368           0     -368       5,514
+2026        0       0        4        0       5,994    5,994      19,017
+total      15       5       11    1,380      14,433   13,053      49,232
+   2018-22: net per year across monthly starts: median $2,124, worst $1,441
+   2023-26: net per year across monthly starts: median $2,185, worst $1,314
+
+== MFFU Builder 50K, 3 MNQ (k 0.3, stop 0.15 ADR, no target), start Jan 2018 ==
+year    evals  passed  payouts   fees $  received $    net $  own acct $
+2018        2       1        1      184         970      786       5,555
+2019        0       0        0        0           0        0       1,419
+2020        5       0        1      460       1,420      960      -3,967
+2021        2       1        1      184       1,600    1,416       7,997
+2022        1       1        4       92       6,400    6,308      25,847
+2023        4       1        0      368           0     -368      -1,302
+2024        7       3        0      644           0     -644       1,503
+2025        8       3        0      736           0     -736       8,271
+2026        0       0        4        0       6,400    6,400      28,525
+total      29      10       11    2,668      16,791   14,123      73,848
+   2018-22: net per year across monthly starts: median $2,435, worst $1,722
+   2023-26: net per year across monthly starts: median $2,438, worst $1,181

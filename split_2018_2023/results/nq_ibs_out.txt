@@ -1,0 +1,16 @@
+IBS app rule @15:50 (CFD costs)              [%/trade] TRAIN n=141 avg=0.375 t=2.49 yr=10.58 dd=-9.28 yrs+=5/5 | TEST n=76 avg=0.384 t=1.82 yr=7.41 dd=-5.34 yrs+=4/4
+    -> GBP/yr at GBP 2,000 a trade: train 212, test 148; worst DD train -186 test -107
+    by year %: {2017: 10.87, 2018: 2.45, 2019: 9.32, 2020: 14.04, 2021: 1.5, 2022: 25.6, 2023: 0.93, 2024: 5.41, 2025: 17.77, 2026: 5.05}
+Textbook IBS<0.2 -> exit IBS>0.8 or > prev high [%/trade] TRAIN n=154 avg=0.298 t=1.81 yr=9.17 dd=-12.00 yrs+=5/5 | TEST n=93 avg=0.336 t=1.47 yr=7.95 dd=-11.23 yrs+=3/4
+    -> GBP/yr at GBP 2,000 a trade: train 183, test 159; worst DD train -240 test -225
+IBS<0.2, exit next day                       [%/trade] TRAIN n=218 avg=0.017 t=0.13 yr=0.74 dd=-25.11 yrs+=2/5 | TEST n=134 avg=0.370 t=2.33 yr=12.59 dd=-7.62 yrs+=4/4
+    -> GBP/yr at GBP 2,000 a trade: train 15, test 252; worst DD train -502 test -152
+RSI(2)<10 alone (app exits)                  [%/trade] TRAIN n=64 avg=0.448 t=2.06 yr=5.73 dd=-9.28 yrs+=5/5 | TEST n=36 avg=0.427 t=1.06 yr=3.91 dd=-6.00 yrs+=2/4
+    -> GBP/yr at GBP 2,000 a trade: train 115, test 78; worst DD train -186 test -120
+Old app rule (double IBS<0.3 or IBS<0.1, no RSI) [%/trade] TRAIN n=120 avg=0.333 t=2.03 yr=7.98 dd=-9.30 yrs+=4/5 | TEST n=60 avg=0.379 t=1.34 yr=5.77 dd=-6.24 yrs+=4/4
+    -> GBP/yr at GBP 2,000 a trade: train 160, test 115; worst DD train -186 test -125
+App rule allowing Friday entries/holds       [%/trade] TRAIN n=151 avg=0.407 t=2.33 yr=12.30 dd=-9.64 yrs+=5/5 | TEST n=84 avg=0.593 t=3.91 yr=12.66 dd=-3.71 yrs+=4/4
+    -> GBP/yr at GBP 2,000 a trade: train 246, test 253; worst DD train -193 test -74
+RANDOM entries (100 sets, 1-night holds): train avg 0.001% (95th 0.196), test avg 0.037% (95th 0.354)
+GRID IBS (360 settings): {'n_settings': 360, 'n_eligible': 359, 'pick': {'single': np.float64(0.05), 'dbl': np.float64(0.3), 'rsi': np.int64(15), 'fri': np.False_}, 'pick_train_t': np.float64(3.35), 'pick_train_avg': np.float64(0.5223153763225865), 'pick_test_t': np.float64(2.22), 'pick_test_avg': np.float64(0.4761959343238519), 'pick_test_n': np.int64(78), 'pick_test_pctile': np.float64(57.0), 'top10_test_t_median': np.float64(2.215), 'top10_test_avg_median': np.float64(0.48111258601341855), 'grid_train_pos': np.float64(100.0), 'grid_test_pos': np.float64(100.0), 'grid_test_t_gt2': np.float64(52.1), 'rank_corr': np.float64(-0.03)}
+App rule inside grid: train rank 53, test rank 213 of 359

@@ -1,0 +1,41 @@
+2019 - 25 Nov 2026 (7.9 yr), per 1 MNQ unless stated
+
+== Branch, all day: own money 1 MNQ total $+20,895 ($+2,646/yr), max DD $2,273, worst yr $-743, trades 1880, 2013-18 $-194
+   Lucid eval 2 / funded 1 MNQ: net $+12,484 (fees $1,495, payouts $13,979), evals 13, passes 6, payouts 28, funded busts 6
+   Lucid eval 3 / funded 1 MNQ: net $+11,701 (fees $2,300, payouts $14,001), evals 20, passes 6, payouts 33, funded busts 6
+   Lucid eval 3 / funded 2 MNQ: net $+18,625 (fees $4,370, payouts $22,995), evals 38, passes 9, payouts 28, funded busts 9
+   Lucid eval 4 / funded 2 MNQ: net $+8,474 (fees $5,520, payouts $13,994), evals 48, passes 8, payouts 21, funded busts 8
+   Lucid eval 3 / funded 3 MNQ: net $+10,895 (fees $5,290, payouts $16,185), evals 46, passes 14, payouts 17, funded busts 14
+   Lucid eval 4 / funded 3 MNQ: net $+16,515 (fees $6,325, payouts $22,840), evals 55, passes 11, payouts 21, funded busts 11
+   random 12-month start, eval 3/funded 1: median $-36, P25 $-325, lost money 54%
+   random 12-month start, eval 3/funded 2: median $+29, P25 $-501, lost money 47%
+
+== Branch, entries to 10:30: own money 1 MNQ total $+23,172 ($+2,935/yr), max DD $2,466, worst yr $-466, trades 1506, 2013-18 $+464
+   Lucid eval 2 / funded 1 MNQ: net $+15,657 (fees $1,150, payouts $16,807), evals 10, passes 3, payouts 30, funded busts 3
+   Lucid eval 3 / funded 1 MNQ: net $+14,719 (fees $1,840, payouts $16,559), evals 16, passes 4, payouts 34, funded busts 4
+   Lucid eval 3 / funded 2 MNQ: net $+16,818 (fees $3,450, payouts $20,268), evals 30, passes 10, payouts 26, funded busts 10
+   Lucid eval 4 / funded 2 MNQ: net $+18,818 (fees $4,485, payouts $23,303), evals 39, passes 8, payouts 25, funded busts 8
+   Lucid eval 3 / funded 3 MNQ: net $+28,843 (fees $3,220, payouts $32,063), evals 28, passes 11, payouts 25, funded busts 11
+   Lucid eval 4 / funded 3 MNQ: net $+25,450 (fees $4,485, payouts $29,935), evals 39, passes 10, payouts 21, funded busts 10
+   random 12-month start, eval 3/funded 1: median $+577, P25 $-160, lost money 33%
+   random 12-month start, eval 3/funded 2: median $+226, P25 $-345, lost money 42%
+
+== Branch + narrow filter: own money 1 MNQ total $+17,113 ($+2,167/yr), max DD $2,142, worst yr $-197, trades 1110, 2013-18 $+221
+   Lucid eval 2 / funded 1 MNQ: net $+8,924 (fees $1,035, payouts $9,959), evals 9, passes 3, payouts 17, funded busts 3
+   Lucid eval 3 / funded 1 MNQ: net $+9,856 (fees $1,265, payouts $11,121), evals 11, passes 3, payouts 20, funded busts 3
+   Lucid eval 3 / funded 2 MNQ: net $+19,066 (fees $1,725, payouts $20,791), evals 15, passes 5, payouts 21, funded busts 5
+   Lucid eval 4 / funded 2 MNQ: net $+10,873 (fees $2,645, payouts $13,518), evals 23, passes 6, payouts 18, funded busts 6
+   Lucid eval 3 / funded 3 MNQ: net $+4,189 (fees $2,645, payouts $6,834), evals 23, passes 10, payouts 9, funded busts 10
+   Lucid eval 4 / funded 3 MNQ: net $+4,545 (fees $4,025, payouts $8,570), evals 35, passes 8, payouts 11, funded busts 8
+   random 12-month start, eval 3/funded 1: median $+234, P25 $-115, lost money 38%
+   random 12-month start, eval 3/funded 2: median $+209, P25 $-230, lost money 42%
+
+== Grid pick (hindsight): own money 1 MNQ total $+23,649 ($+2,995/yr), max DD $1,822, worst yr $+807, trades 774, 2013-18 $+1,962
+   Lucid eval 2 / funded 1 MNQ: net $+15,297 (fees $690, payouts $15,987), evals 6, passes 3, payouts 25, funded busts 3
+   Lucid eval 3 / funded 1 MNQ: net $+15,736 (fees $805, payouts $16,541), evals 7, passes 3, payouts 26, funded busts 3
+   Lucid eval 3 / funded 2 MNQ: net $+19,077 (fees $2,185, payouts $21,262), evals 19, passes 8, payouts 24, funded busts 8
+   Lucid eval 4 / funded 2 MNQ: net $+23,556 (fees $2,185, payouts $25,741), evals 19, passes 9, payouts 27, funded busts 9
+   Lucid eval 3 / funded 3 MNQ: net $+26,354 (fees $2,300, payouts $28,654), evals 20, passes 9, payouts 22, funded busts 9
+   Lucid eval 4 / funded 3 MNQ: net $+33,298 (fees $2,760, payouts $36,058), evals 24, passes 8, payouts 27, funded busts 8
+   random 12-month start, eval 3/funded 1: median $+859, P25 $-49, lost money 28%
+   random 12-month start, eval 3/funded 2: median $+766, P25 $+126, lost money 20%

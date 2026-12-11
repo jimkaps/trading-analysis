@@ -1,0 +1,79 @@
+
+== 2018-22 (1 MNQ own money; ORB E 1 MNQ; IBS GBP 2,000 a trade) ==
+                                            $/yr  worst DD  longest flat  % days >$500 under months + $/yr ÷ DD
+Base                                       2,310    -2,434       634 days              37%       65%      0.95
+Trend: with 50-day average                 1,507    -1,674       411 days              33%       57%      0.90
+Trend: with 200-day average                1,640    -1,235       411 days              30%       63%      1.33
+Vol: 14d ADR above 100d average            1,363    -1,989       608 days              36%       42%      0.69
+Vol: prior day narrower than 20d avg       1,819    -1,506       359 days              25%       63%      1.21
+Vol: prior day wider than 20d avg            491    -2,685       733 days              46%       48%      0.18
+Entry by 10:30                             2,237    -2,328       605 days              34%       68%      0.96
+Entry by 11:00                             2,048    -2,012       592 days              45%       65%      1.02
+Entry by 12:00                             2,488    -2,136       605 days              35%       67%      1.16
+Break-even after +1R (0.15 ADR)            1,752    -2,024       525 days              44%       65%      0.87
+Break-even after +2R (0.30 ADR)            2,328    -2,057       472 days              31%       67%      1.13
+Equal-risk sizing                          1,750    -1,544       608 days              37%       62%      1.13
+Base + ORB E + IBS                         5,845    -5,135       387 days              70%       58%      1.14
+ORB E + IBS (no VB)                        3,534    -6,279       291 days              76%       55%      0.56
+
+== 2023-26 (1 MNQ own money; ORB E 1 MNQ; IBS GBP 2,000 a trade) ==
+                                            $/yr  worst DD  longest flat  % days >$500 under months + $/yr ÷ DD
+Base                                       2,504    -3,186       521 days              70%       57%      0.79
+Trend: with 50-day average                 1,084    -2,784       653 days              60%       57%      0.39
+Trend: with 200-day average                 -205    -4,405       822 days              83%       47%     -0.05
+Vol: 14d ADR above 100d average            1,018    -4,747       682 days              59%       32%      0.21
+Vol: prior day narrower than 20d avg       2,633    -2,127       247 days              41%       64%      1.24
+Vol: prior day wider than 20d avg           -129    -5,445      1029 days              81%       30%     -0.02
+Entry by 10:30                             3,351    -1,810       261 days              52%       64%      1.85
+Entry by 11:00                             3,056    -2,395       520 days              64%       60%      1.28
+Entry by 12:00                             2,866    -2,421       473 days              63%       60%      1.18
+Break-even after +1R (0.15 ADR)            2,375    -2,816       365 days              59%       66%      0.84
+Break-even after +2R (0.30 ADR)            1,701    -3,568      1057 days              81%       57%      0.48
+Equal-risk sizing                          1,464    -1,322       518 days              45%       57%      1.11
+Base + ORB E + IBS                        12,383    -7,109       182 days              74%       62%      1.74
+ORB E + IBS (no VB)                        9,879    -7,232       190 days              72%       64%      1.37
+
+== 2018-26 (1 MNQ own money; ORB E 1 MNQ; IBS GBP 2,000 a trade) ==
+                                            $/yr  worst DD  longest flat  % days >$500 under months + $/yr ÷ DD
+Base                                       2,395    -3,186       634 days              51%       62%      0.75
+Trend: with 50-day average                 1,322    -2,784       653 days              50%       57%      0.47
+Trend: with 200-day average                  835    -4,405       822 days              53%       56%      0.19
+Vol: 14d ADR above 100d average            1,212    -4,747       682 days              54%       37%      0.26
+Vol: prior day narrower than 20d avg       2,174    -2,127       359 days              32%       64%      1.02
+Vol: prior day wider than 20d avg            220    -6,128      1653 days              69%       40%      0.04
+Entry by 10:30                             2,723    -2,328       605 days              42%       66%      1.17
+Entry by 11:00                             2,488    -2,395       592 days              53%       63%      1.04
+Entry by 12:00                             2,653    -2,421       605 days              47%       64%      1.10
+Break-even after +1R (0.15 ADR)            2,024    -2,816       525 days              50%       65%      0.72
+Break-even after +2R (0.30 ADR)            2,054    -3,568      1057 days              53%       63%      0.58
+Equal-risk sizing                          1,625    -1,544       608 days              41%       60%      1.05
+Base + ORB E + IBS                         8,697    -7,109       387 days              72%       60%      1.22
+ORB E + IBS (no VB)                        6,302    -7,232       291 days              74%       59%      0.87
+
+== Filters vs random skips of the same share of trades (200 draws): percentile of the filter among randoms ==
+   (higher = better than chance; for 'longest flat' and '% under', lower days is better so we rank the negative)
+   Trend: with 50-day average             keeps  50% | train: profit  73  flat  87  ratio  76 | unseen: profit  46  flat  47  ratio  48
+   Trend: with 200-day average            keeps  51% | train: profit  86  flat  86  ratio  95 | unseen: profit   2  flat  21  ratio   2
+   Vol: 14d ADR above 100d average        keeps  45% | train: profit  80  flat  62  ratio  74 | unseen: profit  44  flat  37  ratio  24
+   Vol: prior day narrower than 20d avg   keeps  59% | train: profit  86  flat  92  ratio  90 | unseen: profit  92  flat 100  ratio  92
+   Vol: prior day wider than 20d avg      keeps  40% | train: profit  14  flat  38  ratio  13 | unseen: profit   6  flat  18  ratio   6
+   Entry by 10:30                         keeps  78% | train: profit  87  flat  60  ratio  63 | unseen: profit 100  flat  97  ratio 100
+   Entry by 11:00                         keeps  86% | train: profit  56  flat  66  ratio  65 | unseen: profit 100  flat  58  ratio 100
+   Entry by 12:00                         keeps  92% | train: profit  89  flat  72  ratio  79 | unseen: profit  94  flat  76  ratio  96
+
+== Yearly $ (1 MNQ) ==
+                                      2018  2019  2020  2021   2022  2023  2024   2025   2026
+Base                                  1361   458 -1281  2856   8202  -838   478   2657   7431
+Trend: with 50-day average            1169   -22   -73    44   6444  -426   391    414   3831
+Trend: with 200-day average            328    29   480  1992   5404 -1036  -485  -1467   2194
+Vol: 14d ADR above 100d average        501   396  -558  2046   4455   388 -1301    -99   4965
+Vol: prior day narrower than 20d avg   673   629   361  1260   6210  -234  3003   1370   6090
+Vol: prior day wider than 20d avg      688  -171 -1642  1596   1993  -604 -2524   1287   1340
+Entry by 10:30                         968   534 -1022  2789   7960  -761  2793   3763   7221
+Entry by 11:00                         146   637  -495  2796   7197  -999  2120   2979   7771
+Entry by 12:00                        1488   477  -907  3343   8086 -1025  1277   3779   7102
+Break-even after +1R (0.15 ADR)        496   704   -86  1900   5780  -274  1232   1900   6368
+Break-even after +2R (0.30 ADR)       1263   739  -401  2361   7721 -1036    89   1132   6421
+Equal-risk sizing                     1992   674  -286  2163   4240  -486   651   2381   3141
+Base + ORB E + IBS                    3040 -1083  3529  3504  20345  4444  4985  13571  25104
+ORB E + IBS (no VB)                   1679 -1540  4810   648  12143  5283  4506  10914  17673

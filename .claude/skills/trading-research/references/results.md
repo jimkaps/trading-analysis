@@ -10,6 +10,7 @@ repo" (`jimkaps/android_kernel_samsung_crespo`, branch `ccr-8e1b69d6-fr2870` or
 `claude/sharp-franklin-o9bmsa`).
 
 ## Contents
+0. Train 2018–22 / unseen 2023–26 re-test of everything (9 Dec 2026)
 1. Opening range breakout (NQ, ES, gold, BTC)
 2. IBS and mean reversion
 3. Trend-following
@@ -310,3 +311,76 @@ Jul 2013 – Nov 2026, one continuous Lucid Flex 50K prop-mode run (2 MNQ, $1,20
 = $7,656 fees, 30 passes, 44 payouts, $47,462 received); worst cash drawdown −$1,056; 2013–19 −$338, 2020–26 +$40,143.
 Own money: 1 MNQ $57,724 (worst DD −$7,164), 2 MNQ $115,452 (worst DD −$14,327); 2013–19 on 2 MNQ −$6,319. Prop keeps
 about a third of the 2 MNQ profit (payout caps: $2,000 max, 50% of profit, 5 per account) but its downside is fees only.
+
+## 18. One split for everything: train 2018–22, unseen 2023–26 (`FINDINGS_2026-12-09_train_test_split.md`, `split_2018_2023/`)
+
+| Strategy | Train → unseen | Verdict |
+|---|---|---|
+| BTC VOL (live-like) | +0.61R → +0.60R a trade; random entries same filter +0.30 → +0.27R | Most robust |
+| BTC BB-B 4h | +0.97R → +0.86R; random +0.21 → +0.24R; 324-setting BB grid 99% positive unseen | Robust (settings from 2018–21, truly unseen) |
+| BTC SFP (live-like, needs close > EMA200) | +0.34R → +0.27R; random +0.30 → +0.21R | ≈ trend filter + trail; diversifier only |
+| BTC BB60 | +0.25R → +0.15R, 2025–26 negative | Fading |
+| IBS app rule @15:50 | +0.38% → +0.38% a trade, £212 → £148/yr at £2k; all 360 threshold variants positive unseen | Holds; Friday holds +0.59% unseen (post-hoc, forward-test) |
+| ORB E | $3.3k → $9.6k/yr on 1 MNQ; ranked 37/630 in training; training-best ORB (NY 10:00–11:00) lost unseen | Hindsight pick; regime bet |
+| T3 trend sleeve | Sharpe 0.80 → 0.98, DD −12% → −11% | Holds |
+| Wick catcher | +0.36% (108 fills/yr) → +0.25% (15 fills/yr) | Too rare to judge |
+| Lucid prop mode on E | median $4.3k → $8.0k/yr | Positive both; less than own account |
+| All rejected ideas (gap fade, momentum, noise band, washout, PDH/PDL, OR fade, Silver Bullet, 80% rule, FOMC drift, calendar, VIX, pairs, sectors, cross-market, BTC ORB/IBS/BB fade/hours/Strat/Monday range) | FOMC drift t 3.1 → 1.2; nothing else t > 2 in both | Still rejected |
+
+## 19. Fibs, levels, VWAP, 80% rule, EMA/SMA, indicators, daily patterns on the same split (`FINDINGS_2026-12-09_methods.md`)
+
+| Family (NQ, ES, gold, BTC) | Result 2018–22 → 2023–26 | Verdict |
+|---|---|---|
+| 13 indicator families (MA cross, price vs MA, MACD, RSI, Stoch, Donchian, Keltner, Supertrend, Ichimoku, ADX, BB, HA), 1h/4h/1D/5m, 364 training picks | Beat circular-shift luck: 101 in training, 19 unseen (≈ chance), 5 both: BTC 4h EMA 5/200 and ADX+EMA50 (trend bet), gold 1h RSI14 reversion (tiny) | Rejected as new signals; BTC EMA trend = existing bet |
+| Fib retracements (prior day/week, 0.20–0.80 step 0.02 + exact fibs) | Fib levels = neighbours; all lose after costs in training on ES/gold/BTC | Rejected |
+| Daily levels (PDH/PDL/PDC, ON H/L, pivots, Camarilla, week/month H/L and opens, round numbers), fade/break | 88 picks, 0 unseen t > 2; BTC upside breaks t 3.1 → ≤ 1.3 | Rejected |
+| VWAP (side, bands, pullback, cross; profile-weighted for NQ/ES) | NQ side-at-noon t 2.2 → −2.0; pullback = shifted VWAP | Rejected |
+| 80% rule (TPO, 24 versions/market) | No better than fake VAs | Rejected (again) |
+| Daily patterns (NR7/NR4/inside/outside, Williams breakout, 3 down days, Turnaround Tuesday, candles) | BTC NR7 t 3.4 → −0.1; ES 3-down-days beats buy-any-day (IBS effect) | Rejected; nothing beyond IBS |
+
+## 20. Combinations on the same split (`FINDINGS_2026-12-09_combinations.md`)
+
+| Combination type | Result 2018–22 → 2023–26 | Verdict |
+|---|---|---|
+| Indicator trend × timing, trend × trend, votes (3,168) | Combo beats its better part 19% → 14%; 5 of 72 picks beat luck unseen (≈ chance); survivors: BTC 4h trend vote / SMA100+ADX (trend bet), ES 1h Stoch dip-buy with SMA100 (+3.3%/yr) | Rejected; BTC = existing bet |
+| 12 confluence filters × 43 intraday setups, singles and pairs (12,859) | Filters that helped in training helped again 50% (NQ/ES/gold), 71% BTC (daily trend filters); 4 of 80 top picks beat random subsets | Rejected |
+| ORB E on high-volatility days (ADR14 > 100-day median) | 0.134%/trade t 2.3 → 0.152% t 2.7 on half the trades; low-vol half ≈ 0 | **Dropped** (section 13: fails under 18 other definitions) |
+| Blends of top-10 training rules per market | BTC long-only Sharpe 1.30 → 0.95, DD −25%; NQ/ES/gold no better than random blends | BTC trend only |
+
+## 21. Grid search of every method and combination (`FINDINGS_2026-12-09_grid_search.md`, `split_2018_2023/grid_*.py`)
+
+~72,000 settings. Picks: best training setting and plateau (median of the setting and its grid neighbours). Luck: the whole grid on
+shifted or fake data.
+
+| Grid | Result 2018–22 → 2023–26 | Verdict |
+|---|---|---|
+| Indicators, 986 settings × 3 timeframes × 2 modes × 4 markets (23,664) | Training pick at the 57th percentile unseen (plateau 57th); rank corr 0.26; 0 of 24 pooled grids beat shifted-data luck; long-only settings beating B&H unseen: NQ 4%, ES 5%, gold 29%, BTC 22% | Only BTC above-long-MA trend rules (Sharpe ~1.0–1.2 vs B&H 0.8) = existing bet |
+| Levels: stop × target × fade/break × offset × window (25,536) | 17 of 76 level picks beat fake levels in training; none of them had unseen t > 2; real vs fake share with unseen t > 2 about equal | Rejected |
+| Fibs 0.20–0.80 × direction × stop × target (19,600) | Exact fib ratios = other ratios; all 8 picks lose unseen | Rejected |
+| VWAP (1,644) and 80% rule (324) | All VWAP picks ≤ 0.7 t unseen; 80% rule NQ beat fake VAs in training (t 4.0) but 0.04%/trade t 0.8 unseen | Rejected |
+| Daily patterns (516) | Volatility breakout follow k 0.6–0.8 positive both periods on all 4 markets (unseen t 0.6–1.9, 0.02–0.07%/trade); BTC NR7 collapses again | Weak lead only |
+| Filters on ORB E / IBS (456) | ORB E high-vol filter: high-vol half beat low-vol half unseen in 5 of 9 definitions; IBS: no filter beat the app rule | Drop the ORB filter; keep IBS as is |
+
+Bug found by the fake-VWAP control: the VWAP band fade (`vwap_mp.py`) put the stop on the profitable side when price was already
+past z = k + 1 → phantom wins (fake-line t ≈ 20). Fixed; band fade loses everywhere (verdict unchanged). Lesson: run the fake-line /
+shifted-data control on any striking result before believing it.
+
+## 22. Prop firm only, re-buying blown accounts (`FINDINGS_2026-12-09_prop.md`, `split_2018_2023/prop_grid.py`, `prop_check.py`)
+
+Lucid Flex 50K model, intraday worst open loss from 1-min data, run start every month, evaluation cap $600 per MNQ-equivalent.
+
+| Set-up | Net/yr 2018–22 → 2023–26 (median) | Verdict |
+|---|---|---|
+| ORB E NQ 2 MNQ | $3,140 → $5,550 (worst start $1,990 / $4,600), 13–18 evals/yr; random side $530 / $1,780 | Use |
+| ORB E ES 4 MES | $4,420 → $8,280 (worst $2,810 / $5,640); random side $330 / $1,720 | Use after paper/1-account trial |
+| Bigger (3 MNQ, 6 MES, NQ 3 + ES 6 combined) | Too many blow-ups; combined goes −$2,010 unseen | No |
+| Gold ORB E, daily vol breakout | Lose in training (vol breakout loses everywhere) | No |
+| Reset price $150 / $250 | NQ 2 MNQ $4,410 / $2,600; ES 4 MES $7,060 / $5,100; random ≈ 0 / −$2.5k | E holds; $88 partly subsidises |
+| MFFU Builder 50K (prop_mffu.py, same engine as prop_firms.py) | NQ 3/2 $2,790 → $4,230; ES 4/4 $4,660 → $4,300; random ≈ $0 | Second choice after Lucid Flex |
+| MFFU Rapid 50K | NQ 2/1 $800 → $4,760 (most NQ sizes lose in training); ES 4/4 $1,430 → $5,430 | Only good in 2023–26 |
+| MFFU Pro 50K | NQ 2/2 $1,750 → $650; ES loses in training at most sizes | Avoid |
+| Lucid Flex 50K, same engine | NQ 3/3 $5,130 → $3,740; ES 4/4 $6,440 → $6,440 | Still first choice |
+| Non-ORB intraday under Lucid Flex / MFFU Builder (prop_other.py): NQ noise-band momentum, ES pivot R1 break, NQ week-high break | 2018–22 +$300 to +$1,650/yr → 2023–26 −$1,580 to +$505/yr (best: ES R1 6 MES Lucid $1,650 → $505) | Rejected: too slow for the $2k trailing drawdown; ORB E is the only prop-suitable rule |
+| Stop/target grids judged on prop profit (prop_tpsl.py) for noise band, ES R1, NQ week high | Best training picks $0.5–3.4k/yr ≤ random-side grid best ($1.7–3.0k); unseen −$545 to +$1,290 | Rejected |
+| **NQ intraday volatility breakout** (09:30 open ± 0.3 × prior RTH range stop orders, stop 0.15 ADR, target 1 ADR or none, flat 15:55) | Lucid 3 MNQ $4,640 → $3,280/yr (random grid best $4,010 train; unseen random median −$555, beaten 20/20); MFFU Builder 3 MNQ $2,440 → $2,440; own account 1 MNQ $2.3k → $2.5k/yr, t 2.4 → 1.7; lumpy (2022, 2026); opposite to ORB E 49% of days, corr 0.05. 2018–26 total at 3 MNQ: own money $64.0k (worst drawdown −$9.6k) vs Lucid $23.2k vs MFFU Builder $14.1k (risk = fees $3.4k / $2.7k). Narrow-day filter (trade only if prior range < 20-day avg, ~11 trades/month) cuts own-money longest flat 634 → 359 days, worst DD −$9.6k → −$6.4k at 3 MNQ, profit $64k → $58k; held unseen (flat 521 → 247 d, beats random skips 92–100%); trend/vol-regime/break-even filters failed. Prop gains less (Lucid $23k → $15k) | Paper-track at a firm without E (own money: use the narrow-day filter) |
+
