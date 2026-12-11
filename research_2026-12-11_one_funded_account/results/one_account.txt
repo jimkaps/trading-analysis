@@ -1,0 +1,10 @@
+Net $/yr after all fees, median [worst] monthly start. Size = eval/funded MNQ picked on 2018-22.
+
+method                    size             2013-17             2018-22             2023-26   12-mo windows 2019-26: median, % losing | 2019-Nov 26 run: evals/payouts/net
+London 211/205 (yours)     4/4      -739 [   -874]     7,178 [  4,289]      -568 [ -1,407]    -1,879,  66%        | 254/36/$27,111
+ORB E                      2/2      -191 [   -238]     4,898 [  2,894]     6,028 [  4,559]       748,  20%        | 116/37/$34,917
+ORB15                      3/3      -160 [   -206]     4,066 [  2,377]     4,566 [    481]       695,  28%        | 59/25/$27,813
+Event fade                 2/2       -40 [   -111]       455 [   -205]        55 [   -215]      -115,  92%        | 5/8/$3,756
+Vol breakout*              4/4      -103 [   -144]     7,275 [  4,604]     1,794 [    878]      -321,  59%        | 36/26/$37,771
+
+* vol breakout: no intraday data saved, breach checked on the day close only (flatters it).

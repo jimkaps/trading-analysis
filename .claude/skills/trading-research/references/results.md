@@ -384,3 +384,11 @@ Lucid Flex 50K model, intraday worst open loss from 1-min data, run start every 
 | Stop/target grids judged on prop profit (prop_tpsl.py) for noise band, ES R1, NQ week high | Best training picks $0.5–3.4k/yr ≤ random-side grid best ($1.7–3.0k); unseen −$545 to +$1,290 | Rejected |
 | **NQ intraday volatility breakout** (09:30 open ± 0.3 × prior RTH range stop orders, stop 0.15 ADR, target 1 ADR or none, flat 15:55) | Lucid 3 MNQ $4,640 → $3,280/yr (random grid best $4,010 train; unseen random median −$555, beaten 20/20); MFFU Builder 3 MNQ $2,440 → $2,440; own account 1 MNQ $2.3k → $2.5k/yr, t 2.4 → 1.7; lumpy (2022, 2026); opposite to ORB E 49% of days, corr 0.05. 2018–26 total at 3 MNQ: own money $64.0k (worst drawdown −$9.6k) vs Lucid $23.2k vs MFFU Builder $14.1k (risk = fees $3.4k / $2.7k). Narrow-day filter (trade only if prior range < 20-day avg, ~11 trades/month) cuts own-money longest flat 634 → 359 days, worst DD −$9.6k → −$6.4k at 3 MNQ, profit $64k → $58k; held unseen (flat 521 → 247 d, beats random skips 92–100%); trend/vol-regime/break-even filters failed. Prop gains less (Lucid $23k → $15k) | Paper-track at a firm without E (own money: use the narrow-day filter) |
 
+## 23. One 50K funded account: which method? (11 Dec 2026, `FINDINGS_2026-12-11_one_funded_account.md`, `research_2026-12-11_one_funded_account/`)
+
+Lucid Flex 50K model with intraday breaches (worst open loss per trade), sizes picked on 2018–22. Net $/yr, median start:
+ORB E 2/2 $4,900 → $6,000 (2023–26 worst start $4,600; 20% of 12-month windows lose); ORB15 3/3 $4,100 → $4,600; the user's
+211/205 London ORB (rebuilt, matches TradingView: 1,953 trades +$35.3k vs 1,898 / +$36.1k May 2019 – Nov 2026) 3/2 $3,000 → $2,100,
+2/1 $1,500 → $2,100, and at its training-best 4/4 −$570 in 2023–26; event fade can't pass the evaluation. All −$40 to −$740/yr in
+2013–17 (fees). One account with several methods: noise; separate accounts add up. **Answer given: ORB E at 2/2.**
+

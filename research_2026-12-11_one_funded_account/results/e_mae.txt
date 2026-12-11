@@ -1,0 +1,2 @@
+3425 57074 check vs stream total 55120
+worst open loss per MNQ: median -93 p5 -566 min -1824

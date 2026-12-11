@@ -1,0 +1,47 @@
+ONE ACCOUNT: best mix by number of strategies (picked on 2018-22), then untouched periods. Net $/yr, median [worst] quarterly start
+  MethodE 3/3  (eval/funded MNQ)                          2018-22   8,583 [  5,122] | 2023-26  14,011 [ 11,109] | 2013-17    -285 [   -399]
+  MethodE 6/3  (eval/funded MNQ)                          2018-22   8,463 [  4,691] | 2023-26  12,962 [  8,910] | 2013-17    -495 [   -757]
+  VB 3/3  (eval/funded MNQ)                               2018-22   6,967 [  4,372] | 2023-26   2,889 [  1,929] | 2013-17     -89 [   -111]
+  MethodE 6/3 + EventFade 6/3  (eval/funded MNQ)          2018-22  14,161 [  8,228] | 2023-26  14,256 [ 12,178] | 2013-17    -599 [   -862]
+  MethodE 3/3 + EventFade 3/3  (eval/funded MNQ)          2018-22  13,698 [  8,219] | 2023-26  14,667 [ 12,721] | 2013-17    -278 [   -399]
+  MethodE 3/3 + ORB15 1/1  (eval/funded MNQ)              2018-22  12,155 [  7,114] | 2023-26  12,885 [ 10,026] | 2013-17    -326 [   -399]
+  MethodE 3/3 + EventFade 3/3 + ORB15 1/1  (eval/funded MNQ) 2018-22  14,459 [  8,621] | 2023-26  14,044 [ 12,106] | 2013-17    -306 [   -399]
+  MethodE 6/3 + EventFade 4/2 + VB 2/1  (eval/funded MNQ) 2018-22  13,400 [  7,855] | 2023-26  16,027 [ 10,643] | 2013-17    -601 [   -727]
+  MethodE 3/3 + EventFade 3/3 + VB 1/1  (eval/funded MNQ) 2018-22  13,186 [  7,889] | 2023-26  15,820 [ 13,604] | 2013-17    -271 [   -355]
+  MethodE 4/2 + EventFade 6/3 + ORB15 6/3 + VB 2/1  (eval/funded MNQ) 2018-22  12,152 [  6,912] | 2023-26  13,223 [ 10,646] | 2013-17    -778 [   -889]
+  MethodE 3/3 + EventFade 3/3 + ORB15 1/1 + VB 1/1  (eval/funded MNQ) 2018-22  11,969 [  7,047] | 2023-26  15,829 [ 13,150] | 2013-17    -326 [   -399]
+  MethodE 2/1 + EventFade 6/3 + ORB15 4/2 + VB 4/2  (eval/funded MNQ) 2018-22  11,753 [  7,426] | 2023-26  20,891 [ 17,257] | 2013-17    -446 [   -556]
+
+SINGLE STRATEGY, every size (one account):
+  MethodE 1/1  (eval/funded MNQ)           2013-17     -74 [   -111] | 2018-22   1,462 [    919] | 2023-26   5,953 [  4,191]
+  MethodE 2/1  (eval/funded MNQ)           2013-17    -148 [   -178] | 2018-22   3,039 [  1,960] | 2023-26   6,138 [  4,985]
+  MethodE 2/2  (eval/funded MNQ)           2013-17    -148 [   -178] | 2018-22   5,413 [  3,289] | 2023-26  14,406 [ 10,627]
+  MethodE 4/2  (eval/funded MNQ)           2013-17    -445 [   -577] | 2018-22   4,693 [  2,715] | 2023-26  13,180 [ 10,059]
+  MethodE 3/3  (eval/funded MNQ)           2013-17    -285 [   -399] | 2018-22   8,583 [  5,122] | 2023-26  14,011 [ 11,109]
+  MethodE 6/3  (eval/funded MNQ)           2013-17    -495 [   -757] | 2018-22   8,463 [  4,691] | 2023-26  12,962 [  8,910]
+  EventFade 1/1  (eval/funded MNQ)         2013-17     -40 [   -111] | 2018-22     -37 [   -111] | 2023-26      -6 [    -99]
+  EventFade 2/1  (eval/funded MNQ)         2013-17     -40 [   -111] | 2018-22     243 [    -89] | 2023-26     361 [    -99]
+  EventFade 2/2  (eval/funded MNQ)         2013-17     -40 [   -111] | 2018-22     485 [   -178] | 2023-26     708 [    -99]
+  EventFade 4/2  (eval/funded MNQ)         2013-17     -40 [   -111] | 2018-22     746 [    271] | 2023-26   1,000 [    -99]
+  EventFade 3/3  (eval/funded MNQ)         2013-17     -40 [   -111] | 2018-22     492 [    219] | 2023-26   1,227 [    -99]
+  EventFade 6/3  (eval/funded MNQ)         2013-17     -74 [   -111] | 2018-22     448 [    202] | 2023-26   1,370 [    703]
+  ORB15 1/1  (eval/funded MNQ)             2013-17     -59 [   -111] | 2018-22     636 [    360] | 2023-26   1,334 [   -297]
+  ORB15 2/1  (eval/funded MNQ)             2013-17     -89 [   -111] | 2018-22     911 [    524] | 2023-26   2,414 [    192]
+  ORB15 2/2  (eval/funded MNQ)             2013-17     -89 [   -111] | 2018-22   2,585 [  1,529] | 2023-26   4,222 [    897]
+  ORB15 4/2  (eval/funded MNQ)             2013-17    -209 [   -259] | 2018-22   3,311 [  1,998] | 2023-26   4,090 [    170]
+  ORB15 3/3  (eval/funded MNQ)             2013-17    -127 [   -148] | 2018-22   4,627 [  2,713] | 2023-26   5,939 [  1,112]
+  ORB15 6/3  (eval/funded MNQ)             2013-17    -370 [   -445] | 2018-22   4,187 [  2,547] | 2023-26   5,167 [    347]
+  VB 1/1  (eval/funded MNQ)                2013-17     -40 [   -111] | 2018-22   1,381 [    828] | 2023-26   2,046 [    930]
+  VB 2/1  (eval/funded MNQ)                2013-17     -63 [   -111] | 2018-22   2,681 [  1,740] | 2023-26   2,087 [  1,510]
+  VB 2/2  (eval/funded MNQ)                2013-17     -63 [   -111] | 2018-22   3,246 [  2,133] | 2023-26   2,883 [  1,949]
+  VB 4/2  (eval/funded MNQ)                2013-17    -105 [   -137] | 2018-22   4,912 [  3,334] | 2023-26     923 [    660]
+  VB 3/3  (eval/funded MNQ)                2013-17     -89 [   -111] | 2018-22   6,967 [  4,372] | 2023-26   2,889 [  1,929]
+  VB 6/3  (eval/funded MNQ)                2013-17    -222 [   -334] | 2018-22   2,335 [  1,516] | 2023-26  -1,015 [ -3,363]
+
+SEPARATE ACCOUNTS, each at its 2018-22-best single size, cash summed:
+  sizes: {'MethodE': (np.int64(3), np.int64(3)), 'EventFade': (np.int64(4), np.int64(2)), 'ORB15': (np.int64(3), np.int64(3)), 'VB': (np.int64(3), np.int64(3))}
+  MethodE                             2013-17    -271/yr, worst cash dip  -1,150, months paid 0% | 2018-22   5,122/yr, worst cash dip  -2,142, months paid 25% | 2023-26  11,792/yr, worst cash dip  -3,030, months paid 43%
+  MethodE + VB                        2013-17    -345/yr, worst cash dip  -1,380, months paid 0% | 2018-22   9,494/yr, worst cash dip  -2,115, months paid 35% | 2023-26  13,721/yr, worst cash dip  -3,753, months paid 43%
+  MethodE + EventFade                 2013-17    -296/yr, worst cash dip  -1,150, months paid 0% | 2018-22   5,642/yr, worst cash dip  -1,885, months paid 27% | 2023-26  13,078/yr, worst cash dip  -2,530, months paid 53%
+  MethodE + VB + EventFade            2013-17    -370/yr, worst cash dip  -1,380, months paid 0% | 2018-22  10,014/yr, worst cash dip  -2,230, months paid 37% | 2023-26  15,007/yr, worst cash dip  -3,220, months paid 53%
+  MethodE + VB + EventFade + ORB15    2013-17    -493/yr, worst cash dip  -1,840, months paid 0% | 2018-22  12,727/yr, worst cash dip  -2,920, months paid 40% | 2023-26  20,389/yr, worst cash dip  -1,272, months paid 77%

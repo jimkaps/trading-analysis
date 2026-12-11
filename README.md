@@ -82,13 +82,14 @@ robust edges (IBS and BTC trend) in steps, and the T3 trend sleeve. No short-ter
 | Findings files in the table above | One per study; each has its scripts and caveats |
 | [ibs-trader/](ibs-trader/README.md) | IBS bot for Trading 212 and the 15:50 decision-time backtester |
 | [execution/](execution/README.md) | BTC execution research and the maker-entry module / reference bot (`execution/bot/`; follows the live stop rule since 9 Dec) |
+| [FINDINGS_2026-12-11_one_funded_account.md](FINDINGS_2026-12-11_one_funded_account.md) | **One 50K funded account, which method?** Your 211/205 London ORB vs ORB E, ORB15, event fade, vol breakout with intraday breaches: ORB E 2/2 MNQ wins ($4.9k → $6.0k/yr) (`research_2026-12-11_one_funded_account/`) |
 | [FINDINGS_2026-12-09_train_test_split.md](FINDINGS_2026-12-09_train_test_split.md) | Every strategy re-tested on one split: train 2018–22, unseen 2023–26 (`split_2018_2023/`) |
 | [FINDINGS_2026-12-09_methods.md](FINDINGS_2026-12-09_methods.md) | Fibs, levels, pivots, VWAP, 80% rule, EMA/SMA, indicators, daily patterns on that split (~5,500 versions) |
 | [FINDINGS_2026-12-09_combinations.md](FINDINGS_2026-12-09_combinations.md) | Indicator pairs, votes, confluence filters and blends on that split (~16,000) |
 | [FINDINGS_2026-12-09_grid_search.md](FINDINGS_2026-12-09_grid_search.md) | Grid search of every method's parameters and filter combinations (~72,000 settings) |
 | [FINDINGS_2026-12-09_prop.md](FINDINGS_2026-12-09_prop.md) | Prop firm only, re-buying blown accounts: Lucid Flex vs MyFundedFutures, non-ORB strategies, NQ volatility breakout |
 | [FINDINGS_2026-12-09_event_fade_vol_breakout.md](FINDINGS_2026-12-09_event_fade_vol_breakout.md) | NQ event-bar fade and volatility breakout: TradingView builds, 18k-variant grid, Lucid vs own money (`research_2026-12-09_event_fade_vol_breakout/`) |
-| Research folders | `adaptive/`, `altcoins/`, `market_profile/`, `research_2026-12_orderflow_bb4h/`, `research_2026-12_cfd_capital/`, `research_2026-12-09_gaps/`, `research_2026-12-09_new_ideas/`, `split_2018_2023/`, `research_2026-12-09_event_fade_vol_breakout/` |
+| Research folders | `adaptive/`, `altcoins/`, `market_profile/`, `research_2026-12_orderflow_bb4h/`, `research_2026-12_cfd_capital/`, `research_2026-12-09_gaps/`, `research_2026-12-09_new_ideas/`, `split_2018_2023/`, `research_2026-12-09_event_fade_vol_breakout/`, `research_2026-12-11_one_funded_account/` |
 
 ## Train / unseen split, grid search and prop studies (9 Dec 2026)
 
