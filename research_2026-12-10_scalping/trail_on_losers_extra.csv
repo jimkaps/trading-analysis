@@ -1,0 +1,11 @@
+exit,strategy,avg_A,avg_B,n_A,n_B
+base,"ORB E rules on S&P 500 ($/trade, 1 MES)",2.386999340151738,16.998879125226022,1299,1264
+"trail 0.5R, no target","ORB E rules on S&P 500 ($/trade, 1 MES)",0.23825456395025413,5.997358442585863,1299,1264
+"trail 1R, no target","ORB E rules on S&P 500 ($/trade, 1 MES)",1.9325332673484816,13.738874039330907,1299,1264
+"trail 2R, no target","ORB E rules on S&P 500 ($/trade, 1 MES)",2.385222973716024,17.0553037409584,1299,1264
+"start at +1R, trail 1R","ORB E rules on S&P 500 ($/trade, 1 MES)",2.4924147696029766,16.18352593806508,1299,1264
+base (stop only),"Random entries on NQ, 50 runs (points/trade)",-0.7558461233634739,0.33043706116874266,65850,64050
+"trail 0.5R, no target","Random entries on NQ, 50 runs (points/trade)",-1.3277691621285106,-1.3469706792963274,65850,64050
+"trail 1R, no target","Random entries on NQ, 50 runs (points/trade)",-1.3294208474428628,-0.7656387757889656,65850,64050
+"trail 2R, no target","Random entries on NQ, 50 runs (points/trade)",-1.0262475931993245,-0.1119974046503685,65850,64050
+"start at +1R, trail 1R","Random entries on NQ, 50 runs (points/trade)",-1.2420084054012275,-0.37182949927508485,65850,64050

@@ -1,0 +1,46 @@
+done S1 NQ round numbers
+done S1 BTC round numbers
+done S3 NQ night fade
+done S4 BTC weekend gap
+/home/user/trading-analysis/research_2026-12-10_scalping/trail_on_losers.py:183: RuntimeWarning: All-NaN slice encountered
+  rng = np.nanmax(H[:, 570:960], axis=1) - np.nanmin(L[:, 570:960], axis=1)
+Losing scalps from 10 Dec with trailing stops. avg per trade after costs (NQ points, BTC %); A = to 2021, B = 2022-26.
+
+            strategy                   exit  settings  best_A  best_B  median_A  median_B positive_both improved_both                                                  best_setting
+ S1 NQ round numbers                   base        18  -1.196  -2.043    -2.118    -3.595          0/18          0/18  ('fade', np.float64(0.05), np.float64(0.2), np.float64(0.0))
+ S1 NQ round numbers  trail 1R, target kept        18  -1.445  -1.774    -2.210    -2.994          0/18          2/18   ('fade', np.float64(0.1), np.float64(0.2), np.float64(0.0))
+ S1 NQ round numbers  trail 0.5R, no target        18  -1.081  -1.632    -2.054    -2.709          0/18         10/18  ('fade', np.float64(0.2), np.float64(0.05), np.float64(0.0))
+ S1 NQ round numbers    trail 1R, no target        18  -1.207  -1.587    -2.425    -2.276          0/18          6/18  ('fade', np.float64(0.1), np.float64(0.05), np.float64(0.0))
+ S1 NQ round numbers    trail 2R, no target        18  -1.399  -1.240    -1.727    -2.445          0/18         10/18  ('fade', np.float64(0.1), np.float64(0.05), np.float64(0.0))
+ S1 NQ round numbers start at +1R, trail 1R        18  -1.228  -1.857    -2.166    -2.536          0/18          8/18  ('fade', np.float64(0.1), np.float64(0.05), np.float64(0.0))
+S1 BTC round numbers                   base        18  -0.095  -0.095    -0.205    -0.151          0/18          0/18 ('break', np.float64(0.2), np.float64(0.05), np.float64(0.0))
+S1 BTC round numbers  trail 1R, target kept        18  -0.100  -0.095    -0.208    -0.148          0/18          7/18 ('break', np.float64(0.2), np.float64(0.05), np.float64(0.0))
+S1 BTC round numbers  trail 0.5R, no target        18  -0.123  -0.098    -0.200    -0.144          0/18         11/18 ('break', np.float64(0.2), np.float64(0.05), np.float64(0.0))
+S1 BTC round numbers    trail 1R, no target        18  -0.135  -0.112    -0.210    -0.145          0/18          6/18 ('break', np.float64(0.2), np.float64(0.05), np.float64(0.0))
+S1 BTC round numbers    trail 2R, no target        18  -0.161  -0.113    -0.222    -0.149          0/18          3/18 ('break', np.float64(0.2), np.float64(0.05), np.float64(0.0))
+S1 BTC round numbers start at +1R, trail 1R        18  -0.146  -0.118    -0.216    -0.143          0/18          3/18 ('break', np.float64(0.2), np.float64(0.05), np.float64(0.0))
+    S3 NQ night fade                   base         4  -1.614  -1.783    -1.991    -2.279           0/4           0/4                                                             2
+    S3 NQ night fade  trail 1R, target kept         4  -1.566  -1.555    -1.787    -2.164           0/4           4/4                                                             2
+    S3 NQ night fade  trail 0.5R, no target         4  -1.519  -1.466    -1.555    -1.700           0/4           4/4                                                             2
+    S3 NQ night fade    trail 1R, no target         4  -1.450  -1.599    -1.813    -2.098           0/4           3/4                                                             2
+    S3 NQ night fade    trail 2R, no target         4  -1.455  -1.812    -2.016    -2.185           0/4           2/4                                                             2
+    S3 NQ night fade start at +1R, trail 1R         4  -1.451  -1.649    -2.029    -2.216           0/4           2/4                                                             2
+  S4 BTC weekend gap                   base        36   0.335  -0.362    -0.017    -0.754          0/36          0/36             (np.float64(0.02), np.float64(0.5), np.int64(24))
+  S4 BTC weekend gap  trail 1R, target kept        36   0.403  -0.263     0.078    -0.653          0/36         29/36             (np.float64(0.03), np.float64(0.5), np.int64(24))
+  S4 BTC weekend gap  trail 0.5R, no target        36   0.544  -0.106     0.191    -0.377          0/36         24/36             (np.float64(0.02), np.float64(1.0), np.int64(72))
+  S4 BTC weekend gap    trail 1R, no target        36   1.064  -0.255     0.317    -0.663          0/36         21/36             (np.float64(0.02), np.float64(0.5), np.int64(72))
+  S4 BTC weekend gap    trail 2R, no target        36   1.017  -0.186     0.197    -0.709          0/36         15/36            (np.float64(0.02), np.float64(1.0), np.int64(119))
+  S4 BTC weekend gap start at +1R, trail 1R        36   0.907  -0.267     0.197    -0.793          0/36         18/36             (np.float64(0.02), np.float64(0.5), np.int64(24))
+
+ORB rules on the S&P 500, and random entries on NQ:
+                  exit                                     strategy  avg_A  avg_B   n_A   n_B
+                  base      ORB E rules on S&P 500 ($/trade, 1 MES)   2.39  17.00  1299  1264
+ trail 0.5R, no target      ORB E rules on S&P 500 ($/trade, 1 MES)   0.24   6.00  1299  1264
+   trail 1R, no target      ORB E rules on S&P 500 ($/trade, 1 MES)   1.93  13.74  1299  1264
+   trail 2R, no target      ORB E rules on S&P 500 ($/trade, 1 MES)   2.39  17.06  1299  1264
+start at +1R, trail 1R      ORB E rules on S&P 500 ($/trade, 1 MES)   2.49  16.18  1299  1264
+      base (stop only) Random entries on NQ, 50 runs (points/trade)  -0.76   0.33 65850 64050
+ trail 0.5R, no target Random entries on NQ, 50 runs (points/trade)  -1.33  -1.35 65850 64050
+   trail 1R, no target Random entries on NQ, 50 runs (points/trade)  -1.33  -0.77 65850 64050
+   trail 2R, no target Random entries on NQ, 50 runs (points/trade)  -1.03  -0.11 65850 64050
+start at +1R, trail 1R Random entries on NQ, 50 runs (points/trade)  -1.24  -0.37 65850 64050

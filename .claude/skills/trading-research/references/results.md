@@ -401,3 +401,12 @@ other k, % trails, profit-activated and profit-tightened trails. ORB E 0/13 beat
 all hold longer and have worse total R / drawdown in 2022–26; VOL 0/13; tightening to 1 ATR after +2–3R loses on every
 leg. IBS 0/10 (trailing instead of the next-day exit cuts 2020–26 profit 55–100%). T3 0/4 (5–20% trails).
 **Keep every current exit; don't re-test trailing stops.**
+
+## 19. Trailing stops on losing strategies (12 Dec 2026, `FINDINGS_2026-12-12_trailing_stops_on_losers.md`)
+
+The 10 Dec losing scalps (NQ/BTC round numbers, NQ night fade, BTC weekend gap; 76 settings) re-run with identical
+entries and 5 trailing exits (1R trail with target; 0.5/1/2R trail without; +1R-activated 1R trail): 0 of 380
+combinations profitable in both halves. Trails often shrink losses; the weekend-gap fade turns 2017–21 positive (+1.06%)
+but still loses in 2022–26. Random NQ entries: every trail worse than a plain stop. ORB E rules on the S&P 500 are
+positive anyway (+$2.39 / +$17 per MES trade); trails don't improve them. **An exit can't create an edge the entry
+doesn't have; don't try trailing stops on losing strategies again.**
