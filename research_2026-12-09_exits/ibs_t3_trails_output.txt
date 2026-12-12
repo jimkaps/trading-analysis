@@ -1,0 +1,21 @@
+IBS app rule at 15:50, GBP 2,000 a trade, Trading 212 costs. Score = GBP a year per GBP 1,000 of worst drawdown.
+                                  method days_held  GBP/yr 2013-19  GBP/yr 2020-26  worst DD 2013-19  worst DD 2020-26  score 2013-19  score 2020-26  beats base (score, both)  beats base (GBP/yr, both)
+        base: app rule (next 15:50 exit)       14%             139             234               182               220            764           1060                     False                      False
+               trail 0.5 ATR, max 5 days       22%             107               7               366               486            292             13                     False                      False
+              trail 0.5 ATR, max 10 days       22%             103              18               366               478            280             38                     False                      False
+                 trail 1 ATR, max 5 days       24%             112             -15               355               609            316            -25                     False                      False
+                trail 1 ATR, max 10 days       24%             108              -4               355               609            303             -6                     False                      False
+               trail 1.5 ATR, max 5 days       26%             143              30               378               429            379             70                     False                      False
+              trail 1.5 ATR, max 10 days       26%             139              31               378               504            367             61                     False                      False
+                 trail 2 ATR, max 5 days       26%             145              65               311               396            466            164                     False                      False
+                trail 2 ATR, max 10 days       26%             134              66               329               451            407            146                     False                      False
+trail 1 ATR, max 10 days, no Friday exit       52%             295              68               304               843            973             81                     False                      False
+trail 2 ATR, max 10 days, no Friday exit       56%             159             103               491               735            325            141                     False                      False
+
+T3 trend sleeve, GBP 2,000, ISA costs. Score = GBP a year per GBP 1,000 of worst drawdown.
+                      method invested  GBP/yr 2005-15  GBP/yr 2016-26  worst DD 2005-15  worst DD 2016-26  score 2005-15  score 2016-26  beats base (score, both)
+base (monthly 12-month rule)      70%             171             157               223               258            766            609                     False
+          trail 5% from peak      56%              87             104               255               294            341            353                     False
+         trail 10% from peak      65%             137              95               218               270            628            352                     False
+         trail 15% from peak      68%             152             134               220               292            689            458                     False
+         trail 20% from peak      69%             163             136               255               339            637            400                     False

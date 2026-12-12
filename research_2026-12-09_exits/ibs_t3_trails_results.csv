@@ -1,0 +1,17 @@
+method,days_held,GBP/yr 2013-19,GBP/yr 2020-26,worst DD 2013-19,worst DD 2020-26,score 2013-19,score 2020-26,"beats base (score, both)","beats base (GBP/yr, both)",strategy,invested,GBP/yr 2005-15,GBP/yr 2016-26,worst DD 2005-15,worst DD 2016-26,score 2005-15,score 2016-26
+base: app rule (next 15:50 exit),14%,139.0,234.0,182.0,220.0,764.0,1060.0,False,False,IBS,,,,,,,
+"trail 0.5 ATR, max 5 days",22%,107.0,7.0,366.0,486.0,292.0,13.0,False,False,IBS,,,,,,,
+"trail 0.5 ATR, max 10 days",22%,103.0,18.0,366.0,478.0,280.0,38.0,False,False,IBS,,,,,,,
+"trail 1 ATR, max 5 days",24%,112.0,-15.0,355.0,609.0,316.0,-25.0,False,False,IBS,,,,,,,
+"trail 1 ATR, max 10 days",24%,108.0,-4.0,355.0,609.0,303.0,-6.0,False,False,IBS,,,,,,,
+"trail 1.5 ATR, max 5 days",26%,143.0,30.0,378.0,429.0,379.0,70.0,False,False,IBS,,,,,,,
+"trail 1.5 ATR, max 10 days",26%,139.0,31.0,378.0,504.0,367.0,61.0,False,False,IBS,,,,,,,
+"trail 2 ATR, max 5 days",26%,145.0,65.0,311.0,396.0,466.0,164.0,False,False,IBS,,,,,,,
+"trail 2 ATR, max 10 days",26%,134.0,66.0,329.0,451.0,407.0,146.0,False,False,IBS,,,,,,,
+"trail 1 ATR, max 10 days, no Friday exit",52%,295.0,68.0,304.0,843.0,973.0,81.0,False,False,IBS,,,,,,,
+"trail 2 ATR, max 10 days, no Friday exit",56%,159.0,103.0,491.0,735.0,325.0,141.0,False,False,IBS,,,,,,,
+base (monthly 12-month rule),,,,,,,,False,,T3,70%,171.0,157.0,223.0,258.0,766.0,609.0
+trail 5% from peak,,,,,,,,False,,T3,56%,87.0,104.0,255.0,294.0,341.0,353.0
+trail 10% from peak,,,,,,,,False,,T3,65%,137.0,95.0,218.0,270.0,628.0,352.0
+trail 15% from peak,,,,,,,,False,,T3,68%,152.0,134.0,220.0,292.0,689.0,458.0
+trail 20% from peak,,,,,,,,False,,T3,69%,163.0,136.0,255.0,339.0,637.0,400.0

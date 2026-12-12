@@ -392,3 +392,12 @@ ORB E 2/2 $4,900 → $6,000 (2023–26 worst start $4,600; 20% of 12-month windo
 2/1 $1,500 → $2,100, and at its training-best 4/4 −$570 in 2023–26; event fade can't pass the evaluation. All −$40 to −$740/yr in
 2013–17 (fees). One account with several methods: noise; separate accounts add up. **Answer given: ORB E at 2/2.**
 
+## 18. Classic trailing stops on every strategy (12 Dec 2026, `FINDINGS_2026-12-12_trailing_stops.md`, `research_2026-12-09_exits/*_trails.py`)
+
+76 variants not covered by the 9 Dec exits work: chandelier (best price − k × ADR/ATR), close-based ATR ratchet at
+other k, % trails, profit-activated and profit-tightened trails. ORB E 0/13 beat E in all of 2013–19 / 2020–23 / 2024–26
+(tight trails −$3–11k/yr in 2020–26). London 211/205: 2/10 (no target: +$87 / +$156 / +$2,681 a year, t 1.05, mostly
+2026; start at +100, trail 150, no target: t 0.75); keep 211/205. BTC: SFP 3/13 and BB-B 4/13 win on R per trade, but
+all hold longer and have worse total R / drawdown in 2022–26; VOL 0/13; tightening to 1 ATR after +2–3R loses on every
+leg. IBS 0/10 (trailing instead of the next-day exit cuts 2020–26 profit 55–100%). T3 0/4 (5–20% trails).
+**Keep every current exit; don't re-test trailing stops.**
