@@ -7,7 +7,7 @@ How to run / pick up:
 - Price data is NOT in the repo: Dukascopy 1-minute index CFDs, `USATECHIDXUSD_20??_m1.pkl` (NQ) under `nq-es-edge-search/data/idx/` on the PC (path hard-coded in `vb_bt.py`, `event_fade_bt.py`, `volatile_moments.py`).
 - Python: pandas + numba (`vb_bt.py` grid mode runs 18,144 variants in a few minutes). Plots need matplotlib.
 - `results/vb_grid.csv.gz`, `results/grid_results.csv.gz`: full grids (gzip).
-- `nq_vol_breakout.pine` (v3, also at repo root) = TradingView "NQ Vol Breakout TEST"; `nq_event_fade.pine` = event-fade strategy (live alert runs v2, see the event-fade sections).
+- `nq_vol_breakout.pine` (v6, also at repo root) = TradingView "NQ Vol Breakout TEST"; `nq_event_fade.pine` = event-fade strategy (live alert runs v2, see the event-fade sections).
 
 ---
 
@@ -215,6 +215,7 @@ Chosen version: branch settings, no narrow filter, no entries after 10:30 (own m
 - Random 12-month start on Lucid (eval 3 / funded 1): median +$577, 33% of starts lose money.
 - Grid pick (hindsight) looks better everywhere (Lucid 4/3 +$33k, own 1 MNQ max DD $1.8k), but it was chosen knowing the answer.
 - 2026-12-09: TradingView script v3 defaults = branch settings, filter off, last entry 10:30. Deep backtest Jan 2024 - Nov 25 2026: TV 562 trades +$11,732 vs Python 556 trades +$11,758; TV max DD $2,139 (to 9 Dec 2026: 570 trades, +$10,659).
+- 2026-12-13: script v6 and a live notify-only TradingView alert (MNQ1! 1m, order fills + alert() calls, no webhook). v6: average range = up to 14 sessions, minimum 8 (a 1m chart loads only ~13); skips a partly loaded first session; adds a "NO ENTRY by the cutoff" message. Latest 8 deep-backtest trades identical to v3 (573 trades to 10 Dec).
 
 ## Smoother funded cash: one Lucid account per strategy (2026-12-09)
 [vb_smooth.py](vb_smooth.py) / [vb_smooth.txt](vb_smooth.txt), chart [funded_multi_account.png](funded_multi_account.png). Lucid Flex 50K rules as before, 2019 - Nov 2026.

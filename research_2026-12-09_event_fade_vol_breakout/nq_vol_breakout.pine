@@ -50,11 +50,14 @@ lastMean(a, n) =>
     s / n
 
 // ---------- Session ranges ----------
+// A 1-minute chart (and an alert on it) loads only ~13 sessions, so the average uses the last 14 sessions or, if fewer
+// are loaded, all of them once there are 8 (same rule as the Python backtest: rolling 14, minimum 8).
 var ranges  = array.new_float()
 var int   sessDay = na
 var float sHi = na
 var float sLo = na
 var int   sLastM = na
+var int   sFirstM = na
 var float bu = na
 var float bd = na
 var float adr = na
@@ -64,20 +67,22 @@ var bool  armed = false
 var bool  traded = false
 var bool  filtered = false
 var int   closedAtStart = 0
+var bool  cancelSent = false
 
 newSess = inRTH and (na(sessDay) or dKey != sessDay)
 if newSess
     // finish the previous session; a session counts only if it ran past 13:21 (60% of the day), as in the backtest
-    if not na(sHi) and sLastM >= RTH_START + 231
+    if not na(sHi) and sLastM >= RTH_START + 231 and sFirstM <= RTH_START + 5
         array.push(ranges, sHi - sLo)
         if array.size(ranges) > 200
             array.shift(ranges)
     sessDay := dKey
+    sFirstM := m
     sHi := high
     sLo := low
     n = array.size(ranges)
     prng := n > 0 ? array.get(ranges, n - 1) : na
-    adr  := n >= adrLen ? lastMean(ranges, adrLen) : na
+    adr  := n >= math.min(8, adrLen) ? lastMean(ranges, math.min(n, adrLen)) : na
     avgN := n >= nAvg ? lastMean(ranges, nAvg) : na
     filtered := useNarrow and not (prng < avgN)
     bandW = bandBase == "Average range" ? adr : prng
@@ -85,6 +90,7 @@ if newSess
     bd := open - kBand * bandW
     armed := not na(prng) and not na(adr) and not filtered
     traded := false
+    cancelSent := false
     closedAtStart := strategy.closedtrades
 else if inRTH
     sHi := math.max(sHi, high)
@@ -113,6 +119,9 @@ if armed and not traded and inRTH and not pastExit and strategy.position_size ==
 if armed and inRTH and m >= lastEntryM and strategy.position_size == 0
     strategy.cancel("Long")
     strategy.cancel("Short")
+    if not traded and not cancelSent and not pastExit
+        alert(tag + "NO ENTRY by the cutoff: cancel both stop orders, no trade today", alert.freq_once_per_bar_close)
+        cancelSent := true
 
 // Stop and target measured from the actual fill (attached as soon as the entry orders are out)
 if armed
@@ -129,7 +138,7 @@ if armed
 
 if newSess
     msg = filtered ? "no trade today (yesterday's range " + px(prng) + " not below its " + str.tostring(nAvg) + "-day average " + px(avgN) + ")" :
-         armed ? "buy stop " + px(bu) + " | sell stop " + px(bd) + " | stop " + px(slPts) + " pts | target " + (tpADR > 0 ? px(tpPts) + " pts" : "none, flat 15:55") :
+         armed ? "buy stop " + px(bu) + " | sell stop " + px(bd) + " | stop " + px(slPts) + " pts | target " + (tpADR > 0 ? px(tpPts) + " pts" : "none, flat 15:55") + " | cancel if not filled by " + str.tostring(lastEntry) + " NY" :
          "no trade today (not enough history)"
     alert(tag + msg, alert.freq_once_per_bar_close)
 
