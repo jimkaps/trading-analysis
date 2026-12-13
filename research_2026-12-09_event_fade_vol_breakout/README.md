@@ -189,23 +189,34 @@ Fixed in the Pine (v2): on US half-days the session ends at 13:00, so pending st
 
 **Verdict:** TradingView confirms the Python result for 2024-26. The grid doesn't find anything clearly better than the branch pick; the only change worth forward-testing is the 10:30 last-entry cutoff. The 2013-17 loss is the main risk: the edge has existed only since 2018.
 
-## Other volatile moments + volume (2026-12-09, `volatile_moments.py` -> `volatile_moments_*.txt`)
-Same v2 rule (k3 L10 W60 skip 0.05, 1x stop/target, exit slot+150 min), Dukascopy NQ 5m 2013-Nov 2026.
-- Works only at the scheduled 08:30 / 14:00 releases (2019+ ~18 trades/yr, +$1.2k/yr at 1 MNQ).
-- Every other moment loses or is flat in most periods:
-  - 10:00 / 09:30 / 09:45 / 10:30 slots;
-  - pre-market, the open, midday, afternoon and the close;
-  - Asia evening and the European night;
-  - all RTH non-event spikes (2019+ -$1.2k/yr);
-  - unscheduled headline spikes (range >= 3-6x the last hour), RTH or overnight.
-  S&P data shows the same pattern. After-hours earnings (16:15-16:45) can't be tested: the CFD data has no bars there after 2018.
-- Reading: the fade works because a scheduled number makes a one-off overreaction that then settles. Unscheduled
-  spikes carry real news and keep going.
-- Volume (Dukascopy tick volume) on v2 trades, cut at the 2019-22 median:
-  - event-bar volume, trigger-bar volume (vs slot or vs the event bar) and trigger/event terciles all flip sign
-    between 2019-22 and Apr 2024+;
-  - same verdict as the volume test on ORB Trail (2026-11-07). Rejected.
-- Earlier round: volatility regime (ATR percentile), gap, IBS and 5-day return filters were already rejected.
+## Other volatile moments + volume (2026-12-09, corrected 2026-12-13)
+[volatile_moments.py](volatile_moments.py) -> [NQ tables](results/volatile_moments_USATECHIDXUSD.txt), [S&P tables](results/volatile_moments_USA500IDXUSD.txt).
+Same v2 rule at other times of day (k3 L10 W60 skip 0.05, 1x stop/target, exit slot + 150 min, 15:55 cap for slots up to 14:00),
+Dukascopy 5m 2013 - Nov 2026. The 08:30 + 14:00 row reproduces v2 (2019+ 141 trades, +0.30R, t 4.1, +$1.2k/yr per MNQ).
+
+| Moment (NQ, 2019+) | Trades/yr | Net R | t | R before costs | $/yr, 1 MNQ |
+|---|---|---|---|---|---|
+| **08:30 + 14:00 (v2)** | 17.8 | **+0.30** | 4.1 | +0.32 | +1,197 |
+| 10:00 | 1.5 | -0.24 | -0.9 | -0.23 | +17 |
+| 10:30 | 1.5 | +0.40 | 1.7 | +0.42 | +112 |
+| Pre-market 07:00-08:25 | 35.5 | -0.10 | -1.7 | -0.06 | -152 |
+| Midday 10:05-13:55 (without 10:30) | 70.5 | -0.05 | -1.2 | -0.02 | -1,057 |
+| Afternoon 14:05-15:45 | 43.4 | -0.03 | -0.7 | -0.01 | -288 |
+| Evening 18:00-23:55 | 124.4 | -0.08 | -2.8 | -0.03 | -495 |
+| Overnight 00:00-03:55 | 93.6 | -0.09 | -2.4 | -0.03 | -561 |
+| Unscheduled spike, >= 3x the last hour, 09:35-15:45 | 106.9 | -0.08 | -2.5 | -0.05 | -1,009 |
+| Unscheduled spike, >= 4x the last hour, 09:35-15:45 | 28.4 | -0.15 | -2.5 | -0.12 | -608 |
+
+- No other moment with a usable number of trades makes money. Most are about zero before costs and negative after; the
+  larger unscheduled spikes lose even before costs. S&P (MES costs) agrees: v2 slots +0.16R t 2.2, all other sessions <= 0
+  or flat.
+- 10:30 is positive on NQ (12 trades) and S&P (18 trades) since 2019 but negative in 2013-18 on both. Too few trades to
+  use. 09:30 and 09:45 also have under 10 NQ trades since 2019.
+- After-hours earnings (16:15-16:45) can't be tested: the CFD data has no bars there after 2017.
+- Volume (Dukascopy tick volume, a proxy for futures volume), cut at the 2019-22 median: for event-bar volume, trigger-bar
+  volume vs its slot, and trigger/event volume, the NQ half that was better in 2019-22 was worse from Apr 2024. Rejected.
+- Correction 2026-12-13: the first run closed 14:00 trades at 16:30 instead of 15:55 and charged S&P trades the NQ cost.
+  Both fixed; the verdict did not change.
 
 ### Vol breakout: prop account vs own money (2019 - Nov 2026)
 [vb_funded.py](vb_funded.py) / [vb_funded.txt](vb_funded.txt), chart [vb_funded_vs_own.png](vb_funded_vs_own.png). Same Lucid Flex 50K rules as the event-fade study.

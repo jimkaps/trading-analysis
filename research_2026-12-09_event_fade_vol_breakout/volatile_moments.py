@@ -2,8 +2,8 @@
 
 Same rule as live v2 everywhere: spike bar = 5m bar with range >= k x mean range of the same slot over the previous
 L days (k 3, L 10); fade the first close beyond the bar within W 60 min; skip if that close is < 0.05 x range
-beyond; stop = target = 1 x range; time exit = slot + 150 min (capped at 16:55 for day slots, 23:55 for evening);
-one position at a time per family. Costs 1.12 pts (1 MNQ).
+beyond; stop = target = 1 x range; time exit = slot + 150 min (capped at 15:55 for slots up to 14:00, 16:55 for later ones, 23:55 for evening);
+one position at a time per family. Costs 1.12 pts (1 MNQ) or 0.75 pts (1 MES).
 
 Part A: families of slots (pre-market, open, midday, after-hours earnings, overnight ...), plus an intraday
         'spike vs recent bars' definition that catches unscheduled headline moves.
@@ -18,7 +18,9 @@ import pandas as pd
 from numba import njit
 
 DATA = 'C:/Users/jimka/work/nq-es-edge-search/data/idx'
-COST = 1.12
+COST = 1.12      # NQ points per MNQ round trip (2 ticks + $1.24)
+PV = 2.0         # $ per point
+SPX_COST, SPX_PV = 0.75, 5.0     # MES: 2 ticks (0.5) + $1.24 / $5
 PERIODS = {'2013-18': ('2013-01-01', '2019-01-01'), '2019-22': ('2019-01-01', '2023-01-01'),
            '2023-Mar24': ('2023-01-01', '2024-04-01'), 'Apr24+': ('2024-04-01', '2027-01-01')}
 
@@ -103,7 +105,7 @@ class Eng:
         pts = s * (pout - pin) - COST
         idx = self.b.index
         return pd.DataFrame({'event': idx[evi], 'entry': idx[ei] + pd.Timedelta(minutes=5), 'side': s,
-                             'slot': self.MIN[evi], 'rg': rg, 'pts': pts, 'usd': pts * 2, 'r': pts / rg,
+                             'slot': self.MIN[evi], 'rg': rg, 'pts': pts, 'usd': pts * PV, 'gross_r': (pts + COST) / rg, 'r': pts / rg,
                              'ev_rv': self.V[evi] / self.slot_v[evi],          # event-bar volume vs its slot
                              'tr_rv': self.V[ei] / self.V[evi],                # trigger-bar volume vs event bar
                              'tr_slot_rv': self.V[ei] / self.slot_v[ei],       # trigger-bar volume vs its slot
@@ -126,24 +128,28 @@ def line(name, t):
         out += f' | {len(x):4d} {x.r.mean() if len(x) else np.nan:+.2f}R t{tstat(x.r):5.1f}' if len(x) else f' | {0:4d}   --       '
     yrs = 2026.92 - 2019
     x = per(t, '2019-01-01', '2027-01-01')
-    out += f' || 2019+ {len(x) / yrs:5.1f}/yr ${x.usd.sum() / yrs:6.0f}/yr'
+    out += f' || 2019+ {len(x) / yrs:5.1f}/yr ${x.usd.sum() / yrs:6.0f}/yr {x.r.mean():+.2f}R t{tstat(x.r):5.1f} gross {x.gross_r.mean():+.2f}R'
     return out
 
 
-HDR = f'{"":34s}' + ''.join(f' | {p:>18s}' for p in PERIODS) + ' || 2019+ (1 MNQ)'
+HDR = f'{"":34s}' + ''.join(f' | {p:>18s}' for p in PERIODS) + ' || 2019+ (1 micro contract), gross R = before costs'
 
 
 def ex_day(m):
+    if m <= 840:
+        return min(m + 150, 955)          # 08:30 -> 11:00, 14:00 -> 15:55 like the live script
     return min(m + 150, 1015) if m < 1020 else min(m + 150, 1435)
 
 
 if __name__ == '__main__':
     import sys
     sym = sys.argv[1] if len(sys.argv) > 1 else 'USATECHIDXUSD'
+    if sym.startswith('USA500'):
+        COST, PV = SPX_COST, SPX_PV
     b = load(sym)
     E = Eng(b)
     M = E.MIN
-    spike = E.rng >= 3.0 * E.slot_r
+    spike = (E.rng >= 3.0 * E.slot_r) & (E.rng > 0)
     out = [f'{sym}  bars {len(b)}  {b.index[0]} .. {b.index[-1]}', '', 'PART A - fade the spike bar at other times (k3 L10 W60 skip0.05, 1x stop/target)', HDR]
 
     fam = {
@@ -198,9 +204,6 @@ if __name__ == '__main__':
     q1, q2 = dev.tr_rv.quantile([1 / 3, 2 / 3])
     for lo, hi, lab in [(-1, q1, 'low'), (q1, q2, 'mid'), (q2, 1e9, 'high')]:
         out.append(line(f'trigger/event vol tercile {lab}', live[(live.tr_rv > lo) & (live.tr_rv <= hi)]))
-    live.to_csv('vm_live_trades.csv', index=False)
-    for name, t in res.items():
-        pass
     txt = '\n'.join(out)
     print(txt)
     open(f'volatile_moments_{sym}.txt', 'w').write(txt)
