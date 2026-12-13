@@ -111,6 +111,13 @@ paper test, roll dates and what can go wrong: [LUCID_AUTOMATION.md](LUCID_AUTOMA
    at the cap level) from the alert.
 5. When one side fills, cancel the other. Don't move the stop or target.
 6. At 15:55 New York close anything still open (the alert tells you). Lucid flattens at 16:45 New York anyway.
+   - **Early-close days: no exit alert comes.** When CME equity futures stop at 13:00 or 13:15 New York (18:00 /
+     18:15 London), there is no 15:55 bar, so the script's time exit never fires and it keeps the trade. Seen live on
+     26 and 27 Nov 2026: both trades stayed open in the alert log and "exited" at the cap after the reopen, the
+     second one after the weekend. **Skip these days, or close by hand and cancel all orders before the halt.**
+   - Next ones: **24 Dec 2026** (13:15), then 18 Jan and 15 Feb 2027 (13:00). In general: US federal holidays on
+     which CME still trades, the day after Thanksgiving, Christmas Eve and around 4 July. Check the CME calendar.
+   - `nq_orb_prop.pine` is not fixed for this, and the TradersPost flatten order has the same gap.
 
 *Evaluation*
 7. Pass = $3,000 profit with best day ≤ 40% (the cap guarantees that part); usually at least 3 trading days.
