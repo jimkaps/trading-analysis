@@ -1,0 +1,18 @@
+BNB days 43 bars 61105 of 61920 failed requests 0 2023-01-18
+XRP days 158 bars 226622 of 227520 failed requests 0 2023-01-02
+DOGE days 182 bars 258724 of 262080 failed requests 0 2023-01-05
+ADA days 126 bars 180494 of 181440 failed requests 0 2023-01-12
+AVAX days 132 bars 183682 of 190080 failed requests 0 2023-01-11
+LINK days 120 bars 171180 of 172800 failed requests 0 2023-01-12
+LTC days 140 bars 200407 of 201600 failed requests 0 2023-01-02
+DOT days 118 bars 159375 of 169920 failed requests 0 2023-01-14
+BCH days 145 bars 204985 of 208800 failed requests 0 2023-01-14
+ETC days 149 bars 207704 of 214560 failed requests 0 2023-01-04
+ATOM days 114 bars 159552 of 164160 failed requests 0 2023-01-14
+FIL days 232 bars 317571 of 334080 failed requests 0 2023-01-12
+NEAR days 148 bars 203037 of 213120 failed requests 0 2023-01-14
+UNI days 167 bars 212252 of 240480 failed requests 0 2023-01-14
+AAVE days 130 bars 173798 of 187200 failed requests 0 2023-01-14
+TRX days 36 bars 49787 of 51840 failed requests 0 2023-02-08
+MATIC days 65 bars 92551 of 93600 failed requests 0 2023-01-12
+DONE

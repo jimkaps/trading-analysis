@@ -1,0 +1,80 @@
+
+== FROZEN 2%/60m (1, ('pct', 2), 60, 0.0)
+  17 new coins                   611/yr avg  +50.1bp t +2.92 win 67% | $/yr  +3061 closedDD  -2498 openDD  -7878 max open 17 | ex best 10 days  +6431 worst day -1896 days 483
+  old 3 coins                     75/yr avg  +74.7bp t +4.44 win 69% | $/yr   +561 closedDD   -194 openDD   -494 max open  3 | ex best 10 days  +1011 worst day -194 days 168
+  all 20                         686/yr avg  +52.8bp t +3.21 win 67% | $/yr  +3622 closedDD  -2604 openDD  -8345 max open 20 | ex best 10 days  +7666 worst day -1888 days 504
+   by year {2023: (823, np.float64(59.6), np.float64(2.9)), 2024: (739, np.float64(54.6), np.float64(1.6)), 2025: (428, np.float64(2.1), np.float64(0.0)), 2026: (401, np.float64(73.6), np.float64(2.7))} coins positive 17 /17
+   2x cost              n 2391 avg +43.1bp t +2.51
+   5bp through          n 2311 avg +49.6bp t +2.85
+   10bp through         n 2200 avg +46.0bp t +2.57
+   short side (info)    n 1663 avg -103.2bp t -4.40
+   random entries: mean -6.1bp, best of 300 +0.6bp
+
+== PICK A (1, ('pct', 4), 120, 1.0)
+  17 new coins                   152/yr avg +183.5bp t +4.51 win 80% | $/yr  +2788 closedDD  -1625 openDD  -7401 max open 16 | ex best 10 days  +5950 worst day -1377 days 143
+  old 3 coins                     13/yr avg +246.4bp t +5.84 win 85% | $/yr   +327 closedDD    -67 openDD   -318 max open  3 | ex best 10 days   +370 worst day -67 days 34
+  all 20                         165/yr avg +188.5bp t +5.05 win 81% | $/yr  +3116 closedDD  -1625 openDD  -7654 max open 19 | ex best 10 days  +6855 worst day -1169 days 145
+   by year {2023: (173, np.float64(197.3), np.float64(3.5)), 2024: (245, np.float64(205.3), np.float64(4.0)), 2025: (103, np.float64(74.8), np.float64(0.5)), 2026: (74, np.float64(230.0), np.float64(6.3))} coins positive 17 /17
+   2x cost              n 595 avg +179.0bp t +4.39
+   5bp through          n 581 avg +175.9bp t +4.22
+   10bp through         n 563 avg +174.5bp t +4.30
+   short side (info)    n 277 avg -664.7bp t -1.63
+   random entries: mean -6.8bp, best of 300 +11.4bp
+
+== PICK B (15, ('pct', 2.5), 120, 0.0)
+  17 new coins                  1881/yr avg  +19.8bp t +2.13 win 59% | $/yr  +3721 closedDD  -3348 openDD  -8470 max open 17 | ex best 10 days  +7240 worst day -3213 days 892
+  old 3 coins                    209/yr avg  +29.8bp t +3.23 win 57% | $/yr   +624 closedDD   -316 openDD   -672 max open  3 | ex best 10 days  +1237 worst day -182 days 371
+  all 20                        2090/yr avg  +20.8bp t +2.31 win 59% | $/yr  +4345 closedDD  -3487 openDD  -8997 max open 20 | ex best 10 days  +8805 worst day -3395 days 907
+   by year {2023: (2015, np.float64(37.3), np.float64(2.8)), 2024: (2358, np.float64(28.0), np.float64(1.6)), 2025: (1705, np.float64(-6.1), np.float64(-0.2)), 2026: (1285, np.float64(11.6), np.float64(0.8))} coins positive 15 /17
+   2x cost              n 7363 avg +12.8bp t +1.38
+   5bp through          n 7012 avg +15.7bp t +1.64
+   10bp through         n 6598 avg +12.5bp t +1.26
+   short side (info)    n 6630 avg -31.1bp t -4.15
+   random entries: mean -4.6bp, best of 300 +1.9bp
+
+GRID new coins 2023+: share mean>0 0.81 rank corr design t vs test t 0.75 design mean vs test mean 0.87
+lag 1, time exit: avg bp | $/yr per $1k a fill | t
+mean2 
+ h      5      15     30     60     120    240
+d                                            
+1.00   4.0   11.5   15.9   16.0   20.4   28.2
+1.25   7.0   20.2   22.6   24.7   29.6   44.1
+1.50   8.0   25.2   27.4   28.6   29.0   47.5
+1.75  10.2   30.2   35.0   39.3   40.3   58.7
+2.00  18.1   38.6   43.9   50.1   50.8   73.4
+2.50  34.8   57.9   63.7   82.8   86.8  119.6
+3.00  44.0   76.5   84.8  112.9  124.6  159.9
+4.00  84.6  109.3  140.1  159.9  198.1  237.0
+usd_yr 
+ h        5       15      30      60      120     240
+d                                                   
+1.00  1786.6  4364.9  5451.0  4933.0  5658.0  7004.1
+1.25  1682.9  4209.1  4321.6  4374.8  4841.8  6675.7
+1.50  1207.2  3322.9  3336.4  3270.7  3098.5  4809.0
+1.75  1057.3  2768.6  2985.8  3172.5  3069.6  4281.0
+2.00  1394.3  2635.6  2806.6  3060.9  2951.4  4112.5
+2.50  1660.9  2444.9  2549.9  3237.7  3229.9  4356.1
+3.00  1408.4  2166.4  2302.6  3011.1  3169.7  4003.0
+4.00  1507.7  1717.5  2146.8  2397.1  2874.7  3419.8
+t2 
+ h     5    15   30   60   120  240
+d                                 
+1.00  1.3  3.2  4.4  3.4  3.4  3.4
+1.25  1.3  3.4  3.5  3.4  3.4  3.9
+1.50  1.0  2.8  2.8  2.7  2.3  3.4
+1.75  0.9  2.5  2.6  2.9  2.6  3.4
+2.00  1.4  2.6  2.6  2.9  2.7  3.6
+2.50  1.8  2.7  2.6  3.6  3.3  4.3
+3.00  1.4  2.6  2.5  3.8  3.6  4.7
+4.00  1.7  2.2  2.7  3.5  3.9  4.7
+fills/yr {1.0: 3088.0, 1.25: 1770.0, 1.5: 1143.0, 1.75: 808.0, 2.0: 611.0, 2.5: 391.0, 3.0: 267.0, 4.0: 150.0}
+best by test t (hindsight!)
+      lag kind     d    h   tp     n   mean     t   pt     pm      n2  mean2   t2  usd_yr
+142    1  pct   4.0  240  0.5  1307  139.1  10.6  9.7  167.3   665.0  146.0  7.0  2479.3
+214    1   sd  32.0  240  0.5   390  134.6   3.8  3.8  163.9   758.0  102.7  5.9  1989.2
+139    1  pct   4.0  120  0.5  1325  129.7  12.8  9.4  148.2   665.0  133.6  5.9  2268.8
+143    1  pct   4.0  240  1.0  1077  238.0  10.7  9.5  171.5   595.0  213.1  5.8  3238.4
+125    1  pct   3.0  240  1.0  2037  133.3   8.9  8.6  123.2  1048.0  136.5  5.7  3653.0
+124    1  pct   3.0  240  0.5  2466   84.2   9.8  8.8  105.4  1181.0   92.6  5.6  2792.0
+107    1  pct   2.5  240  1.0  3215   99.9   8.8  8.2   83.5  1543.0   99.7  5.5  3929.7
+211    1   sd  32.0  120  0.5   391  129.6   3.9  3.8  153.9   758.0   95.2  5.4  1844.0

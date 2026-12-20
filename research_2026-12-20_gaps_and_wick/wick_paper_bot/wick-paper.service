@@ -1,0 +1,12 @@
+[Unit]
+Description=Wick catcher mix PAPER bot: original + deep max 2 (public prices only, no orders)
+
+[Service]
+WorkingDirectory=%h/wick_paper_bot
+ExecStart=%h/wick_paper_bot/venv/bin/python -u bot.py
+Restart=always
+RestartSec=10
+Nice=10
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,11 @@
+test,period,missing_ticker,no_price_at_event,no_volume_spike,ok,short_history,window_not_complete
+T1,design,52,12,1,94,13,0
+T1,validation,15,9,5,152,20,0
+T2,design,52,12,1,94,13,0
+T2,validation,15,9,5,150,20,2
+T3,design,30,2,1,13,0,0
+T3,validation,14,4,0,75,2,0
+T4,design,19,4,3,38,0,0
+T4,validation,3,2,1,44,0,0
+T5,design,27,5,1,31,0,0
+T5,validation,12,0,1,41,0,0

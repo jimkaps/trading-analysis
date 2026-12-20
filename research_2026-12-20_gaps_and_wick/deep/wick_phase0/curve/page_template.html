@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wick catcher P&amp;L curve</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--s:#fff;--t:#191919;--t2:#666;--g:#e7e7e7;--b:#c2c2c2;--c1:#257de0;--c2:#f47230}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--s:#191919;--t:#efefef;--t2:#9c9c9c;--g:#303030;--b:#474747;--c1:#338ced;--c2:#e76624}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--t);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:900px;margin:0 auto;padding:24px 16px}
+h1{font-size:20px;margin:0}h2{font-size:15px;margin:0}
+.sub{color:var(--t2);font-size:13px;margin:2px 0 14px}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 16px}
+.k div{background:var(--s);border-radius:8px;padding:12px}.k span{display:block;color:var(--t2);font-size:13px}.k b{font-size:24px;font-weight:600}
+section{background:var(--s);border-radius:8px;padding:16px;margin-bottom:16px;position:relative}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--t2);font-size:12px}svg text.v{fill:var(--t);font-weight:600}
+#tip{position:absolute;pointer-events:none;background:var(--s);border:1px solid var(--b);border-radius:6px;padding:6px 9px;font-size:12px;white-space:nowrap;display:none}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:6px 4px;border-bottom:1px solid var(--g)}td:first-child,th:first-child{text-align:left}
+th{color:var(--t2);font-weight:400;font-size:13px}
+</style></head><body><main>
+<h1>Wick catcher: backtest P&amp;L</h1>
+<p class="sub">ETH and SOL on Phemex prices, Jan 2023 to Nov 2026. $1,000 per trade, no compounding, after costs. Backtest, not live results.</p>
+<div class="k">__TILES__</div>
+<section id="box"><h2>Cumulative profit</h2><p class="sub">Closed trades</p><div id="a"></div>
+<h2 style="margin-top:18px">Drawdown from the last profit high</h2><p class="sub">Includes open trades, at each day's worst minute</p><div id="b"></div><div id="tip"></div></section>
+<section><h2>By year</h2><table><tr><th>Year</th><th>Trades</th><th>Win rate</th><th>Profit</th></tr>__ROWS__</table></section>
+</main>
+<script>
+const D=__DATA__;
+const T0=Date.UTC(2023,0,1)/1e3,T1=Date.UTC(2026,11,1)/1e3,box=document.getElementById('box'),tip=document.getElementById('tip');
+const m=v=>(v<0?'-':v>0?'+':'')+'$'+Math.abs(Math.round(v)).toLocaleString('en-US');
+let W,g;
+function at(a,t){let r=null;for(const p of a){if(p[0]>t)break;r=p}return r}
+function plot(id,pts,step,lo,hi,ticks,col,H,label,marks){
+  const L=52,R=58,x=t=>L+(t-T0)/(T1-T0)*(W-L-R),y=v=>10+(hi-v)/(hi-lo)*(H-34);
+  let s='';
+  for(const v of ticks)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--${v?'g':'b'})"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v<0?'-':''}$${Math.abs(v).toLocaleString('en-US')}</text>`;
+  for(let q=2023;q<2027;q++)s+=`<text x="${x(Date.UTC(q,0,1)/1e3)}" y="${H-4}">${q}</text>`;
+  let p=`M${x(T0)},${y(0)}`;
+  for(const q of pts)p+=step?`H${x(q[0])}V${y(q[1])}`:`L${x(q[0])},${y(q[1])}`;
+  if(step)p+=`H${x(T1)}`;
+  s+=`<path d="${p}L${x(T1)},${y(0)}Z" style="fill:${col}" opacity=".1"/><path d="${p}" fill="none" style="stroke:${col}" stroke-width="2" stroke-linejoin="round"/>`+marks(x,y)+`<line class="h" y1="10" y2="${H-24}" style="stroke:var(--t2)" visibility="hidden"/>`;
+  document.getElementById(id).innerHTML=`<svg role="img" aria-label="${label}" viewBox="0 0 ${W} ${H}" height="${H}">${s}</svg>`;
+  return {L,R};
+}
+function draw(){
+  W=box.clientWidth-32;
+  const e=D.eq[D.eq.length-1],w=D.dd.reduce((a,b)=>b[1]<a[1]?b:a),day=new Date(w[0]*1e3).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+  g=plot('a',D.eq,1,-100,2000,[0,500,1000,1500,2000],'var(--c1)',300,'Cumulative profit, ending at '+m(e[1]),(x,y)=>`<circle cx="${x(T1)}" cy="${y(e[1])}" r="4.5" style="fill:var(--c1);stroke:var(--s)" stroke-width="2"/><text class="v" x="${x(T1)+8}" y="${y(e[1])+4}">${m(e[1])}</text>`);
+  plot('b',D.dd,0,-450,0,[0,-200,-400],'var(--c2)',170,'Drawdown, worst '+m(w[1])+' on '+day,(x,y)=>`<text class="v" x="${x(w[0])-8}" y="${y(w[1])+4}" text-anchor="end">${m(w[1])}, ${day}</text>`);
+}
+const hide=()=>{tip.style.display='none';document.querySelectorAll('.h').forEach(l=>l.setAttribute('visibility','hidden'))};
+box.onpointermove=e=>{
+  const r=box.getBoundingClientRect(),px=e.clientX-r.left-16,f=(px-g.L)/(W-g.L-g.R);
+  if(f<0||f>1)return hide();
+  const t=T0+f*(T1-T0),q=at(D.eq,t),d=at(D.dd,t);
+  document.querySelectorAll('.h').forEach(l=>{l.setAttribute('x1',px);l.setAttribute('x2',px);l.setAttribute('visibility','visible')});
+  tip.innerHTML=`<b>${new Date(t*1e3).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}</b><br>Profit ${m(q?q[1]:0)}<br>Drawdown ${m(d?d[1]:0)}`;
+  tip.style.display='block';tip.style.left=Math.min(px+28,r.width-tip.offsetWidth-8)+'px';tip.style.top=(e.clientY-r.top+14)+'px';
+};
+box.onpointerleave=hide;draw();addEventListener('resize',draw);
+</script></body></html>
