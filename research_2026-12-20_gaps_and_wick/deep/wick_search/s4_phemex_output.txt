@@ -1,0 +1,13 @@
+coins with Phemex data 17 missing []
+FROZEN Binance  trades  2390 avg  +51.7bp t +3.02 win 67% worst -32.3%  by year {2023: (823, np.float64(59.6)), 2024: (739, np.float64(54.6)), 2025: (427, np.float64(2.3)), 2026: (401, np.float64(82.6))}
+FROZEN Phemex   trades  2013 avg  +34.1bp t +1.75 win 64% worst -28.1%  by year {2023: (643, np.float64(40.5)), 2024: (674, np.float64(29.2)), 2025: (368, np.float64(-6.1)), 2026: (328, np.float64(76.9))}
+   Phemex, 5bp through: n 1955 avg +34.1bp t +1.70
+   Phemex, 10bp through: n 1878 avg +31.2bp t +1.51
+   Binance trades that also fill on Phemex within ~5 min: 78%
+   per coin Phemex (n, avg): {'AAVE': (101, 53), 'ADA': (130, 29), 'ATOM': (87, -9), 'AVAX': (121, 48), 'BCH': (135, 16), 'BNB': (35, 25), 'DOGE': (197, 10), 'DOT': (99, -8), 'ETC': (114, 23), 'FIL': (228, 31), 'LINK': (111, 53), 'LTC': (120, 49), 'MATIC': (58, 30), 'NEAR': (133, 48), 'TRX': (31, 97), 'UNI': (134, 31), 'XRP': (179, 77)}
+PICK A Binance  trades   594 avg +184.8bp t +4.53 win 80% worst -19.5%  by year {2023: (173, np.float64(197.3)), 2024: (245, np.float64(205.3)), 2025: (103, np.float64(74.8)), 2026: (73, np.float64(241.8))}
+PICK A Phemex   trades   537 avg +175.5bp t +4.22 win 80% worst -19.7%  by year {2023: (155, np.float64(186.6)), 2024: (221, np.float64(184.6)), 2025: (103, np.float64(103.1)), 2026: (58, np.float64(239.6))}
+   Phemex, 5bp through: n 526 avg +173.9bp t +4.19
+   Phemex, 10bp through: n 512 avg +170.8bp t +4.05
+   Binance trades that also fill on Phemex within ~5 min: 83%
+   per coin Phemex (n, avg): {'AAVE': (23, 147), 'ADA': (25, 98), 'ATOM': (22, 121), 'AVAX': (33, 193), 'BCH': (27, 188), 'BNB': (11, 309), 'DOGE': (58, 290), 'DOT': (31, 164), 'ETC': (30, 145), 'FIL': (60, 88), 'LINK': (33, 225), 'LTC': (33, 168), 'MATIC': (14, 159), 'NEAR': (41, 193), 'TRX': (8, 92), 'UNI': (30, 107), 'XRP': (58, 211)}

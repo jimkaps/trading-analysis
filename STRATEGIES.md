@@ -154,6 +154,13 @@ all on; IBS on watch (12 months −£17, £131 below peak). See `FINDINGS_2026-1
 
 ## Candidate under test (not live)
 
+**Crypto wick catcher mix, original + deep max 2 (20 Dec 2026)** ([FINDINGS_2026-12-20_wick_catcher_mix.md](FINDINGS_2026-12-20_wick_catcher_mix.md)): original rule on ETH and SOL
+(post-only buy 2% below the previous 1-minute close, market sell 60 minutes after the fill) plus the deep rule on 16 other
+coins (buy 4% below, sell at the price before the drop, else market after 120 minutes; at most 2 deep trades open);
+$1,000 a trade, no stop. Backtest on Phemex prices 2023–Nov 2026: +$5,340 on $4,000, worst drop with open trades −31%.
+Running as a paper bot on the Pi (`~/wick_paper_bot`, service `wick-paper`) with TradingView watch-only alerts. Needs
+resting orders: by hand, one minute late, the edge is mostly gone. Replaces the 1.5% BTC version below for new work.
+
 **BTC wick catcher** (`execution/wick_catcher.py`): every minute, a post-only buy 1.5% below the previous
 1-minute close; sell at market 15 minutes after a fill; no stop. Positive in 2020–22, 2023–24, 2025–26 and on
 Phemex's own data, but lumpy, getting rarer, and single trades have lost 12–17% on crash days. Only as a small

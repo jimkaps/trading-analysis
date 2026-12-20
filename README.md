@@ -1,7 +1,7 @@
 # Trading research (jimkaps/trading-analysis)
 
 Backtests and live-strategy notes: NQ/MNQ, ES, gold, BTC, QQQ/Nasdaq-100 CFD. Data: Dukascopy 1-minute (2013–26),
-Binance and Phemex (BTC), Yahoo (daily). Updated 10 Dec 2026.
+Binance and Phemex (BTC), Yahoo (daily). Updated 20 Dec 2026.
 
 **Before testing anything new, check [Already tested](#already-tested-verdicts) below.** About 97,400 strategy versions
 have been tested; the full list with numbers is
@@ -20,7 +20,8 @@ If an idea is there marked "don't re-test", don't, even with different settings 
 Rules, sizes, alerts and the retired list: [STRATEGIES.md](STRATEGIES.md).
 
 **Candidates (not live):** BB-B 4h breakout next to SFP+VOL (`btc_bbb_vol.pine`, forward test first); IBS + T3 trend
-sleeve (paper or half size); BTC wick catcher (small forward test); QQQ opening-range fade (paper); optional, low priority:
+sleeve (paper or half size); **crypto wick catcher mix** (original 2% on ETH + SOL + deep 4% on 16 coins, max 2
+open): paper bot on the Pi and two frozen paper tests since 14–20 Dec, see [FINDINGS_2026-12-20_wick_catcher_mix.md](FINDINGS_2026-12-20_wick_catcher_mix.md); QQQ opening-range fade (paper); optional, low priority:
 month-end rebalancing on the US 500 next to IBS (paper; the 9 Dec study closed it, the 10 Dec one keeps it as a paper
 test, see [FINDINGS_2026-12-10_scalping.md](FINDINGS_2026-12-10_scalping.md)).
 
@@ -35,7 +36,8 @@ test, see [FINDINGS_2026-12-10_scalping.md](FINDINGS_2026-12-10_scalping.md)).
 | BB-B forward test (2 months / 12 trades at 0.25% risk; pass mark written) | Your decision | [FINDINGS_2026-12-09_gaps.md](FINDINGS_2026-12-09_gaps.md), section 4 |
 | Check which trailing stop the live Phemex bot uses (live rule: move only at 4h closes, to close − k × ATR) | Send its stop history or `trades_journal.jsonl` | [FINDINGS_2026-12-09_gaps.md](FINDINGS_2026-12-09_gaps.md), section 1 |
 | Account and execution to-dos of 1 Dec: maker-first entries and ≤ 3× leverage on the Phemex bot, Lucid cushion before payout, IBS app signing key, Trading 212 £ order box, log every fill, sizes for IBS and BTC, T3 sleeve yes/no | You | [ACTION_PLAN_2026-12-01.md](ACTION_PLAN_2026-12-01.md) |
-| Optional: wick catcher and QQQ fade paper tests | Optional | [STRATEGIES.md](STRATEGIES.md) |
+| Wick catcher mix and NQ event fade: paper tests running (weekly Saturday update; Pi bot `--status` after crashes); first formal look at ~50 bot trades | Claude (scheduled) / you | [FINDINGS_2026-12-20_wick_catcher_mix.md](FINDINGS_2026-12-20_wick_catcher_mix.md) |
+| Optional: QQQ fade paper test | Optional | [STRATEGIES.md](STRATEGIES.md) |
 | When you have fills (Phemex, Lucid, Trading 212): Claude matches them trade by trade to the backtests | Send exports | Skill `SKILL.md`, "Checking live results" |
 | If Lucid automation is switched on: trade MNQH2027 from 10 Dec 2026 (contract roll) | You | [LUCID_AUTOMATION.md](LUCID_AUTOMATION.md) |
 
@@ -52,6 +54,7 @@ test, see [FINDINGS_2026-12-10_scalping.md](FINDINGS_2026-12-10_scalping.md)).
 | **Bollinger Bands** | Scalps and fades 1–15 min with fib/S-R/VWAP/EMA confluence; 5/15-min breakouts; BTC 60-min breakout (BB60); 11,520-setting breakout grid; smooth-curve re-optimisation | Scalps/fades no edge. BB60 real but decaying (0.1%/trade in 2025–26). **BB-B 4h + EMA200** best breakout: candidate. Re-optimising for smoothness is curve-fitting; shorts at half size helps | [FINDINGS_bollinger.md](FINDINGS_bollinger.md), [FINDINGS_2026-12-04_bb4h.md](FINDINGS_2026-12-04_bb4h.md) |
 | **BTC SFP + VOL** | Python rebuilds, live-rules rebuild matched to the TradingView trades, 2017–22 out of sample, random-entry control, 31 alt coins | Keep both legs: SFP = 161 trades, +$3,665. Its edge is the trend filter and the 4h-close trailing stop, not the trigger. **Alt coins: don't add.** Never judge it with a highest-high trail (that rebuild says ~0R). **5 bp pull-back entry filter: rejected** on the live rules (skipped trades were winners) | [FINDINGS_2026-12-09_gaps.md](FINDINGS_2026-12-09_gaps.md), [CORRECTION_2026-12-04_sfp.md](CORRECTION_2026-12-04_sfp.md), [FINDINGS_2026-12-03_altcoins.md](FINDINGS_2026-12-03_altcoins.md) |
 | **BTC execution and microstructure** | Maker vs taker entries, deep limits, carry, hour of day, funding times, order-flow imbalance, bar-close flow, Phemex vs Binance, selling spikes, wick catcher | **Adopt maker-first entries** (+0.02–0.05%/trade). Only the wick catcher survived, and it's small. Stop searching for short-term BTC signals | [execution/](execution/README.md), [ACTION_PLAN_2026-12-01.md](ACTION_PLAN_2026-12-01.md) |
+| **Gap checks and the crypto wick catcher (8–20 Dec)** | 8 untested areas (paid data, index rebalancing, crypto events, falling markets / shorts, NQ limit entries, carry, stock factors, regimes); wick catcher on 20 coins, 864 settings, Phemex prices, 1-second fill checks, portfolio caps, mixes, flat periods | Wick catcher is the strongest new find: original 2% (ETH + SOL) +0.70%/trade; deep 4% on 17 coins +1.76%/trade but −51% open drawdown at max 5. **Chosen: original + deep max 2** (+$5,340 on $4,000 2023–Nov 2026, −31%; cap picked post hoc). Smaller drops: edge too thin. NQ event fade passed its locked check. Everything else closed | [FINDINGS_2026-12-20_wick_catcher_mix.md](FINDINGS_2026-12-20_wick_catcher_mix.md) |
 | **Liquidity grabs, footprint, order flow** | ~3,500 variants on NQ and BTC: sweeps, confluence, delta/CVD, absorption, stacked imbalances, volume profile, open interest, book depth; order-flow entries | No edge; as an entry it's no better than a plain limit order | [FINDINGS_2026-12-03_liquidity_orderflow.md](FINDINGS_2026-12-03_liquidity_orderflow.md) |
 | **Chart patterns and courses** | The Strat, Trader Kane, ICT (Silver Bullet etc.), fibs, Chart Champions, 70–80k combined strategies | None beat random entries. **Don't re-test** | [FINDINGS_2026-11_patterns_ibs.md](FINDINGS_2026-11_patterns_ibs.md) (+ kernel repo) |
 | **Market Profile / 80% rule** | 6,048 day + 108 weekly versions on NQ, ES, gold with a luck control; TradingView Deep Backtest; trade-by-trade match | No edge; Python and TradingView agree trade by trade. **Closed** | [FINDINGS_2026-12-03_market_profile.md](FINDINGS_2026-12-03_market_profile.md), [FINDINGS_2026-12-03_80pct_rule_grid.md](FINDINGS_2026-12-03_80pct_rule_grid.md), [FINDINGS_2026-12-08_80pct_tradingview_check.md](FINDINGS_2026-12-08_80pct_tradingview_check.md) |

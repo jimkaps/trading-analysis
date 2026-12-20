@@ -1,0 +1,10 @@
+FROZEN trades 2013 worst open loss -75.4 %; median -2.1 %; share falling >10% while open 0.09 mean hold min 62
+  worst days [('2025-10-10', 33, -1931), ('2024-04-13', 19, -1430), ('2023-06-10', 21, -1067)] total $ 6873 without best 10 days 1734 event days/yr 104
+  max  3:  262/yr avg +38bp  +33.5%/yr on capital  closed DD -27.1%  open DD -65.1%
+  max  5:  324/yr avg +38bp  +24.3%/yr on capital  closed DD -20.8%  open DD -62.8%
+  max 17:  514/yr avg +34bp  +10.3%/yr on capital  closed DD -14.4%  open DD -45.1%
+PICK A trades 537 worst open loss -73.5 %; median -3.0 %; share falling >10% while open 0.18 mean hold min 74
+  worst days [('2025-10-10', 18, -1218), ('2024-01-03', 16, -468), ('2024-04-12', 17, -448)] total $ 9423 without best 10 days 4328 event days/yr 34
+  max  3:   67/yr avg +164bp  +36.3%/yr on capital  closed DD -13.6%  open DD -60.5%
+  max  5:   85/yr avg +169bp  +28.6%/yr on capital  closed DD -11.9%  open DD -56.2%
+  max 17:  137/yr avg +175bp  +14.2%/yr on capital  closed DD -8.1%  open DD -42.0%

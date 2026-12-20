@@ -1,0 +1,159 @@
+PASS wick rule, Phemex ETHUSDT 2023-26 96 fills, +74.1 bp
+PASS wick rule, Phemex SOLUSDT 2023-26 151 fills, +67.8 bp
+Updated to 2026-08-08 12:15:00 UTC. 0 fills logged on all venues and coins.
+Updated to 2026-08-18 11:03:00 UTC. 0 fills logged on all venues and coins.
+  new fill: binance BTCUSDT 2026-08-19 15:28:00  net -11 bp
+Updated to 2026-08-21 14:31:00 UTC. 1 fills logged on all venues and coins.
+  new fill: phemex ETHUSDT 2026-08-22 05:10:00  net +99 bp
+  new fill: phemex ETHUSDT 2026-08-23 14:42:00  net +161 bp
+  new fill: phemex SOLUSDT 2026-08-22 04:45:00  net -662 bp
+  new fill: phemex SOLUSDT 2026-08-23 14:42:00  net +228 bp
+  new fill: binance ETHUSDT 2026-08-22 05:10:00  net +107 bp
+  new fill: binance ETHUSDT 2026-08-23 14:42:00  net +164 bp
+  new fill: binance SOLUSDT 2026-08-22 04:45:00  net -662 bp
+  new fill: binance SOLUSDT 2026-08-23 14:42:00  net +231 bp
+Updated to 2026-09-01 13:17:00 UTC. 9 fills logged on all venues and coins.
+  new fill: phemex ETHUSDT 2026-09-04 12:30:00  net -103 bp
+  new fill: phemex SOLUSDT 2026-09-04 12:30:00  net -57 bp
+  new fill: binance ETHUSDT 2026-09-04 12:30:00  net -110 bp
+  new fill: binance SOLUSDT 2026-09-04 12:30:00  net -64 bp
+Updated to 2026-09-06 20:46:00 UTC. 13 fills logged on all venues and coins.
+  new fill: phemex ETHUSDT 2026-09-15 18:37:00  net +112 bp
+  new fill: binance SOLUSDT 2026-09-11 12:30:00  net +369 bp
+Updated to 2026-09-17 06:55:00 UTC. 15 fills logged on all venues and coins.
+Updated to 2026-09-23 02:47:00 UTC. 15 fills logged on all venues and coins.
+Updated to 2026-09-28 12:37:00 UTC. 15 fills logged on all venues and coins.
+Updated to 2026-10-07 01:48:00 UTC. 15 fills logged on all venues and coins.
+  new fill: phemex ETHUSDT 2026-10-07 02:01:00  net +75 bp
+  new fill: binance ETHUSDT 2026-10-07 02:01:00  net +77 bp
+Updated to 2026-10-10 02:28:00 UTC. 17 fills logged on all venues and coins.
+Updated to 2026-10-20 20:33:00 UTC. 17 fills logged on all venues and coins.
+Updated to 2026-10-31 09:28:00 UTC. 17 fills logged on all venues and coins.
+  new fill: phemex ETHUSDT 2026-11-08 21:55:00  net +49 bp
+  new fill: phemex ETHUSDT 2026-11-10 13:30:00  net +33 bp
+  new fill: phemex SOLUSDT 2026-11-08 21:55:00  net +134 bp
+  new fill: phemex SOLUSDT 2026-11-10 13:30:00  net +65 bp
+  new fill: binance ETHUSDT 2026-11-08 21:55:00  net +47 bp
+  new fill: binance ETHUSDT 2026-11-10 13:30:00  net +26 bp
+  new fill: binance SOLUSDT 2026-11-08 21:55:00  net +136 bp
+  new fill: binance SOLUSDT 2026-11-10 13:30:00  net +63 bp
+  new fill: binance BTCUSDT 2026-11-08 21:55:00  net +136 bp
+Updated to 2026-11-10 17:22:00 UTC. 26 fills logged on all venues and coins.
+  new fill: phemex ETHUSDT 2026-11-14 20:54:00  net -6 bp
+  new fill: binance ETHUSDT 2026-11-14 20:54:00  net +3 bp
+Updated to 2026-11-18 12:18:00 UTC. 28 fills logged on all venues and coins.
+Updated to 2026-11-22 19:34:00 UTC. 28 fills logged on all venues and coins.
+Updated to 2026-11-27 06:27:00 UTC. 28 fills logged on all venues and coins.
+Updated to 2026-11-28 23:58:00 UTC. 28 fills logged on all venues and coins.
+PASS wick logger stepped, Phemex ETHUSDT 8 fills
+PASS wick logger stepped, Phemex SOLUSDT 5 fills
+PASS wick logger stepped, Binance ETHUSDT 7 fills
+PASS wick logger stepped, Binance SOLUSDT 6 fills
+PASS wick logger stepped, Binance BTCUSDT 2 fills
+PASS Binance trade check equals Phase 0 ('confirmed', '2026-08-22 04:45:04', 74970519)
+Updated to 2026-11-10 13:38:00 UTC. 0 fills logged on all venues and coins.
+  new fill: phemex ETHUSDT 2026-11-10 13:30:00  net +33 bp
+  new fill: phemex SOLUSDT 2026-11-10 13:30:00  net +65 bp
+  new fill: binance ETHUSDT 2026-11-10 13:30:00  net +26 bp
+  new fill: binance SOLUSDT 2026-11-10 13:30:00  net +63 bp
+Updated to 2026-11-10 15:28:00 UTC. 4 fills logged on all venues and coins.
+PASS wick update during an open position 2026-11-10 13:30:00
+C:\Users\jimka\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\a1003522-d68d-4762-ae07-f93fb5524a56\59237bc3-b039-42e5-a58d-7c45827789a2\scratch-2026-12-08-f40c70\paper_tests\test_loggers.py:89: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  b5 = b5[(b5.index.dayofweek < 5) & (mi >= 510) & (mi < 955)]
+PASS event rule vs backtest trades 2013-26 323 vs 323 trades, differences []
+  new event: 2026-11-06 08:30 ratio 3.45  short stop -1.01R
+  new event: 2026-11-10 08:30 ratio 4.8  long target +1.00R
+  new event: 2026-11-23 14:00 ratio 3.28  long target +0.99R
+  new event: 2026-12-10 08:30 ratio 4.09  long target +1.00R
+  note: CFD comparison data not available right now (2026-10-05); will retry next time
+Updated to 2026-12-11. 4 event bars, 4 trades since 2026-10-01.
+  note: CFD comparison data not available right now (2026-10-05); will retry next time
+Updated to 2026-12-11. 4 event bars, 4 trades since 2026-10-01.
+PASS event logger repeat run changes nothing 
+     MNQ events {('2026-11-06', '08:30'): ('short', '-1.0073'), ('2026-11-10', '08:30'): ('long', '0.9961'), ('2026-11-23', '14:00'): ('long', '0.993'), ('2026-12-10', '08:30'): ('long', '0.996')}
+     CFD events {}
+FAIL live CFD bars equal the research CFD bars 0 prices, max difference None
+NQ EVENT FADE paper test (1 MNQ), started 2026-10-01, bars to 2026-12-11
+
+  RUNNING: no stop or keep rule reached
+
+event bars 4, trades 4
+average +0.494R (t 0.99), total +2.0R, worst drawdown -1.0R, win rate 75%, net $+1,139
+no bars at all (holiday or data hole): 2026-11-26
+08:30 bar missing, so no signal possible: 2026-11-27
+14:00 bar missing (half day or data hole): 2026-11-27
+Backtest for comparison (2023-26): +0.24R a trade, 59% wins, about 24-30 trades a year.
+PASS wick -25% before fill 40 
+PASS wick -25% not applied from fill 40 
+PASS wick fill 50 
+PASS wick fill 60 keep 
+PASS wick fill 60 in between 
+PASS wick fill 60 negative 
+PASS wick fill 100 
+PASS wick too rare 
+PASS wick 10% alarm 
+PASS event -6R before trade 30 
+PASS event -10R drawdown 
+PASS event trade 50 
+PASS event trade 75 
+     wick_logger 2026-12-01 -> The start date must be in the 
+Wick catcher paper test starts 2026-12-14 00:00 UTC. Write this date in PAPER_TEST_WICK_CATCHER.md.
+     wick_logger None -> set
+     wick_logger None -> Already started: 2026-12-14. T
+     event_fade_logger 2026-12-01 -> The start date must be in the 
+NQ event fade paper test starts 2026-12-14 (New York). Write this date in PAPER_TEST_EVENT_FADE.md.
+     event_fade_logger None -> set
+     event_fade_logger None -> Already started: 2026-12-14. T
+
+SOME CHECKS FAILED
+--- event fade part re-run after the last edit to event_fade_logger.py ---
+C:\Users\jimka\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\a1003522-d68d-4762-ae07-f93fb5524a56\59237bc3-b039-42e5-a58d-7c45827789a2\scratch-2026-12-08-f40c70\paper_tests\_quick.py:42: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  b5 = b5[(b5.index.dayofweek < 5) & (mi >= 510) & (mi < 955)]
+PASS event rule vs backtest trades 2013-26 323 vs 323 trades, differences []
+  new event: 2026-11-06 08:30 ratio 3.45  short stop -1.01R
+  new event: 2026-11-10 08:30 ratio 4.8  long target +1.00R
+  new event: 2026-11-23 14:00 ratio 3.28  long target +0.99R
+  new event: 2026-12-10 08:30 ratio 4.09  long target +1.00R
+  note: CFD comparison data is incomplete right now; will retry next time
+Updated to 2026-12-11. 4 event bars, 4 trades since 2026-10-01.
+  note: CFD comparison data is incomplete right now; will retry next time
+Updated to 2026-12-11. 4 event bars, 4 trades since 2026-10-01.
+PASS event logger repeat run changes nothing 
+     MNQ events {('2026-11-06', '08:30'): ('short', '-1.0073'), ('2026-11-10', '08:30'): ('long', '0.9961'), ('2026-11-23', '14:00'): ('long', '0.993'), ('2026-12-10', '08:30'): ('long', '0.996')}
+     CFD events {}
+     research CFD file {('2026-11-23', '14:00'): 'long'} MNQ {('2026-11-06', '08:30'): 'short', ('2026-11-10', '08:30'): 'long', ('2026-11-23', '14:00'): 'long'} 2026-10-19 2026-11-30
+FAIL live CFD bars equal the research CFD bars 0 prices, max difference None
+NQ EVENT FADE paper test (1 MNQ), started 2026-10-01, bars to 2026-12-11
+
+  RUNNING: no stop or keep rule reached
+
+event bars 4, trades 4
+average +0.494R (t 0.99), total +2.0R, worst drawdown -1.0R, win rate 75%, net $+1,139
+no bars at all (holiday or data hole): 2026-11-26
+08:30 bar missing, so no signal possible: 2026-11-27
+14:00 bar missing (half day or data hole): 2026-11-27
+CFD comparison (not scored): 0 of 1 event bars give the same signal on both
+Backtest for comparison (2023-26): +0.24R a trade, 59% wins, about 24-30 trades a year.
+PASS wick -25% before fill 40 
+PASS wick -25% not applied from fill 40 
+PASS wick fill 50 
+PASS wick fill 60 keep 
+PASS wick fill 60 in between 
+PASS wick fill 60 negative 
+PASS wick fill 100 
+PASS wick too rare 
+PASS wick 10% alarm 
+PASS event -6R before trade 30 
+PASS event -10R drawdown 
+PASS event trade 50 
+PASS event trade 75 
+     wick_logger 2026-12-01 -> The start date must be in the 
+Wick catcher paper test starts 2026-12-14 00:00 UTC. Write this date in PAPER_TEST_WICK_CATCHER.md.
+     wick_logger None -> set
+     wick_logger None -> Already started: 2026-12-14. T
+     event_fade_logger 2026-12-01 -> The start date must be in the 
+NQ event fade paper test starts 2026-12-14 (New York). Write this date in PAPER_TEST_EVENT_FADE.md.
+     event_fade_logger None -> set
+     event_fade_logger None -> Already started: 2026-12-14. T
+
+SOME CHECKS FAILED

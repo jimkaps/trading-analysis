@@ -1,0 +1,34 @@
+PASS plan rule = pick A 
+PASS coins = research coins without MATIC 
+PASS replay = research on 17 coins, 2023-26 537 trades, coins different 0, max difference 0.0e+00 bp
+PASS day-clustered t = research 4.220
+PASS portfolio (max 5 open) = research with the same tie order logger 332 trades $5832.14 -7.61% -50.67% | research 332 $5832.14 -7.61% -50.67%
+PASS weekly steps (two stops mid-trade) = one long update 5 trades
+PASS live trades contain the research trades 3 research, 5 logged (logger also sees days without a Binance signal, and ETH/SOL)
+PASS all coins up to date {'ETH': ('2025-10-19 23:58:00', 0), 'SOL': ('2025-10-19 23:58:00', 0), 'DOGE': ('2025-10-19 23:58:00', 0), 'ATOM': ('2025-10-19 23:58:00', 0), 'FIL': ('2025-10-19 23:58:00', 0)}
+DEEP WICK CATCHER paper test (19 coins, Phemex), started 2025-10-06, prices to 2025-10-19 23:58:00 UTC
+
+  RUNNING: no stop or keep rule reached
+
+  ALARM DOGE 2025-10-10 21:13:00: closed -6.1%, worst while open -57.32%: review the data
+  ALARM ATOM 2025-10-10 21:13:00: closed -17.4%, worst while open -59.12%: review the data
+Every fill:   5 trades on 1 days, average -542.2 bp, t nan, win rate 40%, worst -17.4%
+Portfolio:    5 trades (max 5 open, $1000 each), total $-271 on $5000, closed drawdown -7.1%, open drawdown -29.0%
+By coin:      SOL 1 (+415 bp), DOGE 1 (-610 bp), ATOM 1 (-1742 bp), FIL 1 (-1188 bp), ETH 1 (+415 bp)
+Backtest for comparison (2023-26, Phemex): +176 bp a trade, 80% wins, 137 trades a year (about 60 in 2026).
+
+PASS gate: 99 losing: running -> RUNNING: no stop or keep rule reached
+PASS gate: 100 below 0: stop -> STOP: average -5.0 bp, t -0.83 at trade 100
+PASS gate: 100 at 0: running -> RUNNING: no stop or keep rule reached
+PASS gate: 200 at 29: stop -> STOP: average +29.0 bp, t 6.84 at trade 200
+PASS gate: 200 at 30: running -> RUNNING: no stop or keep rule reached
+PASS gate: 200 at 90: keep -> KEEP: average +90.0 bp, t 21.21 at trade 200
+PASS gate: 200 at 89: running -> RUNNING: no stop or keep rule reached
+PASS gate: 400 at 89: stop -> STOP: average +89.0 bp, t 29.67 at trade 400
+PASS gate: drawdown -24.9%: running -> RUNNING: no stop or keep rule reached
+PASS gate: drawdown -25%: stop -> STOP: portfolio closed drawdown reached -25%
+PASS gate: 24 trades in a year: stop -> STOP: only 24 trades in the 12 months to 2028-01-01 (needs 25)
+PASS gate: 25 trades in a year: running -> RUNNING: no stop or keep rule reached
+Deep wick paper test starts 2026-12-14 00:00 UTC. Write this date in PAPER_TEST_WICK_DEEP.md.
+PASS start refuses today, accepts tomorrow once 
+ALL PASS

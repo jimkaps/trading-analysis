@@ -1,0 +1,30 @@
+5016484 real trades, 12 coins
+PASS no cap, no delay: same trades as the 1-minute rule 13 trades
+PASS cap 5 with 1 s delay most open at once 6, 6 trades
+   SOL 2026-12-04 22:47:32 bounce 415 bp, could have bought $ 23320580
+   DOT 2026-12-04 22:40:36 time -771 bp, could have bought $ 112839
+   ATOM 2026-12-04 22:47:19 time -159 bp, could have bought $ 2530
+   NEAR 2026-12-04 22:47:20 time -343 bp, could have bought $ 1877272
+   UNI 2026-12-04 22:47:25 time 108 bp, could have bought $ 953262
+   AAVE 2026-12-04 22:47:32 time -89 bp, could have bought $ 1732723
+PASS original rule on ETH+SOL = paper-test logger 2 vs 2 trades [('ETH', '2026-12-04 22:46', 'time', 64.7), ('SOL', '2026-12-04 22:45', 'time', -162.62)] [('ETH', '2026-12-04 22:46', 'time', 64.7), ('SOL', '2026-12-04 22:45', 'time', -162.62)]
+PASS mix: deep max 2 with 1 s delay, original unaffected most deep open 2; trades [('original', 'SOL', -163), ('original', 'ETH', 65), ('deep', 'DOT', -771), ('deep', 'ATOM', -159)]
+PASS whole bot without a break = the rule 13 trades, 9 of them 120-minute exits
+PASS 10-minute break and restart with open trades: same exits 11 trades open or done before the break, 10 crossed it []
+WICK MIX PAPER BOT (original + deep max 99)   NOT RUNNING OR OFFLINE, since 2026-12-20 18:16:30 UTC, offline in total 0.0 h
+Buy orders waiting (pretend) on 12 of 12 coins
+Paper account $3,990.79 (started with $4,000): closed -9.21, open +0.00, worst drawdown with open trades 0.00
+  original: 2 trades, average -0.49%, $-9.79
+  deep    : 11 trades, average +0.01%, $+0.58
+13 trades on 1 days, average -0.07%, win rate 46%
+  2026-12-04 22:48:39 deep     LINK  bounce   +4.15%  worst while open -4.1%  (after a break)
+  2026-12-04 22:45:59 original SOL   time     -1.63%  worst while open -12.2%  (after a break)
+  2026-12-04 22:46:57 original ETH   time     +0.65%  worst while open -6.8%  (after a break)
+  2026-12-04 22:40:36 deep     DOT   time     -7.71%  worst while open -14.2%  (after a break)
+  2026-12-04 22:47:19 deep     ATOM  time     -1.59%  worst while open -8.2%  (after a break)
+  2026-12-04 22:47:20 deep     NEAR  time     -3.43%  worst while open -7.6%  (after a break)
+  2026-12-04 22:47:25 deep     UNI   time     +1.08%  worst while open -7.5%  (after a break)
+  2026-12-04 22:47:32 deep     AAVE  time     -0.89%  worst while open -7.6%  (after a break)
+  2026-12-04 22:47:38 deep     BNB   time     -0.13%  worst while open -7.8%  (after a break)
+  2026-12-04 22:47:43 deep     DOGE  time     -3.86%  worst while open -10.2%  (after a break)
+ALL PASS

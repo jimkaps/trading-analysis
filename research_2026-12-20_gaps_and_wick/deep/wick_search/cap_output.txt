@@ -1,0 +1,20 @@
+FROZEN 2%/60m  2020-22  ETH+SOL   max  2 open:   158 trades/yr avg  +93.6bp  return on $2k capital +73.7%/yr  closed DD  -35.9%  open DD  -39.4%  ratio 1.87
+FROZEN 2%/60m  2020-22  20 coins  max  3 open:  1103 trades/yr avg  +58.1bp  return on $3k capital +213.6%/yr  closed DD  -33.5%  open DD  -51.2%  ratio 4.17
+FROZEN 2%/60m  2020-22  20 coins  max  5 open:  1286 trades/yr avg  +64.1bp  return on $5k capital +164.9%/yr  closed DD  -31.2%  open DD  -47.8%  ratio 3.45
+FROZEN 2%/60m  2020-22  20 coins  max 10 open:  1561 trades/yr avg  +67.9bp  return on $10k capital +106.0%/yr  closed DD  -27.6%  open DD  -43.8%  ratio 2.42
+FROZEN 2%/60m  2020-22  20 coins  max 20 open:  1723 trades/yr avg  +73.9bp  return on $20k capital +63.7%/yr  closed DD  -22.9%  open DD  -38.4%  ratio 1.66
+FROZEN 2%/60m  2023+    ETH+SOL   max  2 open:    67 trades/yr avg  +75.3bp  return on $2k capital +25.2%/yr  closed DD   -8.7%  open DD  -20.6%  ratio 1.22
+FROZEN 2%/60m  2023+    20 coins  max  3 open:   330 trades/yr avg  +53.4bp  return on $3k capital +58.8%/yr  closed DD  -17.7%  open DD  -46.8%  ratio 1.26
+FROZEN 2%/60m  2023+    20 coins  max  5 open:   408 trades/yr avg  +54.3bp  return on $5k capital +44.3%/yr  closed DD  -16.3%  open DD  -51.6%  ratio 0.86
+FROZEN 2%/60m  2023+    20 coins  max 10 open:   554 trades/yr avg  +53.8bp  return on $10k capital +29.8%/yr  closed DD  -16.2%  open DD  -54.9%  ratio 0.54
+FROZEN 2%/60m  2023+    20 coins  max 20 open:   686 trades/yr avg  +52.8bp  return on $20k capital +18.1%/yr  closed DD  -13.0%  open DD  -41.7%  ratio 0.43
+PICK A         2020-22  ETH+SOL   max  2 open:    40 trades/yr avg +291.3bp  return on $2k capital +58.7%/yr  closed DD  -12.2%  open DD  -27.3%  ratio 2.15
+PICK A         2020-22  20 coins  max  3 open:   221 trades/yr avg +153.1bp  return on $3k capital +112.9%/yr  closed DD  -30.2%  open DD  -36.5%  ratio 3.09
+PICK A         2020-22  20 coins  max  5 open:   260 trades/yr avg +166.3bp  return on $5k capital +86.4%/yr  closed DD  -18.1%  open DD  -35.8%  ratio 2.42
+PICK A         2020-22  20 coins  max 10 open:   327 trades/yr avg +195.5bp  return on $10k capital +63.9%/yr  closed DD   -9.1%  open DD  -32.2%  ratio 1.99
+PICK A         2020-22  20 coins  max 20 open:   368 trades/yr avg +211.8bp  return on $20k capital +39.0%/yr  closed DD   -4.9%  open DD  -31.2%  ratio 1.25
+PICK A         2023+    ETH+SOL   max  2 open:    12 trades/yr avg +232.4bp  return on $2k capital +14.2%/yr  closed DD   -3.3%  open DD  -14.4%  ratio 0.99
+PICK A         2023+    20 coins  max  3 open:    74 trades/yr avg +166.2bp  return on $3k capital +41.1%/yr  closed DD  -10.8%  open DD  -52.2%  ratio 0.79
+PICK A         2023+    20 coins  max  5 open:    95 trades/yr avg +179.5bp  return on $5k capital +34.2%/yr  closed DD  -10.2%  open DD  -51.9%  ratio 0.66
+PICK A         2023+    20 coins  max 10 open:   135 trades/yr avg +181.8bp  return on $10k capital +24.5%/yr  closed DD  -10.7%  open DD  -52.1%  ratio 0.47
+PICK A         2023+    20 coins  max 20 open:   165 trades/yr avg +188.5bp  return on $20k capital +15.6%/yr  closed DD   -8.1%  open DD  -38.3%  ratio 0.41

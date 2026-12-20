@@ -1,0 +1,43 @@
+//@version=6
+// Wick catcher alerts. Use on a 1-MINUTE chart of PHEMEX:ETHUSDT.P or PHEMEX:SOLUSDT.P.
+// Same rule as PAPER_TEST_WICK_CATCHER.md: buy limit 2% below the last 1m close, sell at market 60 bars after the fill bar.
+// Alert condition to pick: "Any alert() function call". Sends messages only; it places no orders.
+indicator("Wick Catcher ALERTS", overlay = true, max_labels_count = 200)
+
+DROP    = 2.0     // % below the previous 1m close
+THROUGH = 0.01    // % price must trade through the limit (1 bp)
+HOLD    = 60      // bars held after the fill bar
+COST_BP = 7.0     // round trip, maker in and taker out
+
+if barstate.isfirst and not (timeframe.isminutes and timeframe.multiplier == 1)
+    runtime.error("Use a 1-minute chart")
+
+var int   fillBar = na
+var float fillPx  = na
+var int   n       = 0
+var float sumBp   = 0.0
+
+float lim  = close[1] * (1 - DROP / 100)
+bool  free = na(fillBar) or bar_index > fillBar + HOLD
+bool  hit  = free and not na(lim) and low <= lim * (1 - THROUGH / 100)
+
+if hit
+    fillBar := bar_index
+    fillPx  := math.min(lim, open)
+    string sellAt = str.format_time(time_close + HOLD * 60000, "HH:mm", "Europe/London")
+    label.new(bar_index, low, "BUY " + str.tostring(fillPx, format.mintick), style = label.style_label_up, color = color.blue, textcolor = color.white, size = size.small)
+    alert("WICK " + syminfo.ticker + ": 2% drop in one minute, limit " + str.tostring(lim, format.mintick) + " hit. If your order was resting you are LONG: sell at market at " + sellAt + " UK time. If you had no order, do NOT chase.", alert.freq_once_per_bar)
+
+bool sellNow = not na(fillBar) and bar_index == fillBar + HOLD
+if sellNow and barstate.isconfirmed
+    float bp = (close / fillPx - 1) * 10000 - COST_BP
+    n += 1
+    sumBp += bp
+    label.new(bar_index, high, "SELL " + str.tostring(bp / 100, "+0.00;-0.00") + "%", style = label.style_label_down, color = bp > 0 ? color.teal : color.orange, textcolor = color.white, size = size.small)
+    alert("WICK " + syminfo.ticker + ": 60 minutes are up. SELL at market now, about " + str.tostring(close, format.mintick) + ". Result after costs about " + str.tostring(bp / 100, "+0.00;-0.00") + "%.", alert.freq_once_per_bar_close)
+
+plot(lim, "Buy limit for this minute", color = color.new(color.blue, 40), style = plot.style_stepline)
+
+var table t = table.new(position.top_right, 1, 1, bgcolor = color.new(color.gray, 80))
+if barstate.islast
+    table.cell(t, 0, 0, "Closed trades on chart: " + str.tostring(n) + (n > 0 ? "\nAverage: " + str.tostring(sumBp / n / 100, "+0.00;-0.00") + "%" : ""), text_color = chart.fg_color)

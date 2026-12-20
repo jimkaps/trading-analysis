@@ -1,0 +1,77 @@
+//@version=6
+// Wick catcher DEEP alerts: the deep half of the "original + deep max 2" mix (same as the paper bot on the Pi).
+// Watches 16 Phemex perpetuals. Use on any 1-MINUTE chart (e.g. PHEMEX:BTCUSDT.P). Alert condition: "Any alert() function call".
+// Rule: buy limit 4% below the last 1m close; sell at that close (the price before the drop); else sell at market after 120 minutes.
+// At most 2 deep trades open: a 3rd fill is reported as SKIP. Checks closed 1-minute bars, so messages come at the end of the
+// minute. Sends messages only; it places no orders. Watch only: by hand you are too late, the orders must already be resting.
+indicator("Wick Catcher DEEP ALERTS", overlay = false)
+
+DROP        = 4.0     // % below the previous 1m close
+THROUGH     = 0.01    // % price must trade through (1 bp)
+HOLD        = 120     // minutes after the fill minute
+CAP         = 2       // deep trades open at most
+COST_BOUNCE = 2.0     // bp, maker in and out
+COST_TIME   = 7.0     // bp, maker in, taker out
+
+if barstate.isfirst and not (timeframe.isminutes and timeframe.multiplier == 1)
+    runtime.error("Use a 1-minute chart")
+
+var array<int>   fillT = array.new<int>(16, na)
+var array<float> refA  = array.new<float>(16, na)
+var array<float> limA  = array.new<float>(16, na)
+var array<float> stats = array.new<float>(3, 0.0)    // closed trades, sum of bp, skipped fills
+
+nOpen() =>
+    int k = 0
+    for i = 0 to 15
+        if not na(array.get(fillT, i))
+            k += 1
+    k
+
+pct(float bp) => str.tostring(bp / 100, "+0.00;-0.00") + "%"
+
+step(int i, simple string c) =>
+    [pc, l, h, cl, t] = request.security("PHEMEX:" + c + "USDT.P", "1", [close[1], low, high, close, time], barmerge.gaps_off, barmerge.lookahead_off)
+    string msg = ""
+    if barstate.isconfirmed
+        int f = array.get(fillT, i)
+        if not na(f)
+            float ref = array.get(refA, i)
+            float lim = array.get(limA, i)
+            if h >= ref * (1 + THROUGH / 100)
+                float bp = (ref / lim - 1) * 10000 - COST_BOUNCE
+                array.set(stats, 0, array.get(stats, 0) + 1)
+                array.set(stats, 1, array.get(stats, 1) + bp)
+                array.set(fillT, i, int(na))
+                msg := c + ": back to " + str.tostring(ref) + ", the sell order filled: " + pct(bp) + ". "
+            else if t >= f + HOLD * 60000
+                float bp = (cl / lim - 1) * 10000 - COST_TIME
+                array.set(stats, 0, array.get(stats, 0) + 1)
+                array.set(stats, 1, array.get(stats, 1) + bp)
+                array.set(fillT, i, int(na))
+                msg := c + ": 120 minutes up. SELL at market now, about " + str.tostring(cl) + ": " + pct(bp) + ". "
+        else if not na(pc) and l <= pc * (1 - DROP / 100) * (1 - THROUGH / 100)
+            float lim = pc * (1 - DROP / 100)
+            if nOpen() < CAP
+                array.set(fillT, i, t)
+                array.set(refA, i, pc)
+                array.set(limA, i, lim)
+                msg := c + ": 4% drop, BUY at " + str.tostring(lim) + " filled. Sell limit at " + str.tostring(pc) + "; if not filled, sell at market at " + str.format_time(t + (HOLD + 1) * 60000, "HH:mm", "Europe/London") + " UK time. "
+            else
+                array.set(stats, 2, array.get(stats, 2) + 1)
+                msg := c + ": 4% drop, but 2 deep trades already open: SKIP. "
+    msg
+
+string m = step(0, "BNB") + step(1, "XRP") + step(2, "DOGE") + step(3, "ADA") + step(4, "AVAX") + step(5, "LINK") + step(6, "LTC") + step(7, "DOT") + step(8, "BCH") + step(9, "ETC") + step(10, "ATOM") + step(11, "FIL") + step(12, "NEAR") + step(13, "UNI") + step(14, "AAVE") + step(15, "TRX")
+
+if m != ""
+    alert("WICK DEEP: " + m, alert.freq_once_per_bar_close)
+    label.new(bar_index, nOpen(), str.length(m) > 60 ? str.substring(m, 0, 60) + "..." : m, style = label.style_label_down, size = size.small, color = color.blue, textcolor = color.white)
+
+plot(nOpen(), "Deep trades open", color = color.blue, style = plot.style_stepline)
+hline(CAP, "Limit", color = color.gray, linestyle = hline.style_dashed)
+
+var table tb = table.new(position.top_right, 1, 1, bgcolor = color.new(color.gray, 80))
+if barstate.islast
+    float n = array.get(stats, 0)
+    table.cell(tb, 0, 0, "Deep trades on chart: " + str.tostring(n) + (n > 0 ? "\nAverage: " + pct(array.get(stats, 1) / n) : "") + "\nSkipped (2 open): " + str.tostring(array.get(stats, 2)) + "\nOpen now: " + str.tostring(nOpen()), text_color = chart.fg_color)

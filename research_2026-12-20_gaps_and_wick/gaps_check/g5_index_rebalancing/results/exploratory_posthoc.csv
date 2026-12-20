@@ -1,0 +1,5 @@
+trade,period,n_events,n_dates,net_mean_bp,t_dates
+openE-4_to_closeE-1,design,18,9,-79.52,-0.86
+openE-4_to_closeE-1,validation,67,30,105.5,1.14
+openE-4_to_closeE,design,18,9,-97.33,-1.09
+openE-4_to_closeE,validation,67,30,72.34,0.78
