@@ -1,0 +1,5 @@
+                          day  week  month  quarter
+TradingView SFP+VOL ($)  0.08  0.55   0.62     0.72
+rebuilt SFP+VOL (R)      0.25  0.60   0.51     0.54
+rebuilt VOL              0.36  0.77   0.75     0.69
+rebuilt SFP              0.05  0.28   0.14     0.18

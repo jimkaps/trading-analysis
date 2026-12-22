@@ -76,6 +76,7 @@ robust edges (IBS and BTC trend) in steps, and the T3 trend sleeve. No short-ter
 | Document | What it is |
 |---|---|
 | [STRATEGIES.md](STRATEGIES.md) | The live strategies: exact rules, sizes, alerts; candidates; retired list |
+| [FINDINGS_2026-12-22_gap_review.md](FINDINGS_2026-12-22_gap_review.md) | **Gaps in the research (22 Dec):** wick catcher on collapsed coins, BB-B overlap with SFP+VOL, missing live evidence, Lucid figures |
 | [HANDOFF_2026-12-09.md](HANDOFF_2026-12-09.md) | Where to pick up: state at the end of 9 Dec and what to do next |
 | [FINDINGS_2026-12-09_new_ideas.md](FINDINGS_2026-12-09_new_ideas.md) | Latest: five untested ideas run as full grid searches; all rejected |
 | [FINDINGS_2026-12-09_gaps.md](FINDINGS_2026-12-09_gaps.md) | Every earlier open item checked (SFP leg, BB-B Pine, minimum order sizes, forward-test pass mark); reference bot switched to the live rules; SFP pull-back filter rejected |
@@ -122,7 +123,7 @@ robust edges (IBS and BTC trend) in steps, and the T3 trend sleeve. No short-ter
 | Script | Status |
 |---|---|
 | `nq_orb_strategy.pine` | **Live** (strategy 1): ORB presets A–E (E default), NY, Custom; alerts and lines |
-| `nq_orb_prop.pine` | **Live** (strategy 4): E in Lucid prop mode; optional TradersPost automation, tested by `test_nq_orb_prop_json.py` |
+| `nq_orb_prop.pine` | **Live** (strategy 4): E in Lucid prop mode; optional TradersPost automation, tested by `test_nq_orb_prop_json.py`; early-close exit tested by `test_early_close.py` |
 | `btc_bbb_vol.pine` | **Candidate**: BB-B + VOL, half-size shorts; not yet run in TradingView |
 | `btc_bb_breakout.pine` | Reference: BTC 60-min Bollinger breakout |
 | `nq_vol_breakout.pine` | **Paper-track**: NQ intraday volatility breakout (band 0.3, stop 0.15 ADR, last entry 10:30); no alerts |

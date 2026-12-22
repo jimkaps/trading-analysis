@@ -4,6 +4,8 @@ strategy("NQ Opening Range Breakout (A/B/C/D)", shorttitle="NQ ORB", overlay=tru
      commission_type=strategy.commission.cash_per_contract, commission_value=0.62,
      slippage=2, calc_on_every_tick=false, process_orders_on_close=false)
 
+// Since 22 Dec 2026 every trade is closed at 12:55 New York on US early-close days (CME stops about 13:00).
+
 // ---------- Inputs ----------
 preset   = input.string("E", "Preset", options=["A", "B", "C", "D", "E", "NY", "Custom"],
      tooltip="A: 07:30-08:20, 205/211 pts, exit 16:00\nB: 07:30-08:20, +1.5%/-0.5%, exit 21:00\nC: 15:00-15:30, +/-1%, exit 18:30\nD: 07:30-08:30, no TP / -1%, exit 15:55 New York\nE: as D but stop = 1 x 14-day average daily range\nNY (New York time, forward test): range 10:00-10:30, TP 0.5 x / SL 0.2 x 14-day average daily range, exit 15:55\nA-E and Custom use London time. TP of 99% or more = no take-profit.\nTo run E and NY together, add this script to the chart twice.")
@@ -19,6 +21,8 @@ qtyIn    = input.int(1, "Contracts", minval=1, group="Prop account",
      tooltip="Lucid Flex 50K plan (prop_optimize.py): 2 in the evaluation, 2 once funded.")
 capUsd   = input.float(0, "Evaluation daily profit cap ($, 0 = off)", minval=0, step=100, group="Prop account",
      tooltip="Take profit once the day's trade is up this much after costs. Use 1200 (40% of the $3,000 target) in a Lucid Flex 50K evaluation so one big day can't break the 40% consistency rule; set back to 0 once funded.")
+extraEarly = input.string("", "Extra early-close dates (YYYYMMDD, comma separated)",
+     tooltip="US holidays with a 13:00 close are built in: on those days the trade is closed at 12:55 New York. Add any one-off early close here, e.g. 20270115.")
 
 isNY = preset == "NY"
 tz   = isNY ? "America/New_York" : "Europe/London"
@@ -48,6 +52,28 @@ rs = toMin(startHHMM)
 re = toMin(endHHMM)
 ex = toMin(exitHHMM)
 
+// EARLY-BEGIN (same lines in nq_orb_strategy.pine and nq_orb_prop.pine; checked by test_early_close.py)
+// US holidays on which CME equity futures stop about 13:00 New York. dow: Sunday = 1 ... Saturday = 7
+isEarlyClose(y, mo, d, dow) =>
+    wkday = dow >= 2 and dow <= 6
+    mon = dow == 2
+    fri = dow == 6
+    kingPresidents = (mo == 1 or mo == 2) and mon and d >= 15 and d <= 21
+    memorial = mo == 5 and mon and d >= 25
+    juneteenth = y >= 2022 and mo == 6 and ((wkday and d == 19) or (fri and d == 18) or (mon and d == 20))
+    july4 = mo == 7 and ((wkday and (d == 3 or d == 4)) or (mon and d == 5))
+    labor = mo == 9 and mon and d <= 7
+    thanksgiving = mo == 11 and ((dow == 5 and d >= 22 and d <= 28) or (fri and d >= 23 and d <= 29))
+    xmasEve = mo == 12 and d == 24 and dow >= 2 and dow <= 5
+    kingPresidents or memorial or juneteenth or july4 or labor or thanksgiving or xmasEve
+// EARLY-END
+nyYear  = year(time, "America/New_York")
+nyMonth = month(time, "America/New_York")
+nyDay   = dayofmonth(time, "America/New_York")
+nyDow   = dayofweek(time, "America/New_York")
+earlyDay = isEarlyClose(nyYear, nyMonth, nyDay, nyDow) or str.contains(extraEarly, str.tostring(nyYear * 10000 + nyMonth * 100 + nyDay))
+earlyNote = earlyDay ? "EARLY CLOSE TODAY: flat by 12:55 New York | " : ""
+
 // London minute-of-day for bar open and bar close
 m      = hour(time, tz) * 60 + minute(time, tz)
 mEnd   = hour(time_close, tz) * 60 + minute(time_close, tz)
@@ -60,8 +86,12 @@ mXEndAdj = mXEnd < mX ? mXEnd + 1440 : mXEnd
 
 inRange      = m >= rs and m < re
 lastRangeBar = inRange and mEndAdj >= re
-pastExit     = mX < ex and mXEndAdj >= ex    // bar that ends at or past the exit time
-inWindow     = m >= re and mXEndAdj < ex
+sameDayExit  = isDE or isNY or exitHHMM > endHHMM
+nyEnd        = hour(time_close, "America/New_York") * 60 + minute(time_close, "America/New_York")
+earlyExit    = earlyDay and nyEnd >= toMin(1255) and nyEnd < toMin(1700)
+// bar that ends at or past the exit time; if that bar is missing, the first one after it
+pastExit     = (mX < ex and mXEndAdj >= ex) or (sameDayExit and mXEndAdj >= ex) or earlyExit
+inWindow     = m >= re and mXEndAdj < ex and not earlyExit
 
 // ---------- Range tracking ----------
 var float rh = na
@@ -125,7 +155,7 @@ if ready and not traded and (lastRangeBar or inWindow) and strategy.position_siz
          alert_profit=tag + "SHORT EXIT: take-profit " + px(shortTP), alert_loss=tag + "SHORT EXIT: stop-loss " + px(shortSL))
 
 if lastRangeBar
-    alert(tag + "range set " + px(rl) + " - " + px(rh) + " | buy stop " + px(rh) + " (SL " + px(longSL) + ", TP " + px(longTP) +
+    alert(tag + earlyNote + "range set " + px(rl) + " - " + px(rh) + " | buy stop " + px(rh) + " (SL " + px(longSL) + ", TP " + px(longTP) +
          ") | sell stop " + px(rl) + " (SL " + px(shortSL) + ", TP " + px(shortTP) + ")", alert.freq_once_per_bar_close)
 
 // End of trading window: flatten and cancel anything pending

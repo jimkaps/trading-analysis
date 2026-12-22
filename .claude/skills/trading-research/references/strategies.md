@@ -21,7 +21,9 @@ case the user has changed something since this was written.
   - The range is 07:30–08:30 London time.
   - Place a buy-stop at the range high and a sell-stop at the low, and take the first fill only.
   - The stop is 1 × the 14-day average daily range (ADR), with no take-profit.
-  - Be flat at 15:55 New York time.
+  - Be flat at 15:55 New York time, or 12:55 on CME early-close days (US holidays, day after Thanksgiving, Christmas
+    Eve, around 4 July). Both ORB scripts do this since 22 Dec 2026 (`test_early_close.py`). Not yet compiled in
+    TradingView: ask whether the user has pasted the new version and recreated the alerts. The old one never exits on those days.
 - **TradingView:**
   - Script `nq_orb_strategy.pine` (version 5, presets A, B, C, D, E (default), NY and Custom),
     on an MNQ1! 5-minute chart, "Unnamed" layout.
@@ -117,11 +119,11 @@ case the user has changed something since this was written.
   2. Place a buy-stop and a sell-stop, 2 MNQ each, one-cancels-other. Each has its
      stop-loss, and in the evaluation the cap take-profit.
   3. When one side fills, cancel the other. Don't move the stop or target.
-  4. Be flat by 15:55 New York (Lucid flattens at 16:45).
+  4. Be flat by 15:55 New York, 12:55 on early-close days (Lucid flattens at 16:45).
 - **Automated option (built 1 Dec 2026, not live yet):** `LUCID_AUTOMATION.md`. Input "Send orders
   to TradersPost" turns the alert messages into TradersPost webhook orders: market entry when
   TradingView fills the breakout, with the stop-loss (and evaluation take-profit) attached at the
-  broker, and exit plus cancel at 15:55 New York. Messages that start with INFO aren't orders.
+  broker, and exit plus cancel at 15:55 New York (12:55 on early-close days). Messages that start with INFO aren't orders.
   Tradovate's API is closed to prop accounts, which is why a relay service is needed. Lucid
   allows automation (third-party summaries; Lucid's own page couldn't be read). It pauses itself
   8 days before contract expiry (switch the chart to the next contract, e.g. MNQH2027, and
@@ -134,7 +136,10 @@ case the user has changed something since this was written.
 - **When to stop (10 Dec 2026):** Stop when ORB E's 1-MNQ paper ledger is further below its peak than one normal yearly swing (stdev of daily P&L over 250 days × √250; ≈ $9,300 per MNQ in Dec 2026); restart when the ledger wins back half the drop. Checked monthly; covers own account and Lucid (stop buying evaluations too). The old "5–6 evaluations without a payout" rule is dropped: a 16-evaluation streak is normal with a real edge (`FINDINGS_2026-12-10_orb_stop_rule.md`).
 - **Backtest, Lucid Flex 50K, net per year after all fees** (start dates every 2 months):
   - 2020–26: $7,270 for a typical start, $6,075 for the worst start. Plain E made $3,949.
-  - 2014–19: +$2,728 (plain E: −$249).
+  - 2014–19: +$2,728 (plain E: −$249), but with prices scaled ×4.5 to today's dollar risk. At actual prices one
+    continuous account lost $338 in total over 2013–19.
+  - **Quote a range, not $7,270 (22 Dec 2026):** other runs of the same plan gave $4,292/yr (2018–22), $7,959/yr (2023–26)
+    and about $5,800/yr for one continuous account in 2020–26. Plan on roughly $4–8k in years when E works.
   - About +$2.2k/yr survives even with random trade direction. That comes from Lucid's $88
     resets and 90% payouts, not E, and lasts only while Lucid keeps those rules.
 - **Run both Lucid accounts on the same strategy.** The user's own London ORB is opposite
@@ -155,6 +160,9 @@ case the user has changed something since this was written.
   - The rule: every minute, keep a post-only buy 1.5% below the previous 1-minute close.
     Sell at market 15 minutes after a fill. No stop, one position at a time.
   - Net +16 bp a trade on untouched 2020–22, +61 in 2023–24, +23 in 2025–26 and +33 on Phemex.
+  - **The later multi-coin deep rule (4% drop) loses badly on a collapsing coin (22 Dec 2026):** −$4,821 on LUNA in May 2022 at $1,000 a
+    trade, about the chosen mix's whole 2023–26 profit. 28 of 29 random other coins were positive, but at a weaker +113 bp. It
+    needs a tested dead-coin rule before real money (`FINDINGS_2026-12-22_gap_review.md`).
   - Lumpy: fills fell from 162 (2020) to 3 (2026 to Oct), and the worst trades lost 12–17%.
   - Size it at $1–2k a trade. Stop after about 30 fills averaging under +10 bp.
 - **QQQ opening-30-min fake-breakout fade:** +0.046% a trade net on only 53 trades (60 days
@@ -162,7 +170,9 @@ case the user has changed something since this was written.
 - **BTC BB-B 4h breakout (4 Dec 2026, `FINDINGS_2026-12-04_bb4h.md`):**
   - The rule: 4h Bollinger(30, 2.5); first close outside the band, only with the 4h EMA200 trend; post-only limit
     0.1% better for 15 min, then market; stop 1.5 × ATR14(4h) trailed to the middle band; 100-bar time exit.
-  - About 35 trades a year. Perp, Dec 2022 – Oct 2026, $100 risk: $3,010/yr, DD −$1,113, correlation +0.07 with SFP+VOL.
+  - About 35 trades a year. Perp, Dec 2022 – Oct 2026, $100 risk: $3,010/yr, DD −$1,113.
+  - **Not independent of SFP+VOL (22 Dec 2026):** closed-P&L correlation 0.08 by day, 0.55 by week, 0.62 by month; 0.75 by
+    month with VOL alone. The old +0.07 compared exact exit days. Give SFP, VOL and BB-B one shared risk limit.
   - $1,000 with SFP+VOL, compounding: $4,893 (50%/yr, DD 13.9%) at full size each; $2,309 (DD 7.2%) at $500/$500.
   - Weak spots: 2023 ≈ half the profit, 2025 flat/negative, one trade +31% of the account.
   - **Pine script (9 Dec): `btc_bbb_vol.pine`**, BB-B + VOL (live VOL rules) on one account, 0.75% longs / 0.375% shorts,

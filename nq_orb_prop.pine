@@ -5,14 +5,14 @@
 //     after costs). 40% of the $3,000 target, so one big day can never break Lucid's 40% consistency rule.
 //   * Funded: 2 MNQ, no cap (Lucid Flex has no consistency rule once funded).
 // Rules of E: range 07:30-08:30 London; buy-stop at the range high, sell-stop at the low, first fill only;
-// stop 1 x 14-day average daily range; flat at 15:55 New York.
+// stop 1 x 14-day average daily range; flat at 15:55 New York (12:55 on early-close days, since 22 Dec 2026).
 // Use on a 5-minute chart of the MNQ contract being traded (e.g. CME_MINI:MNQH2027), or CME_MINI:MNQ1!.
 //
 // Automation (optional; setup in LUCID_AUTOMATION.md). With "Send orders to TradersPost" on, the alert
 // messages become TradersPost webhook orders for the Lucid account:
 //   * when TradingView fills the breakout: a market order for the contracts, with the stop-loss (and, in the
 //     evaluation, the take-profit at the daily cap) attached at the broker as a bracket;
-//   * at 15:55 New York on a day with a trade: cancel open orders and exit any position;
+//   * at 15:55 New York (12:55 on early-close days) on a day with a trade: cancel open orders and exit any position;
 //   * everything else (range set, TradingView's own stop/target fills) is sent as plain text starting with
 //     "INFO", which TradersPost rejects as not-JSON: no order. The broker's bracket handles stops and targets.
 // It pauses itself (plain-text alerts only) if the contract is within a few days of expiry, the contract
@@ -32,6 +32,8 @@ capUsd   = input.float(1200, "Evaluation daily profit cap ($)", minval=0, step=1
      tooltip="40% of the evaluation's profit target. Lucid Flex 50K: target $3,000 -> 1200. 150K: target $9,000 -> 3600.")
 showLvls = input.bool(true, "Plot range high/low")
 showTrade = input.bool(true, "Plot entry, SL and TP of the open trade")
+extraEarly = input.string("", "Extra early-close dates (YYYYMMDD, comma separated)",
+     tooltip="US holidays with a 13:00 close are built in: on those days the trade is closed at 12:55 New York. Add any one-off early close here, e.g. 20270115.")
 
 auto     = input.bool(false, "Send orders to TradersPost", group="Automation",
      tooltip="On: the alert messages are TradersPost orders (give the alert your TradersPost webhook URL). Off: plain-text alerts for trading by hand. Recreate the alert after changing any input.")
@@ -51,7 +53,28 @@ tz     = "Europe/London"
 exitTZ = "America/New_York"          // 15:55 NY = flat before prop firms' 16:10-16:59 NY cut-offs
 rs = toMin(730)
 re = toMin(830)
-ex = toMin(1555)
+// EARLY-BEGIN (same lines in nq_orb_strategy.pine and nq_orb_prop.pine; checked by test_early_close.py)
+// US holidays on which CME equity futures stop about 13:00 New York. dow: Sunday = 1 ... Saturday = 7
+isEarlyClose(y, mo, d, dow) =>
+    wkday = dow >= 2 and dow <= 6
+    mon = dow == 2
+    fri = dow == 6
+    kingPresidents = (mo == 1 or mo == 2) and mon and d >= 15 and d <= 21
+    memorial = mo == 5 and mon and d >= 25
+    juneteenth = y >= 2022 and mo == 6 and ((wkday and d == 19) or (fri and d == 18) or (mon and d == 20))
+    july4 = mo == 7 and ((wkday and (d == 3 or d == 4)) or (mon and d == 5))
+    labor = mo == 9 and mon and d <= 7
+    thanksgiving = mo == 11 and ((dow == 5 and d >= 22 and d <= 28) or (fri and d >= 23 and d <= 29))
+    xmasEve = mo == 12 and d == 24 and dow >= 2 and dow <= 5
+    kingPresidents or memorial or juneteenth or july4 or labor or thanksgiving or xmasEve
+// EARLY-END
+nyYear  = year(time, "America/New_York")
+nyMonth = month(time, "America/New_York")
+nyDay   = dayofmonth(time, "America/New_York")
+nyDow   = dayofweek(time, "America/New_York")
+earlyDay = isEarlyClose(nyYear, nyMonth, nyDay, nyDow) or str.contains(extraEarly, str.tostring(nyYear * 10000 + nyMonth * 100 + nyDay))
+earlyNote = earlyDay ? "EARLY CLOSE TODAY: flat by 12:55 New York | " : ""
+ex = earlyDay ? toMin(1255) : toMin(1555)
 
 m        = hour(time, tz) * 60 + minute(time, tz)
 mEnd     = hour(time_close, tz) * 60 + minute(time_close, tz)
@@ -62,7 +85,7 @@ mXEndAdj = mXEnd < mX ? mXEnd + 1440 : mXEnd
 
 inRange      = m >= rs and m < re
 lastRangeBar = inRange and mEndAdj >= re
-pastExit     = mX < ex and mXEndAdj >= ex
+pastExit     = mXEndAdj >= ex       // used with `ready`: the first bar ending at or past the exit time, even if bars are missing
 inWindow     = m >= re and mXEndAdj < ex
 
 // 14-day average daily high-low range, completed days only (no look-ahead)
@@ -175,7 +198,7 @@ num(v) => str.tostring(v, format.mintick)
 orderJson(action, stopLvl, sl, tp, note) =>
     tpPart = na(tp) ? "" : ', "takeProfit": {"limitPrice": ' + num(tp) + '}'
     '{"ticker": "' + contract + '", "action": "' + action + '", "orderType": "market", "quantityType": "fixed_quantity", "quantity": ' + str.tostring(qty) + ', "signalPrice": ' + num(stopLvl) + ', "cancel": true, "stopLoss": {"type": "stop", "stopPrice": ' + num(sl) + '}' + tpPart + ', "extras": {"strategy": "ORB E prop", "phase": "' + phase + '", "note": "' + note + '"}}'
-exitJson = '{"ticker": "' + contract + '", "action": "exit", "cancel": true, "ignoreTradingWindows": true, "extras": {"strategy": "ORB E prop", "note": "time exit 15:55 New York"}}'
+exitJson = '{"ticker": "' + contract + '", "action": "exit", "cancel": true, "ignoreTradingWindows": true, "extras": {"strategy": "ORB E prop", "note": "time exit"}}'
 // JSON-END
 
 longText  = tag + "LONG ENTRY filled, buy stop " + px(rh) + " | SL " + px(longSL) + " | TP " + px(longTP)
@@ -205,7 +228,7 @@ if ready and not traded and (lastRangeBar or inWindow) and strategy.position_siz
 
 if lastRangeBar
     autoNote = sendOrders ? "INFO (automation ON: " + contract + ") " : infoPaused
-    alert(autoNote + tag + "range set " + px(rl) + " - " + px(rh) + " | buy stop " + px(rh) + " (SL " + px(longSL) + ", TP " + px(longTP) +
+    alert(autoNote + tag + earlyNote + "range set " + px(rl) + " - " + px(rh) + " | buy stop " + px(rh) + " (SL " + px(longSL) + ", TP " + px(longTP) +
          ") | sell stop " + px(rl) + " (SL " + px(shortSL) + ", TP " + px(shortTP) + ")", alert.freq_once_per_bar_close)
 
 if ready and pastExit

@@ -1,0 +1,18 @@
+Collapsed coins, no cap
+LUNA all dates           n   112 avg  -316.4bp t -1.42 win 80% worst closed -80.4% worst open -84.7% total $-3,544
+LUNA 2022-05             n    66 avg  -730.4bp t -4.40 win 77% worst closed -80.4% worst open -84.7% total $-4,821
+FTT all dates            n    53 avg  -182.9bp t -1.07 win 72% worst closed -52.6% worst open -73.9% total $-969
+FTT 2022-11              n    50 avg  -204.6bp t -1.13 win 72% worst closed -52.6% worst open -73.9% total $-1,023
+SRM all dates            n    45 avg   +71.4bp t +0.82 win 73% worst closed -34.1% worst open -44.8% total $+321
+SRM 2022-11              n    22 avg  -143.3bp t -0.96 win 59% worst closed -34.1% worst open -44.8% total $-315
+
+Random 30 coins, 2023 to Nov 2026 (29 traded, 28 with a positive average)
+all                      n  1801 avg  +112.7bp t +3.16 win 76% worst closed -34.4% worst open -72.2% total $+20,291
+2023                     n   500 avg  +163.2bp t +3.22 win 82% worst closed -34.4% worst open -39.0% total $+8,161
+2024                     n   542 avg  +149.6bp t +2.55 win 73% worst closed -14.1% worst open -33.1% total $+8,108
+2025                     n   409 avg    -4.5bp t -0.04 win 71% worst closed -31.2% worst open -72.2% total $-184
+2026                     n   350 avg  +120.2bp t +3.51 win 75% worst closed -30.5% worst open -34.1% total $+4,207
+10-11 Oct 2025           n    44 avg  -937.4bp t -8.21 win 41% worst closed -31.2% worst open -72.2% total $-4,125
+without 10-11 Oct 2025   n  1757 avg  +139.0bp t +5.46 win 76% worst closed -34.4% worst open -39.6% total $+24,416
+max 2 open: 798 trades, avg +48bp, total $+3,805, closed drawdown $-1,093
+max 5 open: 1027 trades, avg +73bp, total $+7,540, closed drawdown $-1,502
