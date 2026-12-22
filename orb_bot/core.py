@@ -1,7 +1,7 @@
 """ORB funded-account bot: the rules. No web server and no network code here, so everything can be tested.
 
-A TradingView alert from nq_orb_prop.pine comes in -> it is checked -> an order message goes out to TradersPost, which holds the connection to
-Tradovate. Principles:
+A TradingView alert from nq_orb_prop.pine comes in -> it is checked -> clicker.py clicks it into Tradovate (or, optionally, it goes to
+TradersPost). Principles:
   * An entry must pass every check. One entry a day, saved to disk BEFORE it is sent, and never sent twice.
   * An exit is never blocked: not by Pause, not by a failed check. It is retried until it is accepted or the market is closing.
   * If TradingView's exit doesn't arrive, the bot sends its own.
@@ -39,9 +39,11 @@ def number(v):
 
 
 class Bot:
-    """send(message dict) -> (result, text): 'ok' accepted, 'rejected' refused, 'unknown' may or may not have arrived."""
+    """send(message dict) -> (result, text): 'ok' done, 'rejected' surely not placed, 'unknown' may or may not be placed.
+    rehearse(message dict): the same steps without the final click, for practice mode. not_ready(phase) -> reason sending can't be on, or None."""
 
-    def __init__(self, folder, cfg, send, notify=lambda text: None, now=lambda: dt.datetime.now(dt.timezone.utc)):
+    def __init__(self, folder, cfg, send, notify=lambda text: None, now=lambda: dt.datetime.now(dt.timezone.utc), rehearse=None, not_ready=lambda phase: None):
+        self.rehearse, self.not_ready, self.screen, self.told_screen = rehearse, not_ready, None, None
         self.dir, self.cfg, self.send, self.notify, self.now = folder, cfg, send, notify, now
         self.lock, self.exit_lock = threading.RLock(), threading.Lock()
         self.s = dict(mode="practice", paused=False, phase="Evaluation", day=None)
@@ -151,14 +153,15 @@ class Bot:
             self.today()["entry"] = e; self.save()          # on disk first: a crash can lose an entry, never double it
         txt = f"{e['side']} {e['qty']} {e['ticker']} near {e['price']}, stop {e['stop']}" + (f", target {e['target']}" if e["target"] else "")
         if not live:
-            self.log("practice", f"Practice, not sent: {txt}"); return "practice"
+            with self.exit_lock: self.practise(m, txt)
+            return "practice"
         with self.exit_lock:                                 # an exit must wait for an entry on its way, or it would arrive first
             r, why = self.send(m)
             with self.lock:
                 e["result"] = r; self.save()
-        if r == "ok": self.log("sent", f"Entry accepted by TradersPost: {txt}", True)
-        elif r == "rejected": self.log("alarm", f"Entry REFUSED by TradersPost ({why}). No trade expected. Check Tradovate. {txt}", True)
-        else: self.log("alarm", f"Entry may or may not have arrived ({why}). It will NOT be resent. Check Tradovate now. {txt}", True)
+        if r == "ok": self.log("sent", f"Entry done, {why}: {txt}", True)
+        elif r == "rejected": self.log("alarm", f"Entry NOT placed ({why}). No trade expected. Check Tradovate. {txt}", True)
+        else: self.log("alarm", f"Entry may or may not be in ({why}). It will NOT be tried again. Check Tradovate now. {txt}", True)
         return r
 
     def exit(self, why, ticker=None):
@@ -172,15 +175,30 @@ class Bot:
                 tick = e["ticker"] if e else ticker or self.s.get("last_ticker")
                 if not live:
                     d["exit"] = dict(t=self.now().isoformat(timespec="seconds"), result="practice", why=why); self.save()
-                    self.log("practice", f"Practice, not sent: exit ({why})"); return "practice"
+            if not live:
+                self.practise({"action": "exit"}, f"exit ({why})"); return "practice"
             if expiry(tick) is None:
                 self.log("alarm", f"Exit wanted ({why}) but the bot doesn't know the contract. Close it by hand in Tradovate.", True); return "refused"
             r, text = self.send({"ticker": tick, "action": "exit", "cancel": True, "ignoreTradingWindows": True, "extras": {"strategy": "ORB E prop", "note": why}})
             with self.lock:
                 d["exit"] = dict(t=self.now().isoformat(timespec="seconds"), result=r, why=why); self.save()
-            if r == "ok": self.log("sent", f"Exit accepted by TradersPost ({why})", True)
+            if r == "ok": self.log("sent", f"Exit done, {text} ({why})", True)
             else: self.log("alarm", f"EXIT NOT CONFIRMED ({why}; {text}). Close it by hand in Tradovate if you can.", True)
             return r
+
+    def practise(self, m, txt):
+        if not self.rehearse:
+            return self.log("practice", f"Practice, not sent: {txt}")
+        r, why = self.rehearse(m)
+        self.log("practice" if r == "ok" else "alarm", f"Practice, {'worked: ' if r == 'ok' else 'would have FAILED: '}{why}. {txt}", r != "ok")
+
+    def saw_screen(self, good, text):
+        """Result of a look at Tradovate. Tells the phone once if it isn't ready while an entry is still possible."""
+        with self.lock:
+            self.screen = dict(ok=good, text=text, t=self.now().isoformat(timespec="seconds")); n, stop_at, _ = self.times(); l = n.astimezone(LDN)
+            matters = n.weekday() < 5 and (l.hour, l.minute) >= (8, 15) and n < stop_at and (self.owes_exit() or not self.today()["entry"]) and not self.s["paused"]
+            new = None if good or not matters else text; tell = new and new != self.told_screen; self.told_screen = new
+        if tell: self.log("alarm", f"Tradovate is not ready: {text}. The bot can't trade until this is fixed.", True)
 
     def tick(self):
         """Call every few seconds: the bot's own exit, one minute after the planned time, repeated until accepted."""
@@ -198,6 +216,18 @@ class Bot:
     def command(self, name, value=None):
         if name == "close":
             return self.exit("Close button")
+        if name == "practice_run":
+            if not self.rehearse: return "Not available"
+            if self.owes_exit() or not self.exit_lock.acquire(blocking=False): return "Not now: a trade is open or an order is being placed."
+            try:
+                p = self.s["phase"]; ok = True
+                for a, k in (("buy", 1), ("sell", -1)):
+                    m = dict(action=a, quantity=self.cfg["max_contracts"], signalPrice=26000.0, stopLoss=dict(stopPrice=26000.0 - 400 * k), extras=dict(phase=p))
+                    if p == "Evaluation": m["takeProfit"] = dict(limitPrice=26000.0 + 302 * k)
+                    r, why = self.rehearse(m); self.log("practice" if r == "ok" else "refused", f"Practice run, {a}: {why}"); ok = ok and r == "ok"
+                r, why = self.rehearse({"action": "exit"}); self.log("practice" if r == "ok" else "refused", f"Practice run, exit: {why}")
+            finally: self.exit_lock.release()
+            return "ok" if ok and r == "ok" else "The practice run failed. The log says where."
         with self.lock:
             if name == "closed":
                 if not (self.owes_exit() and self.s["day"]["exit"]): return "There is no unconfirmed exit."
@@ -207,8 +237,9 @@ class Bot:
             elif name == "mode" and value == "practice":
                 self.s["mode"] = "practice"; t = "Practice mode: no new entries are sent" + (". The open trade will still get its exit." if self.owes_exit() else "")
             elif name == "mode" and value == "LIVE":
-                if not self.cfg.get("traderspost_url"): return "Add your TradersPost webhook address to config.json first, then restart the bot."
-                self.s["mode"] = "live"; t = "Sending is ON: orders go to TradersPost"
+                why = self.not_ready(self.s["phase"])
+                if why: return why
+                self.s["mode"] = "live"; t = "Trading is ON: orders are placed for real"
             else: return "Not understood"
             self.save()
         self.log("setting", t); return "ok"
@@ -216,6 +247,6 @@ class Bot:
     def view(self):
         with self.lock:
             d = json.loads(json.dumps(self.today())); n, stop_at, _ = self.times()
-            return dict(mode=self.s["mode"], paused=self.s["paused"], phase=self.s["phase"], day=d, owes_exit=self.owes_exit(), ready=bool(self.cfg.get("traderspost_url")),
+            return dict(mode=self.s["mode"], paused=self.s["paused"], phase=self.s["phase"], day=d, owes_exit=self.owes_exit(), not_ready=self.not_ready(self.s["phase"]), screen=self.screen, clicks=bool(self.rehearse),
                         early=early_close(n.date()), ny=n.strftime("%H:%M"), london=n.astimezone(LDN).strftime("%H:%M"), date=n.strftime("%a %d %b"),
                         exit_ny=stop_at.strftime("%H:%M"), exit_london=stop_at.astimezone(LDN).strftime("%H:%M"), max_contracts=self.cfg["max_contracts"], events=self.events())

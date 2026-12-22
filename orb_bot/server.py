@@ -1,4 +1,4 @@
-"""ORB funded-account bot. Start with:  python server.py      Needs Python 3.10+ (on Windows also: pip install tzdata)
+"""ORB funded-account bot. Start with:  python server.py      Needs Python 3.10+ and: pip install pynput pillow pyperclip tzdata
 
 Two separate doors:
   * port 8080, for TradingView only: accepts alerts at /hook/<secret> and nothing else. This is the one you make reachable from the internet.
@@ -15,11 +15,12 @@ DATA = os.environ.get("ORB_BOT_DATA", os.path.join(HERE, "data"))
 def config():
     p = os.path.join(DATA, "config.json"); os.makedirs(DATA, exist_ok=True)
     if not os.path.exists(p):
-        c = dict(traderspost_url="", max_contracts=2, max_stop_points=1200, hook_secret=secrets.token_urlsafe(24), panel_password=secrets.token_urlsafe(9),
+        c = dict(method="click", bracket_unit="ticks", wait_fill_seconds=10, traderspost_url="", max_contracts=2, max_stop_points=1200, hook_secret=secrets.token_urlsafe(24), panel_password=secrets.token_urlsafe(9),
                  hook_port=8080, panel_port=8081, panel_host="127.0.0.1", notify_url="")
         with os.fdopen(os.open(p, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as f: json.dump(c, f, indent=1)
     with open(p, encoding="utf-8") as f: c = json.load(f)
     if len(c["hook_secret"]) < 16 or len(c["panel_password"]) < 8: sys.exit("config.json: hook_secret needs 16+ characters and panel_password 8+")
+    if c["method"] not in ("click", "traderspost") or c["bracket_unit"] not in ("ticks", "points", "dollars", "price"): sys.exit("config.json: method or bracket_unit is not one the bot knows")
     if c["traderspost_url"] and not c["traderspost_url"].startswith("https://"): sys.exit("config.json: traderspost_url must start with https://")
     return c
 
@@ -31,7 +32,7 @@ def sender(url):
             with urllib.request.urlopen(r, timeout=10) as a: t = a.read(2000).decode("utf-8", "replace")
             try: ok = json.loads(t).get("success") is not False
             except (ValueError, AttributeError): ok = True
-            return ("ok", t[:200]) if ok else ("rejected", t[:200])
+            return ("ok", "accepted by TradersPost") if ok else ("rejected", t[:200])
         except urllib.error.HTTPError as e:
             return ("rejected" if 400 <= e.code < 500 else "unknown"), f"HTTP {e.code} {e.read(200).decode('utf-8', 'replace')}"
         except Exception as e:                               # timeout or lost connection: it may have arrived
@@ -94,9 +95,11 @@ def panel_handler(bot, password, token):
     return Panel
 
 
-def start(c, data=DATA, send=None):
+def start(c, data=DATA, clicker=None):
     """Start everything; returns (bot, servers, queue)."""
-    bot = Bot(data, c, send or sender(c["traderspost_url"]), notifier(c["notify_url"])); q = queue.Queue(maxsize=200)
+    if clicker: bot = Bot(data, c, clicker.send, notifier(c["notify_url"]), rehearse=clicker.rehearse, not_ready=clicker.missing)
+    else: bot = Bot(data, c, sender(c["traderspost_url"]), notifier(c["notify_url"]), not_ready=lambda p: None if c["traderspost_url"] else "Add your TradersPost webhook address to config.json, then restart.")
+    q = queue.Queue(maxsize=200)
     def alerts():
         while True:
             raw = q.get()
@@ -108,15 +111,24 @@ def start(c, data=DATA, send=None):
             try: bot.tick()
             except Exception as e: bot.log("alarm", f"Problem in the exit timer ({type(e).__name__}: {e}). Check Tradovate.", True); time.sleep(55)
             time.sleep(5)
+    def watch():                                             # looks at Tradovate every half minute, never while an order is being placed
+        while True:
+            with bot.exit_lock: r = clicker.check(bot.s["phase"])
+            bot.saw_screen(*r); time.sleep(30)
     S = [ThreadingHTTPServer(("127.0.0.1", c["hook_port"]), hook_handler(c["hook_secret"], q)),
          ThreadingHTTPServer((c["panel_host"], c["panel_port"]), panel_handler(bot, c["panel_password"], secrets.token_urlsafe(24)))]
-    for t in (alerts, clock, *(s.serve_forever for s in S)): threading.Thread(target=t, daemon=True).start()
+    for t in (alerts, clock, *([watch] if clicker else []), *(s.serve_forever for s in S)): threading.Thread(target=t, daemon=True).start()
     return bot, S, q
 
 
 if __name__ == "__main__":
     try:
-        c = config(); bot, S, _ = start(c)
+        c = config(); k = None
+        if c["method"] == "click":
+            try: from clicker import Clicker
+            except ImportError as e: sys.exit(f"Something is missing ({e}). Run:  pip install pynput pillow pyperclip tzdata")
+            k = Clicker(DATA, c)
+        bot, S, _ = start(c, DATA, k)
     except OSError as e: sys.exit(f"Could not start ({e}). Is the bot already running?")
     bot.log("setting", f"Bot started in {bot.s['mode']} mode")
     print(f"Control panel:  http://{'127.0.0.1' if c['panel_host'] == '127.0.0.1' else socket.gethostname()}:{S[1].server_port}   user: orb   password: in {os.path.join(DATA, 'config.json')}")

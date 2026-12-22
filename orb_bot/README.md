@@ -1,70 +1,65 @@
-# ORB bot for the funded account
+# ORB click bot for the funded account
 
-A small web bot for strategy 4 (NQ ORB E, prop mode). **It starts in practice mode: it checks and logs everything and sends nothing.**
+Trades strategy 4 (NQ ORB E, prop mode) by moving the mouse and clicking in Tradovate on your computer. **It starts in practice mode: it never clicks Buy, Sell or Exit until you type LIVE.**
 
 ```
-TradingView (nq_orb_prop.pine) -> this bot -> TradersPost -> Tradovate (Lucid account)
+TradingView alert (nq_orb_prop.pine) -> this bot on your PC -> mouse and keyboard -> Tradovate (Lucid account)
 ```
 
-**Why TradersPost is in the middle.** Tradovate reportedly gives no API access to prop accounts, so the bot can't log in there directly. It never asks for or stores
-your Tradovate or TradingView password.
+It never asks for or stores your Tradovate or TradingView password: you log in yourself. No TradersPost needed.
 
-## Do you need the bot?
+## Read this first
 
-`LUCID_AUTOMATION.md` already sends TradingView alerts straight to TradersPost without a bot. The bot adds safety, but it is also one more thing that must be running.
+- **It has never run against the real Tradovate.** It was tested on a stand-in page (`test_clicker.py`). Your practice runs are the real test.
+- **Ask Lucid in writing** whether a program that clicks in Tradovate for you (one trade a day) is allowed. Third-party sites say automation is, but Lucid's own page couldn't be read.
+- **The computer must be on, unlocked and left alone** from 08:15 to 21:00 London, with Tradovate logged in and visible on the main screen. A Windows update, a logout or someone using the mouse means a missed
+  entry or, worse, **a missed exit**. The stop-loss at the broker still works, and Lucid is reported to flatten at 16:45 New York. Keep the Tradovate app on your phone.
+- It doesn't know your balance or drawdown and doesn't stop trading when the account is near its limit.
 
-| | Straight to TradersPost | With this bot |
-|---|---|---|
-| Checks before an entry | A few, in TradingView | Contract, size, stop, target, phase, time, one entry a day |
-| Pause and Close buttons on your phone | No | Yes |
-| TradingView's exit doesn't arrive | Trade stays open | The bot sends its own a minute later, and repeats it until accepted |
-| Your computer or home internet is off | No effect | **No entries and no timed exit.** The stop-loss at the broker still works |
+## How it stays safe
 
-So run the bot on something that is always on, and not on a laptop.
+| Before an order | After an order |
+|---|---|
+| Contract, size (2 at most), stop, target, phase and time are checked. One entry a day | An entry counts only when Tradovate's position box changes. If it doesn't, you get an alarm. It never clicks an entry twice |
+| The account name, contract name, "no position", the Stop Loss / Profit boxes and the buttons must look exactly as you taught it. A popup, logout, moved window or other account means no click | An exit counts only when the position box is back to zero. If not, it tries again and sends an alarm |
+| The typed quantity, stop and target are copied back and compared | If TradingView's exit doesn't arrive, the bot exits by itself a minute later (12:56 New York on early-close days, else 15:56) |
 
-## What it can't do
+It can't tell whether the stop order really reached the exchange. Check that in Tradovate, especially in the first weeks.
 
-- **It can't see your account.** "Accepted by TradersPost" does not mean filled. Check Tradovate after each entry until you trust it.
-- It doesn't know your balance, drawdown or payouts, and doesn't stop trading when the account is close to its limit.
-- It hasn't been tried with the real TradingView, TradersPost or Tradovate; they can't be reached from where it was built. Steps 5 and 7 are that test.
+## Setting it up (Windows)
 
-## Setting it up
+1. **Install Python** 3.10 or newer from python.org (tick "Add Python to PATH"). Copy the `orb_bot` folder to the PC. In that folder open a terminal and run `pip install pynput pillow pyperclip tzdata`.
+2. **Set the PC:** no sleep, no screen lock, no screensaver.
+3. **Set up Tradovate** on the **main** screen, first with a **simulated** account that isn't your Lucid one, if you have it. Show an order ticket for the MNQ contract you trade (e.g. MNQH2027) with, all visible at once: account name, contract name, position size, quantity,
+   Stop Loss and Profit boxes with a number each, a buy-at-market button, a sell-at-market button, and one that exits at market and cancels orders. Turn off order confirmation popups. **If your screen can't show all of these, stop and send me a screenshot** (hide the account number).
+4. **Units:** see whether the Stop Loss and Profit numbers are in ticks, points, dollars or prices. The bot assumes **ticks**. If it's different, change `bracket_unit` in `data/config.json` (made on the first start) to `points`, `dollars` or `price`. Getting this wrong puts the stop in the wrong place.
+5. **Teach it:** with no position open, run `python calibrate.py` and follow the questions. Nothing is bought or sold. Don't move or zoom the Tradovate window afterwards; if you do, run it again.
+6. **Start it:** `python server.py`. Open the control panel address it prints (user `orb`, password in `data/config.json`). Open the panel on your **phone or a second screen**, because on the main screen it would cover Tradovate. For the phone, set `panel_host` to `0.0.0.0`,
+   restart, and use it only on your home network or VPN.
+7. **Press "Practice run".** Watch the mouse fill in the ticket and stop on Buy, then Sell, then Exit, without clicking. It uses a 400-point stop, so with ticks the field must say **1600**, and in the evaluation the target **1208**.
+8. **Give TradingView a way in.** TradingView can only reach a public https address. One free way is Tailscale Funnel: install Tailscale and run `tailscale funnel --bg 8080`. The alert's webhook address is the address it shows, plus `/hook/`, plus the `hook_secret` from `data/config.json`.
+   Treat it like a password. You need a TradingView plan with webhooks and real-time CME data.
+9. **Create the alert:** load `nq_orb_prop.pine` on a 5-minute chart of the same contract with **Send orders to TradersPost: on** (that only sets the message format; nothing goes to TradersPost). Condition "Order fills and alert() function calls", message `{{strategy.order.alert_message}}`,
+   webhook = your address. Delete the old "ORB E prop" alert.
 
-Do steps 1 to 3 of [LUCID_AUTOMATION.md](../LUCID_AUTOMATION.md) first (real-time data, a TradersPost account **with its paper broker**, a strategy), and ask Lucid if automation
-through TradersPost is allowed.
-
-1. **Copy the `orb_bot` folder** to the machine and install Python 3.10 or newer. On Windows also run `pip install tzdata`.
-2. **Start it:** in that folder run `python3 server.py` (Windows: `python server.py`). It prints the control panel's address. User name `orb`; the password is in `data/config.json`, made on the first start.
-3. **Look at the panel.** It should say "Practice mode". To open it from your phone at home, set `panel_host` in `data/config.json` to `0.0.0.0` and restart. Use it only on your home network
-   or VPN; never put port 8081 on the internet.
-4. **Give TradingView a way in.** TradingView can only reach a public https address. One free way is Tailscale Funnel: install Tailscale, then run `tailscale funnel --bg 8080`. It shows an address
-   like `https://name.something.ts.net`. Your webhook address is that plus `/hook/` plus the `hook_secret` from `data/config.json`. Treat it like a password.
-5. **Practice.** In TradingView load `nq_orb_prop.pine` and create the alert as in LUCID_AUTOMATION.md steps 4 and 5, but paste **your bot's** webhook address. Delete the old "ORB E prop" alert, or you could get two orders.
-   For at least two trading days check the panel: a range at 08:30 London, an entry marked "practice" when it breaks out, an exit at 20:55.
-6. **Keep it running** (Raspberry Pi or Linux; the folder must be at `~/orb_bot`):
-   ```
-   mkdir -p ~/.config/systemd/user && cp ~/orb_bot/orb-bot.service ~/.config/systemd/user/
-   systemctl --user enable --now orb-bot && loginctl enable-linger
-   ```
-7. **Two weeks on paper.** Put the TradersPost webhook address in `traderspost_url` in `data/config.json`, restart, press "Turn on sending". Orders now go to TradersPost's **paper** broker. Check that each entry has its stop-loss
-   (and take-profit in the evaluation), that the exit closes it, and that "Close trade now" works.
-8. **Funded account.** Only then connect the Lucid Tradovate login inside TradersPost. Watch the first live trade in Tradovate from entry to exit.
+**Then, in this order:** at least 2 days in practice mode, 2 weeks with trading on in the simulated account, and only then the Lucid account (run `python calibrate.py` again, because the account name changes). Watch the first live trade from entry to exit.
 
 ## Using it
 
 | You see | What to do |
 |---|---|
-| Sending orders | Nothing |
-| Entry refused | No trade was placed. The log says why |
-| Entry may or may not have arrived | Check Tradovate now. The bot never sends an entry twice |
+| Tradovate is not ready | Log in, close the popup, or put the window back. If the layout really changed, calibrate again |
+| Entry not placed / refused | No trade. The log says why |
+| Entry may or may not be in | Check Tradovate now |
 | **Exit not confirmed** | Close the trade in Tradovate, then press "I closed it myself". Until then the bot keeps trying and takes no new trades on later days |
 | No contact with the bot | Check Tradovate, then restart the bot |
 
-- **Evaluation passed or account lost:** change the phase in the panel **and** in TradingView, and recreate the alert. If they differ, entries are refused.
-- **Contract roll:** as in LUCID_AUTOMATION.md; the script pauses and the panel's log says so.
-- **Phone messages (optional):** put an [ntfy](https://ntfy.sh) topic address in `notify_url`. Anyone who knows the topic name can read them, so choose a long random one.
+- **Evaluation passed or account lost:** change the phase in the panel **and** in TradingView, recreate the alert, and calibrate again (funded trades have the Profit box **off**).
+- **Contract roll:** the script pauses about 8 days before expiry. Change the contract in TradingView **and** in Tradovate's order ticket, then run `python calibrate.py contract` and restart the bot. If they don't match, it refuses to trade.
+- **Phone messages (recommended):** put an [ntfy](https://ntfy.sh) topic address in `notify_url`. Anyone who knows the topic name can read them, so choose a long random one.
 - **Limits** in `data/config.json`: `max_contracts` (2) and `max_stop_points` (1200, only to catch nonsense). Restart after any change.
 
 ## Tests
 
-`python test_orb_bot.py` (from this folder, inside the full repo). Offline: the messages are built from `nq_orb_prop.pine` itself and TradersPost is a stand-in.
+`python test_orb_bot.py` (rules, control panel) and `python test_clicker.py` (Linux: real mouse on a virtual screen, stand-in page). Not tested: Windows, Mac, Tradovate itself.
+The other route, `"method": "traderspost"` in `data/config.json`, sends orders to a TradersPost webhook instead of clicking; it is off.

@@ -78,12 +78,18 @@ def test_exit_when_switched_to_practice_and_close_button():
     r = Rig(); r.go(msg()); r.b.command("mode", "practice"); r.at("2026-12-22 15:55"); assert r.go(EXIT) == "ok"
     r = Rig(); r.go(msg()); assert r.b.command("close") == "ok" and r.b.command("close") == "ok" and len(r.sent) == 3
     r = Rig(); assert r.go(json.dumps({"action": "exit", "ticker": "garbage"})) == "refused" and not r.sent
-    r = Rig(live=False); r.b.cfg = {**CFG, "traderspost_url": ""}; assert "TradersPost" in r.b.command("mode", "LIVE") and r.b.s["mode"] == "practice"
+    r = Rig(live=False); r.b.not_ready = lambda p: "calibrate"; assert r.b.command("mode", "LIVE") == "calibrate" and r.b.s["mode"] == "practice"
 
 def test_failed_close_is_retried_and_can_be_confirmed_by_hand():
     r = Rig(answers=[("ok", ""), ("unknown", "x"), ("rejected", "x")]); r.go(msg()); assert "no unconfirmed" in r.b.command("closed") and r.b.owes_exit()
     assert r.b.command("close") == "unknown" and r.b.tick() is None; r.at("2026-12-22 05:01"); assert r.b.tick() == "rejected"
     assert r.b.command("closed") == "ok" and not r.b.owes_exit(); r.at("2026-12-22 15:57"); assert r.b.tick() is None and len(r.sent) == 3 and r.go(msg()) == "refused"
+
+def test_practice_rehearses_and_screen_alarm():
+    r, seen = Rig(live=False), []; r.b.rehearse = lambda m: (seen.append(m["action"]), ("rejected", "popup"))[1] if len(seen) > 0 else (seen.append(m["action"]), ("ok", "fine"))[1]
+    assert r.go(msg()) == "practice" and not r.told; r.at("2026-12-22 15:55"); r.go(EXIT); assert seen == ["buy", "exit"] and "FAILED" in r.told[-1] and not r.sent
+    r = Rig("2026-12-22 03:10"); r.b.saw_screen(False, "logged out"); assert not r.told; r.at("2026-12-22 03:16"); [r.b.saw_screen(False, "logged out") for _ in range(3)]; assert len(r.told) == 1
+    r.b.saw_screen(True, "ready"); r.b.saw_screen(False, "logged out"); assert len(r.told) == 2
 
 def test_close_button_waits_for_entry_in_flight():
     r = Rig(); inside, go, order = threading.Event(), threading.Event(), []
