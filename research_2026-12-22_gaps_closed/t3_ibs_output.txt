@@ -1,0 +1,20 @@
+common history 2006-02-06 2026-11-27
+
+T3 rule, sets of three funds; rank of 120 by Sharpe
+QQQ/TLT/GLD    to 2015: Sharpe 1.12 9.4%/yr DD -9% rank 3 | 2016-26: Sharpe 0.83 7.6%/yr DD -12% rank 12
+SPY/TLT/GLD    to 2015: Sharpe 0.95 7.5%/yr DD -10% rank 8 | 2016-26: Sharpe 0.70 5.5%/yr DD -14% rank 28
+EFA/TLT/GLD    to 2015: Sharpe 0.65 5.4%/yr DD -10% rank 40 | 2016-26: Sharpe 0.35 2.6%/yr DD -19% rank 92
+EEM/IEF/DBC    to 2015: Sharpe 0.29 2.2%/yr DD -22% rank 112 | 2016-26: Sharpe 0.63 4.5%/yr DD -12% rank 38
+SPY/IEF/DBC    to 2015: Sharpe 0.63 4.4%/yr DD -19% rank 44 | 2016-26: Sharpe 0.84 6.0%/yr DD -12% rank 9
+SPY/IEF/GLD    to 2015: Sharpe 0.99 7.2%/yr DD -10% rank 5 | 2016-26: Sharpe 0.82 6.3%/yr DD -13% rank 13
+QQQ/IEF/GLD    to 2015: Sharpe 1.16 9.1%/yr DD -10% rank 2 | 2016-26: Sharpe 0.93 8.4%/yr DD -12% rank 3
+to 2015 median set Sharpe 0.56 worst 0.12 | all ten: Sharpe 0.67, 5.9%/yr, DD -12%
+2016-26 median set Sharpe 0.53 worst -0.01 | all ten: Sharpe 0.66, 5.3%/yr, DD -15%
+rank agreement between halves (Spearman) 0.26
+
+IBS app rule on QQQ daily closes, CFD costs (0.02% slippage, 6.5%/yr financing, 0.01% spread, 0.5% FX on P&L), GBP 2,000 a trade
+1999-2005: no Fridays (app): 36/yr, +0.35% t 1.9, GBP 255/yr, DD -518  |  Fridays allowed: 37/yr, +0.34% t 2.1, GBP 250/yr, DD -387  |  
+2006-2012: no Fridays (app): 29/yr, +0.26% t 1.7, GBP 150/yr, DD -238  |  Fridays allowed: 31/yr, +0.25% t 1.9, GBP 154/yr, DD -266  |  
+2013-2017: no Fridays (app): 23/yr, +0.31% t 2.1, GBP 141/yr, DD -236  |  Fridays allowed: 23/yr, +0.22% t 1.5, GBP 101/yr, DD -243  |  
+2018-2022: no Fridays (app): 29/yr, +0.47% t 2.6, GBP 272/yr, DD -166  |  Fridays allowed: 32/yr, +0.41% t 2.6, GBP 258/yr, DD -281  |  
+2023-2026: no Fridays (app): 26/yr, +0.34% t 1.9, GBP 179/yr, DD -165  |  Fridays allowed: 28/yr, +0.56% t 4.8, GBP 314/yr, DD -65  |  

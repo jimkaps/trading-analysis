@@ -34,7 +34,9 @@ test, see [FINDINGS_2026-12-10_scalping.md](FINDINGS_2026-12-10_scalping.md)).
 |---|---|---|
 | Run `btc_bbb_vol.pine` in TradingView and compare with the Python twin | You, with Claude in your browser | `research_2026-12-09_gaps/LOCAL_CLAUDE_TV_CHECK_PROMPT.md` |
 | BB-B forward test (2 months / 12 trades at 0.25% risk; pass mark written) | Your decision | [FINDINGS_2026-12-09_gaps.md](FINDINGS_2026-12-09_gaps.md), section 4 |
-| Check which trailing stop the live Phemex bot uses (live rule: move only at 4h closes, to close − k × ATR) | Send its stop history or `trades_journal.jsonl` | [FINDINGS_2026-12-09_gaps.md](FINDINGS_2026-12-09_gaps.md), section 1 |
+| Confirm the Phemex bot's trailing stop: both known trades fit the correct rule; compare the three December trades listed | You, or send the export | [FINDINGS_2026-12-22_gaps_closed.md](FINDINGS_2026-12-22_gaps_closed.md), section 2 |
+| Ask Lucid support: does an open loss touching the floor close the account at once, and is TradersPost allowed? | You | [FINDINGS_2026-12-22_gaps_closed.md](FINDINGS_2026-12-22_gaps_closed.md), section 6 |
+| Load the early-close ORB scripts into TradingView and recreate the alerts (before 24 Dec 2026) | You | [STRATEGIES.md](STRATEGIES.md) |
 | Account and execution to-dos of 1 Dec: maker-first entries and ≤ 3× leverage on the Phemex bot, Lucid cushion before payout, IBS app signing key, Trading 212 £ order box, log every fill, sizes for IBS and BTC, T3 sleeve yes/no | You | [ACTION_PLAN_2026-12-01.md](ACTION_PLAN_2026-12-01.md) |
 | Wick catcher mix and NQ event fade: paper tests running (weekly Saturday update; Pi bot `--status` after crashes); first formal look at ~50 bot trades | Claude (scheduled) / you | [FINDINGS_2026-12-20_wick_catcher_mix.md](FINDINGS_2026-12-20_wick_catcher_mix.md) |
 | Optional: QQQ fade paper test | Optional | [STRATEGIES.md](STRATEGIES.md) |
@@ -76,6 +78,7 @@ robust edges (IBS and BTC trend) in steps, and the T3 trend sleeve. No short-ter
 | Document | What it is |
 |---|---|
 | [STRATEGIES.md](STRATEGIES.md) | The live strategies: exact rules, sizes, alerts; candidates; retired list |
+| [FINDINGS_2026-12-22_gaps_closed.md](FINDINGS_2026-12-22_gaps_closed.md) | **Gaps closed (22 Dec):** dead-coin rule for the wick catcher, live bot trailing stop, BTC shared risk, T3 funds, IBS Fridays |
 | [FINDINGS_2026-12-22_gap_review.md](FINDINGS_2026-12-22_gap_review.md) | **Gaps in the research (22 Dec):** wick catcher on collapsed coins, BB-B overlap with SFP+VOL, missing live evidence, Lucid figures |
 | [HANDOFF_2026-12-09.md](HANDOFF_2026-12-09.md) | Where to pick up: state at the end of 9 Dec and what to do next |
 | [FINDINGS_2026-12-09_new_ideas.md](FINDINGS_2026-12-09_new_ideas.md) | Latest: five untested ideas run as full grid searches; all rejected |

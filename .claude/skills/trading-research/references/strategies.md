@@ -161,8 +161,9 @@ case the user has changed something since this was written.
     Sell at market 15 minutes after a fill. No stop, one position at a time.
   - Net +16 bp a trade on untouched 2020–22, +61 in 2023–24, +23 in 2025–26 and +33 on Phemex.
   - **The later multi-coin deep rule (4% drop) loses badly on a collapsing coin (22 Dec 2026):** −$4,821 on LUNA in May 2022 at $1,000 a
-    trade, about the chosen mix's whole 2023–26 profit. 28 of 29 random other coins were positive, but at a weaker +113 bp. It
-    needs a tested dead-coin rule before real money (`FINDINGS_2026-12-22_gap_review.md`).
+    trade, about the chosen mix's whole 2023–26 profit. 28 of 29 random other coins were positive, but at a weaker +113 bp. Rule
+    tested the same day: no buys on a coin for 7 days after a trade closes at −10% or worse. It halved losses on 84 other collapsing coins (−$20.2k →
+    −$9.4k, a narrow pass) and kept 99% of normal profit. Use it before real money; the frozen paper tests stay unchanged (`FINDINGS_2026-12-22_gaps_closed.md`).
   - Lumpy: fills fell from 162 (2020) to 3 (2026 to Oct), and the worst trades lost 12–17%.
   - Size it at $1–2k a trade. Stop after about 30 fills averaging under +10 bp.
 - **QQQ opening-30-min fake-breakout fade:** +0.046% a trade net on only 53 trades (60 days
@@ -183,7 +184,8 @@ case the user has changed something since this was written.
   - Forward test (pass mark written 9 Dec): 2 months or 12 trades at 0.25% / 0.125% risk; pass = every signal
     becomes an order, entries within 0.1% of the signal close, stops placed within a minute and moved only at 4h
     closes. An execution test, not a profit test.
-  - Suggested: separate sub-account or hedge mode at 0.5% risk; review after 6 months or 20+ trades.
+  - Suggested (22 Dec 2026): about 0.25% risk on each of SFP, VOL and BB-B, separate sub-account or hedge mode; since Dec 2022 BB-B adds almost
+    nothing per unit of drawdown. Review after 6 months or 20+ trades.
 - **SFP 5 bp pull-back filter: rejected on 9 Dec.** On the live SFP rules with 1-minute data it loses 0.3–2.5R a
   year in all three periods, because the trades it skips were winners (`FINDINGS_2026-12-09_gaps.md`, section 7).
   The +0.2% a trade came from the old rebuild only.

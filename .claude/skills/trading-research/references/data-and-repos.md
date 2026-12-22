@@ -61,7 +61,8 @@ Research gaps (`FINDINGS_2026-12-09_gaps.md`):
   BB-B + VOL Pine script written with a Python twin; minimum order size for half-size shorts; Lucid
   automation branch merged into the work branch; README and skill brought up to date.
 - Still open: compile and run `btc_bbb_vol.pine` in TradingView (prompt in `research_2026-12-09_gaps/`);
-  the BB-B forward test (pass mark written); check which trailing rule the live Phemex bot uses (live
+  the BB-B forward test (pass mark written); confirm the live Phemex bot's trailing rule: its two known trades
+  fit the correct one (22 Dec, `FINDINGS_2026-12-22_gaps_closed.md`), check the December trades too (live
   rule: ratchet to close − k × ATR at each 4h close). All 9 Dec work is on main.
 - Closed 9 Dec: the 80% rule check's "Not done" list (`market_profile/mp80_tv_match.py`, `tv_trade_check.py`).
 - Closed 9 Dec: five new ideas as grid searches (crypto momentum, month-end rebalancing incl. the IBS overlap

@@ -166,6 +166,8 @@ coins (buy 4% below, sell at the price before the drop, else market after 120 mi
 $1,000 a trade, no stop. Backtest on Phemex prices 2023–Nov 2026: +$5,340 on $4,000, worst drop with open trades −31%.
 Running as a paper bot on the Pi (`~/wick_paper_bot`, service `wick-paper`) with TradingView watch-only alerts. Needs
 resting orders: by hand, one minute late, the edge is mostly gone. Replaces the 1.5% BTC version below for new work.
+**Before real money (22 Dec):** stop buying a coin for 7 days after a trade on it closes 10% or more down, and never add newly listed coins.
+The rule halved losses on 84 collapsing coins but did not remove them ([FINDINGS_2026-12-22_gaps_closed.md](FINDINGS_2026-12-22_gaps_closed.md), section 1). The paper tests stay unchanged.
 
 **BTC wick catcher** (`execution/wick_catcher.py`): every minute, a post-only buy 1.5% below the previous
 1-minute close; sell at market 15 minutes after a fill; no stop. Positive in 2020–22, 2023–24, 2025–26 and on
@@ -180,7 +182,9 @@ forward test (e.g. $1–2k per trade); stop after ~30 fills averaging under +10 
 **Not independent of SFP+VOL (corrected 22 Dec 2026):** the +0.07 correlation quoted before compares P&L by exact exit day,
 which hides the overlap. Against the TradingView trades it is 0.08 by day but **0.55 by week and 0.62 by month**; against the
 VOL leg alone 0.75 by month (SFP leg 0.14). Treat BB-B as more of the same BTC trend bet: give SFP, VOL and BB-B one shared
-risk limit ([FINDINGS_2026-12-22_gap_review.md](FINDINGS_2026-12-22_gap_review.md)). Suggested start: separate sub-account or hedge mode at 0.5% risk; review after 6 months or 20+ trades.
+risk limit ([FINDINGS_2026-12-22_gap_review.md](FINDINGS_2026-12-22_gap_review.md)). Since Dec 2022 it adds almost nothing
+per unit of drawdown. If you add it, use about 0.25% risk on each of SFP, VOL and BB-B ([FINDINGS_2026-12-22_gaps_closed.md](FINDINGS_2026-12-22_gaps_closed.md), section 3), in a separate
+sub-account or hedge mode; review after 6 months or 20+ trades.
 **Pine script (9 Dec 2026): `btc_bbb_vol.pine`** (BB-B + VOL on one account, 0.75% longs / 0.375% shorts). Its Python
 twin gives $1,000 → $3,233 on Phemex Dec 2022 – Nov 2026 and $3,886 on Binance Sep 2020 – Oct 2026. Not yet run in
 TradingView. Half-size shorts need $2,000+ (below that some VOL shorts fall under 0.001 BTC). Forward-test rules and
