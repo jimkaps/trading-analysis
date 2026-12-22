@@ -76,6 +76,7 @@ robust edges (IBS and BTC trend) in steps, and the T3 trend sleeve. No short-ter
 | Document | What it is |
 |---|---|
 | [STRATEGIES.md](STRATEGIES.md) | The live strategies: exact rules, sizes, alerts; candidates; retired list |
+| [FINDINGS_2026-12-22_gap_review.md](FINDINGS_2026-12-22_gap_review.md) | **Gaps in the research (22 Dec):** wick catcher on collapsed coins, BB-B overlap with SFP+VOL, missing live evidence, Lucid figures |
 | [HANDOFF_2026-12-09.md](HANDOFF_2026-12-09.md) | Where to pick up: state at the end of 9 Dec and what to do next |
 | [FINDINGS_2026-12-09_new_ideas.md](FINDINGS_2026-12-09_new_ideas.md) | Latest: five untested ideas run as full grid searches; all rejected |
 | [FINDINGS_2026-12-09_gaps.md](FINDINGS_2026-12-09_gaps.md) | Every earlier open item checked (SFP leg, BB-B Pine, minimum order sizes, forward-test pass mark); reference bot switched to the live rules; SFP pull-back filter rejected |

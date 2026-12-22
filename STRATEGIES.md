@@ -1,4 +1,4 @@
-# Strategies in use (as of 24 Nov 2026, execution notes 1 Dec 2026, SFP check and BB-B script 9 Dec 2026)
+# Strategies in use (as of 24 Nov 2026, execution notes 1 Dec 2026, SFP check and BB-B script 9 Dec 2026, corrections 22 Dec 2026)
 
 > **Correction (4 Dec 2026): do not drop the SFP leg on these results.** The weak SFP figures come from a Python rebuild, not the live rules. See [the correction](CORRECTION_2026-12-04_sfp.md).
 
@@ -84,11 +84,17 @@ Preset E with the account management optimized for Lucid Flex 50K (`prop_optimiz
 |---|---|---|
 | 2020–26, typical start | $3,949 | **$7,270** |
 | 2020–26, worst start | $3,455 | **$6,075** |
-| 2014–19 (E had no edge) | −$249 | **+$2,728** |
+| 2014–19 (E had no edge), **prices scaled ×4.5 to today's dollar risk** | −$249 | **+$2,728** |
 | Evaluations bought 2020–26 | 68 | 96 |
 
 Part of the gain is Lucid's pricing rather than E: with random trade direction the same plan still nets about
 +$2.2k/yr in the model ($88 resets, 90% payouts). That holds only while Lucid keeps these rules.
+
+**Read this table with care (corrected 22 Dec 2026, [FINDINGS_2026-12-22_gap_review.md](FINDINGS_2026-12-22_gap_review.md)).** $7,270 is one
+estimate, not the expected income. Other runs of the same prop mode gave $4,292/yr (2018–22) and $7,959/yr (2023–26), and
+one continuous account made about $5,800/yr over 2020–26. **Plan on roughly $4–8k in years when E works.** The 2014–19
+figure is not what the account would have earned then: at actual prices, 2013–19 lost $338 in total. Lucid's payout and
+breach rules are still unconfirmed.
 
 **Automated option (1 Dec 2026, not live yet):** the same script can send the orders itself through
 TradersPost (market entry with the stop-loss and target attached at the broker, flatten at 15:55 New York),
@@ -170,8 +176,11 @@ forward test (e.g. $1–2k per trade); stop after ~30 fills averaging under +10 
 **BTC BB-B 4h breakout** (`research_2026-12_orderflow_bb4h/`, [FINDINGS_2026-12-04_bb4h.md](FINDINGS_2026-12-04_bb4h.md)):
 4h Bollinger(30, 2.5); first close outside the band, only with the 4h EMA200 trend; post-only limit 0.1% better for
 15 min, then market; stop 1.5 × ATR14(4h) trailed to the middle band; 100-bar time exit; ~35 trades/yr. Backtest
-(Binance perp, Dec 2022 – Oct 2026, $100 risk/trade): $3,010/yr, worst drawdown −$1,113, correlation +0.07 with
-SFP+VOL. Suggested start: separate sub-account or hedge mode at 0.5% risk; review after 6 months or 20+ trades.
+(Binance perp, Dec 2022 – Oct 2026, $100 risk/trade): $3,010/yr, worst drawdown −$1,113.
+**Not independent of SFP+VOL (corrected 22 Dec 2026):** the +0.07 correlation quoted before compares P&L by exact exit day,
+which hides the overlap. Against the TradingView trades it is 0.08 by day but **0.55 by week and 0.62 by month**; against the
+VOL leg alone 0.75 by month (SFP leg 0.14). Treat BB-B as more of the same BTC trend bet: give SFP, VOL and BB-B one shared
+risk limit ([FINDINGS_2026-12-22_gap_review.md](FINDINGS_2026-12-22_gap_review.md)). Suggested start: separate sub-account or hedge mode at 0.5% risk; review after 6 months or 20+ trades.
 **Pine script (9 Dec 2026): `btc_bbb_vol.pine`** (BB-B + VOL on one account, 0.75% longs / 0.375% shorts). Its Python
 twin gives $1,000 → $3,233 on Phemex Dec 2022 – Nov 2026 and $3,886 on Binance Sep 2020 – Oct 2026. Not yet run in
 TradingView. Half-size shorts need $2,000+ (below that some VOL shorts fall under 0.001 BTC). Forward-test rules and
