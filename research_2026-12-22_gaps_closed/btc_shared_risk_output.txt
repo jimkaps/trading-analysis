@@ -1,0 +1,12 @@
+      size   mean
+leg              
+BB-B   218  0.783
+SFP    262  0.330
+VOL    193  0.372 
+
+                                                2020-09 to 2022-12                2022-12 to 2026-11
+                                  %/yr  worst DD  ret/DD  worst mo  %/yr  worst DD  ret/DD  worst mo
+SFP+VOL 0.5% each (today)                  4.7     -6.2   0.76    -2.4          15.1     -6.2   2.42    -3.0   455 trades
+all three 0.5% each                       12.3     -8.7   1.41    -3.9          30.5    -12.6   2.43    -4.5   673 trades
+all three 0.33% each                       8.2     -5.8   1.41    -2.6          20.4     -8.4   2.43    -3.0   673 trades
+all three 0.5%, max 1.0% open             10.7     -7.3   1.47    -3.9          24.4     -9.8   2.50    -4.2   624 trades

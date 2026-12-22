@@ -34,3 +34,7 @@ Ten funds (QQQ SPY IWM EFA EEM TLT IEF GLD DBC VNQ), all 120 sets of three, same
 ## D. IBS with Friday trades
 QQQ daily bars from 1999 (signal and fill at the close, so optimistic for both versions). Compare allowed vs not allowed by period. The idea
 came from 2023-26, so earlier years are the check.
+
+## Choice after the design set, before the test set
+`P10-7`. It ties exactly with `P10-30` on crash-month loss (-$279 against -$6,159 without a filter); this file had no tie rule, so the one that
+keeps more of the random coins' profit was taken (97% against 91%). Output: `dead_coin_design_output.txt`.

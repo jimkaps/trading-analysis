@@ -1,0 +1,30 @@
+data to 2026-12-21 20:00:00
+
+=== trail from close ===
+The two known trades, entries forced to the bot's own entry bars:
+  VOL signal on that bar in the rebuild: -1
+  SFP signal on that bar in the rebuild: -1
+leg  side             entry_t   entry              exit_t    exit  why    R
+VOL    -1 2026-11-10 16:00:00 73211.0 2026-11-20 16:00:00 59444.0 time 5.91
+SFP    -1 2026-11-27 08:00:00 61617.0 2026-11-29 16:00:00 60795.0 stop 0.38
+All rebuilt trades entered since 21 Nov (compare with the Phemex history; a trade ending on the last bar is still open):
+leg  side             entry_t   entry              exit_t    exit  why    R
+SFP    -1 2026-11-27 08:00:00 61617.0 2026-11-29 16:00:00 60795.0 stop 0.38
+VOL    -1 2026-12-03 08:00:00 56161.0 2026-12-07 04:00:00 48388.0 stop 2.67
+SFP    -1 2026-12-09 12:00:00 48553.0 2026-12-15 12:00:00 45995.0 stop 0.86
+SFP    -1 2026-12-19 08:00:00 47237.0 2026-12-21 20:00:00 45027.0 time 1.04
+
+=== trail from high ===
+The two known trades, entries forced to the bot's own entry bars:
+  VOL signal on that bar in the rebuild: -1
+  SFP signal on that bar in the rebuild: -1
+leg  side             entry_t   entry              exit_t    exit  why    R
+VOL    -1 2026-11-10 16:00:00 73211.0 2026-11-13 12:00:00 69786.0 stop 1.47
+SFP    -1 2026-11-27 08:00:00 61617.0 2026-11-29 16:00:00 60386.0 stop 0.57
+All rebuilt trades entered since 21 Nov (compare with the Phemex history; a trade ending on the last bar is still open):
+leg  side             entry_t   entry              exit_t    exit        why     R
+SFP    -1 2026-11-27 08:00:00 61617.0 2026-11-29 16:00:00 60386.0       stop  0.57
+VOL    -1 2026-12-03 08:00:00 56161.0 2026-12-03 16:00:00 54656.0 stop (gap)  0.52
+VOL    -1 2026-12-03 20:00:00 51375.0 2026-12-06 08:00:00 45102.0       stop  1.45
+SFP    -1 2026-12-09 12:00:00 48553.0 2026-12-13 04:00:00 48634.0       stop -0.03
+SFP    -1 2026-12-19 08:00:00 47237.0 2026-12-21 20:00:00 45027.0       time  1.04
