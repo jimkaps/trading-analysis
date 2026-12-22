@@ -4,6 +4,8 @@
 collapses, how much the BTC strategies overlap, and live proof. Based on the main documents and most (not all) findings files,
 plus the checks below. Scripts and outputs: [`research_2026-12-22_gap_review/`](research_2026-12-22_gap_review/).
 
+**Update, later on 22 Dec:** most of these gaps have since been tested or closed: [FINDINGS_2026-12-22_gaps_closed.md](FINDINGS_2026-12-22_gaps_closed.md).
+
 ## 1. The wick catcher was never tested on a coin that died
 
 The study's list is "large coins of 2022", which leaves out LUNA and FTT. The deep rule (buy 4% below the last 1-minute close,

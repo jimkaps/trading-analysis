@@ -54,9 +54,13 @@ on crypto prop firms: rejected (drawdowns too deep for 3–6% limits). Only ORB 
 all passing strategies: `research_2026-12-10_scalping/pnl_curves.png`. ORB E stop rule (`FINDINGS_2026-12-10_orb_stop_rule.md`): stop when E's 1-MNQ paper ledger is below its peak by more than one normal yearly swing (≈ $9,300/MNQ), restart after half the drop is won back; ignore evaluation streaks. IBS and BTC (`FINDINGS_2026-12-10_stop_rules_ibs_btc.md`): stop only if 12 months are negative AND drawdown > one yearly swing (IBS ≈ £197 per £2,000, BTC ≈ 27 R); IBS is on watch as of 30 Nov 2026.
 
 **22 Dec** (`FINDINGS_2026-12-22_gap_review.md`): gap review. BB-B is mostly the same bet as VOL (0.75 monthly), not
-independent; the deep wick catcher lost $4,821 on LUNA and needs a dead-coin rule; Lucid prop mode is roughly $4–8k/yr when
+independent; the deep wick catcher lost $4,821 on LUNA; Lucid prop mode is roughly $4–8k/yr when
 E works, not a flat $7,270; almost no live fills are logged. Both ORB scripts now exit at 12:55 New York on early-close
 days, but only once the user has pasted them into TradingView and recreated the alerts.
+
+**Gaps closed, 22 Dec** (`FINDINGS_2026-12-22_gaps_closed.md`): dead-coin rule for the wick catcher passed narrowly (7-day pause after a −10%
+trade); the live BTC bot's two known trades fit the correct trailing rule; IBS Friday trades rejected (better only in 2023–26); T3's QQQ/TLT/GLD ranks
+3rd and 12th of 120 fund sets; no shared-risk version for SFP+VOL+BB-B passed, so use about 0.25% each if BB-B is added.
 
 **Exits tested on 9 Dec** (`FINDINGS_2026-12-09_exits.md`): swing stops, Parabolic SAR, volatility-regime exits,
 partials, break-even, and stops/targets at prior-day/week levels, Fibonacci, swing points and equal-high/low pools

@@ -1,0 +1,17 @@
+935 coins scanned; 87 collapses; by year {2021: 1, 2022: 6, 2024: 1, 2025: 35, 2026: 44}
+102 other normal coins
+
+== collapse 84 coins with trades
+filter  trades  avg_bp  win  worst_closed  worst_open    total  vs_none  coins_losing  worst_coin  cap2_n  cap2_total  cap2_dd
+  none    4832   -41.8 73.5         -91.3       -92.5 -20175.8    100.0            58     -2103.8  4578.5    -19897.7 -23097.2
+ P10-7    1482   -63.6 72.3         -91.3       -92.5  -9424.1     46.7            54      -781.1  1441.1     -8946.8 -12584.7
+
+== normal 99 coins with trades
+filter  trades  avg_bp  win  worst_closed  worst_open   total  vs_none  coins_losing  worst_coin  cap2_n  cap2_total  cap2_dd
+  none    5834    99.5 73.7         -67.4       -94.4 58067.2    100.0             7      -707.3  2362.2      5430.6  -2236.7
+ P10-7    5278   108.6 74.1         -62.6       -94.4 57332.4     98.7             5      -455.7  1884.2      4669.9  -1551.1
+
+== study16 16 coins with trades
+filter  trades  avg_bp  win  worst_closed  worst_open   total  vs_none  coins_losing  worst_coin  cap2_n  cap2_total  cap2_dd
+  none     579   183.6 80.7         -19.5       -72.9 10630.7    100.0             0       131.9   232.6      3670.8   -236.4
+ P10-7     574   182.5 80.5         -19.5       -72.9 10475.7     98.5             0        90.4   230.6      3599.6   -237.0
