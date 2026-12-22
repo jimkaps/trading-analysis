@@ -187,7 +187,7 @@ for BTC alone. Rejected.
 
 | Plan (preset E, net after all fees, 2020–26) | Per year |
 |---|---|
-| Lucid Flex 50K, prop mode (2/2 MNQ, $1,200 eval cap) | $7,270 typical start |
+| Lucid Flex 50K, prop mode (2/2 MNQ, $1,200 eval cap) | $7,270 typical start; other runs $4,292–7,959 (22 Dec) |
 | Lucid Flex 150K 5/2 | $6,533 |
 | Lucid Flex 50K 3/3 | $5,958 |
 | Lucid Pro 150K 5/2 | $5,444 |

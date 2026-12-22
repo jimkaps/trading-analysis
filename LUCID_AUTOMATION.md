@@ -68,7 +68,7 @@ Then **delete the old "ORB E prop" alert**, so only one alert runs.
   Every message starting with INFO or AUTOMATION PAUSED is for you, not for TradersPost.
 - When the breakout fills: a buy or sell of 2 MNQ in the paper account, **with a stop-loss and (in the
   evaluation) a take-profit attached**. If either is missing, fix the settings in step 3 before going on.
-- 15:55 New York: an exit, and no orders left open.
+- 15:55 New York (12:55 on early-close days): an exit, and no orders left open.
 - Note the fill price against the signal price (TradersPost logs both).
 
 **7. Go live.** In TradersPost, connect **Tradovate** with the login from your Lucid dashboard, subscribe the
@@ -101,7 +101,7 @@ pauses until you do.
 | Problem | What happens | What protects you |
 |---|---|---|
 | TradingView or TradersPost is down at the breakout | No entry that day | A missed trade, nothing else |
-| Down at 15:55 | The position stays open | Lucid flattens at 16:45 New York; check the app |
+| Down at 15:55 (12:55 on early-close days) | The position stays open | Lucid flattens at 16:45 New York; check the app. Don't rely on that on early-close days: close by hand before 13:00 |
 | Stop or target not attached | A position with no stop | The paper test (step 6) and the first live check (step 7) |
 | Entry slippage | Market orders fill a few seconds after the breakout | The backtest made $33 a trade per MNQ in 2020–26 and broke even at about 17 points of slippage per round trip. Every extra point costs about $2 a trade per MNQ (6%). |
 | Duplicate entry | Two orders for one breakout | TradingView sends one alert per fill; "adding to a position" is off in TradersPost |

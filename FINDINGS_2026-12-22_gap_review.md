@@ -63,9 +63,14 @@ Phemex bot uses; the wrong one takes SFP from about +0.38R to 0R a trade. Needed
 These models differ (start dates, how intraday losses are checked), so read them as a range. The 11 Dec one-account study
 ($4,900 → $6,000) is a different plan: no evaluation cap and $115 an evaluation. Payout and breach rules remain unconfirmed.
 
-## 5. Early-close days are still not fixed in the script
+## 5. Early-close days: fixed in the scripts later on 22 Dec, not yet in TradingView
 
-`nq_orb_prop.pine` only exits on a bar that reaches 15:55 New York. On early-close days no such bar exists, so the trade stays
+**Update:** `nq_orb_prop.pine` and `nq_orb_strategy.pine` now close at 12:55 New York on early-close days, and at the first bar
+after the reopening if trading stops unexpectedly. Dates match the checked list in `mp80_rule_strategy.pine` and the exchange
+calendar for 2023–27; the exit logic passes `test_early_close.py`, which the old logic fails. Not compiled in TradingView yet, and it
+takes effect only once the script is pasted in and the alert recreated. What was wrong:
+
+`nq_orb_prop.pine` only exited on a bar that reached 15:55 New York. On early-close days no such bar exists, so the trade stayed
 open. Known since November; next on **24 Dec 2026** (13:15 New York). Skip the day, or close by hand and cancel all orders.
 
 ## 6. Smaller gaps
@@ -79,7 +84,7 @@ open. Known since November; next on **24 Dec 2026** (13:15 New York). Skip the d
 
 ## Next, in order
 
-1. Handle 24 December; then fix the early-close exit.
+1. Before 24 December: paste the fixed ORB scripts into TradingView and recreate the alerts, or skip that day.
 2. Match real Phemex fills to the live rules.
 3. Write a dead-coin rule for the wick catcher, then test it on LUNA, FTT and the wider coin set.
 4. Set one risk limit for SFP, VOL and BB-B before starting BB-B.

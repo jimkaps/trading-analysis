@@ -123,7 +123,7 @@ robust edges (IBS and BTC trend) in steps, and the T3 trend sleeve. No short-ter
 | Script | Status |
 |---|---|
 | `nq_orb_strategy.pine` | **Live** (strategy 1): ORB presets A–E (E default), NY, Custom; alerts and lines |
-| `nq_orb_prop.pine` | **Live** (strategy 4): E in Lucid prop mode; optional TradersPost automation, tested by `test_nq_orb_prop_json.py` |
+| `nq_orb_prop.pine` | **Live** (strategy 4): E in Lucid prop mode; optional TradersPost automation, tested by `test_nq_orb_prop_json.py`; early-close exit tested by `test_early_close.py` |
 | `btc_bbb_vol.pine` | **Candidate**: BB-B + VOL, half-size shorts; not yet run in TradingView |
 | `btc_bb_breakout.pine` | Reference: BTC 60-min Bollinger breakout |
 | `nq_vol_breakout.pine` | **Paper-track**: NQ intraday volatility breakout (band 0.3, stop 0.15 ADR, last entry 10:30); no alerts |

@@ -71,7 +71,9 @@ Use `scripts/lucidflex_sim.py`:
   $3,000 target, so one big trend day can't push the pass out to $6,000+.
 - **Funded:** 2 MNQ, no cap, because E's profit comes from its big days.
 - **Results, net per year after fees** (starts every 2 months): 2020–26 $7,270 typical,
-  $6,075 worst; 2014–19 +$2,728. It needed 96 evaluations over 2020–26.
+  $6,075 worst; 2014–19 +$2,728 (prices scaled ×4.5). It needed 96 evaluations over 2020–26.
+  Quote a range instead (22 Dec 2026): other runs gave $4,292 (2018–22), $7,959 (2023–26) and about $5,800 for one
+  continuous account in 2020–26; at actual prices 2013–19 lost $338 in total. Roughly $4–8k in years when E works.
 - **With random direction** the plan still nets about +$2.2k/yr in the model. That is
   Lucid's cheap resets and 90% payouts at work, and it lasts only while Lucid keeps these terms.
 - **When to stop (10 Dec 2026):** Stop when ORB E's 1-MNQ paper ledger is further below its peak than one normal yearly swing (stdev of daily P&L over 250 days × √250; ≈ $9,300 per MNQ in Dec 2026); restart when the ledger wins back half the drop. Checked monthly; covers own account and Lucid (stop buying evaluations too). The old "5–6 evaluations without a payout" rule is dropped: a 16-evaluation streak is normal with a real edge (`FINDINGS_2026-12-10_orb_stop_rule.md`). The rule costs ~$4k per 10 years in prop mode if the edge is real
