@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ORB bot</title><style>
+:root{--bg:#f4f5f2;--card:#fff;--ink:#1a211d;--mute:#5e6a63;--line:#dce0da;--go:#13684a;--warn:#8a5200;--warnbg:#fdf1dc;--bad:#a8261c;--badbg:#fbe6e3;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#131715;--card:#1c211e;--ink:#e9eeea;--mute:#9caaa2;--line:#303833;--go:#63c79d;--warn:#edb65c;--warnbg:#33270f;--bad:#ff9084;--badbg:#3a1b18;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:24px 16px 56px}
+header{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:baseline}h1{font-size:20px;margin:0}h2{font-size:16px;margin:0 0 12px}.mute{color:var(--mute)}time,.num{font-variant-numeric:tabular-nums}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-top:16px}#state{font-size:28px;line-height:1.2;font-weight:650;margin:0 0 6px}
+.live #state{color:var(--go)}.stop #state{color:var(--warn)}.bad #state{color:var(--bad)}p{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}button,select,input{font:inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--mute);background:transparent;color:inherit}
+button{cursor:pointer;font-weight:600}button.danger{border-color:var(--bad);color:var(--bad)}button.go{background:var(--go);border-color:var(--go);color:var(--card)}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+dl{display:grid;grid-template-columns:minmax(90px,auto) 1fr;gap:8px 20px;margin:0}dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}
+#note{margin-top:16px;padding:12px 16px;border-radius:8px;background:var(--warnbg);color:var(--warn)}#note.bad{background:var(--badbg);color:var(--bad)}[hidden]{display:none!important}
+ol{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto}li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}li:first-child{border:0}li.alarm,li.refused{color:var(--bad)}li.sent{color:var(--go)}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);max-width:440px;padding:24px}dialog::backdrop{background:#0008}dialog input{width:100%;margin-top:12px}
+</style></head><body><main id="m"><header><h1>ORB bot</h1><span class="mute"><time id="clock"></time></span></header>
+<div id="note" role="alert" hidden></div>
+<section aria-live="polite"><p id="state">Connecting…</p><p id="sub" class="mute"></p><div class="row"><button id="pause">Pause entries</button><button id="close" class="danger">Close trade now</button><button id="closed" hidden>I closed it myself</button></div></section>
+<section><h2>Today</h2><dl><dt>Range</dt><dd id="range"></dd><dt>Entry</dt><dd id="entry"></dd><dt>Exit</dt><dd id="exit"></dd></dl></section>
+<section><h2>Settings</h2><div class="row" style="margin-top:0"><label for="phase">Account phase</label><select id="phase"><option>Evaluation</option><option>Funded</option></select><button id="mode"></button></div><p id="hint" class="mute" style="margin-top:12px"></p></section>
+<section><h2>Log <span class="mute" style="font-weight:400">(London time)</span></h2><ol id="log"></ol></section></main>
+<dialog id="dlg"><h2 id="dt"></h2><p id="dp"></p><input id="di" autocomplete="off" aria-label="Type LIVE to confirm"><div class="row"><button id="dy"></button><button id="dn">Cancel</button></div></dialog>
+<script>
+const $=i=>document.getElementById(i),tok="__TOKEN__";let v,fail=0;
+const hm=t=>new Date(t).toLocaleString("en-GB",{timeZone:"Europe/London",hour:"2-digit",minute:"2-digit"}),dm=t=>new Date(t).toLocaleDateString("en-GB",{timeZone:"Europe/London",day:"numeric",month:"short"});
+function note(t,bad){$("note").hidden=!t;$("note").textContent=t||"";$("note").className=bad?"bad":""}
+function draw(){const d=v.day,e=d.entry,x=d.exit,live=v.mode=="live",trouble=v.owes_exit&&x;
+ $("m").className=trouble?"bad":v.paused?"stop":live?"live":"";
+ $("state").textContent=trouble?"Exit not confirmed":v.paused?"Paused":live?"Sending orders":"Practice mode";
+ $("sub").textContent=trouble?"Close the trade by hand in Tradovate. The bot keeps trying.":v.paused?"No new entries. Exits still go out.":live?"Entries and exits go to TradersPost.":"Alerts are checked and logged. New entries are not sent.";
+ $("closed").hidden=!trouble;$("clock").textContent=`${v.date}, ${v.london} London, ${v.ny} New York`;
+ note(trouble?"":v.early?`Early close today: the bot exits at ${v.exit_london} London (${v.exit_ny} New York).`:"");
+ $("range").textContent=d.range?(d.range.match(/range set ([\d.]+ - [\d.]+)/)||[0,d.range])[1]:"Not set yet. It arrives at 08:30 London.";
+ const R={ok:"done",rejected:"REFUSED by TradersPost",unknown:"NOT CONFIRMED, check Tradovate",sending:"sending",practice:"practice, not sent"};
+ $("entry").textContent=e?`${e.side} ${e.qty} ${e.ticker} near ${e.price}, stop ${e.stop}${e.target?`, target ${e.target}`:""}. Risk about $${e.risk.toLocaleString()}. ${hm(e.t)}, ${e.result=="ok"?"accepted by TradersPost":R[e.result]}.`:"None yet";
+ $("exit").textContent=x?`${hm(x.t)}, ${R[x.result]} (${x.why})`:`Planned for ${v.exit_london} London`;
+ $("pause").textContent=v.paused?"Resume entries":"Pause entries";$("close").disabled=!live&&!v.owes_exit;
+ if(document.activeElement!=$("phase"))$("phase").value=v.phase;$("mode").textContent=live?"Go back to practice":"Turn on sending";$("mode").disabled=!live&&!v.ready;
+ $("hint").textContent=!v.ready?"To turn on sending, add your TradersPost webhook address to config.json and restart the bot.":`The phase must match the one in TradingView, or entries are refused. Limit: ${v.max_contracts} contracts, one entry a day.`;
+ $("log").replaceChildren(...v.events.map(o=>{const l=document.createElement("li"),t=document.createElement("time"),s=document.createElement("span");l.className=o.kind;t.className="mute";t.textContent=dm(o.t)+" "+hm(o.t);s.textContent=o.text;l.append(t,s);return l}));
+ if(!v.events.length)$("log").textContent="Nothing yet."}
+async function load(){try{const r=await fetch("/state");if(!r.ok)throw 0;v=await r.json();fail=0;draw()}catch(_){if(++fail>1){$("m").className="bad";$("state").textContent="No contact with the bot";$("sub").textContent="This page is out of date. Check the bot is running, and check Tradovate."}}}
+async function act(d,value){try{const r=await fetch("/do",{method:"POST",headers:{"X-Token":tok},body:JSON.stringify({do:d,value})});if(!r.ok)throw 0;const a=(await r.json()).result;await load();
+ if(d=="close"&&a!="ok")note("The close order was not confirmed. Close the trade by hand in Tradovate.",1);else if(d!="close"&&a!="ok")note(a,1)}catch(_){note("That did not reach the bot. Reload the page and try again. If a trade is open, use Tradovate.",1)}}
+function ask(t,p,y,word,fn){$("dt").textContent=t;$("dp").textContent=p;$("dy").textContent=y;$("dy").className=word?"go":"danger";$("di").hidden=!word;$("di").value="";$("dy").disabled=!!word;$("di").oninput=()=>$("dy").disabled=$("di").value!=word;$("dy").onclick=()=>{$("dlg").close();fn()};$("dlg").showModal()}
+$("dn").onclick=()=>$("dlg").close();$("pause").onclick=()=>act("pause",!v.paused);$("phase").onchange=e=>act("phase",e.target.value);
+$("close").onclick=()=>ask("Close the trade now?","This cancels working orders and closes the MNQ position at market, on every account connected to your TradersPost strategy.","Close trade",null,()=>act("close"));
+$("closed").onclick=()=>ask("Is the trade closed?","Confirm only if Tradovate shows no MNQ position and no working orders. The bot will stop trying to close it.","Yes, it is closed",null,()=>act("closed"));
+$("mode").onclick=()=>v.mode=="live"?act("mode","practice"):ask("Turn on sending?","From now on, breakouts place orders on whichever account is connected in TradersPost: paper or funded. Type LIVE to confirm.","Turn on","LIVE",()=>act("mode","LIVE"));
+load();setInterval(load,3000)</script></body></html>

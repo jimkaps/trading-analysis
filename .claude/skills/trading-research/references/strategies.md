@@ -130,6 +130,8 @@ case the user has changed something since this was written.
   recreate the alert), when it can't identify the contract, or when chart data is delayed.
   Before going live: about 2 weeks on TradersPost's paper broker. Drop it if fills average more
   than about 2 points worse than the signal price over 20 entries.
+- **Web bot (built 22 Dec 2026, not live, never tried with the real services):** `orb_bot/`, TradingView → bot → TradersPost. Checks every
+  entry, Pause / Close buttons, own backup exit, practice mode by default.
 - **Switching phases:** after passing, set the input to Funded and **recreate the alert**.
   After a bust, buy a new evaluation (≈ $88 with the coupon), set the input back to
   Evaluation, and recreate the alert.

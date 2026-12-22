@@ -19,6 +19,9 @@ the orders. A relay service (TradersPost) can.
 | Cost | Check current prices for both plans and compare them with the $3–7k a year the backtest gives this strategy |
 | Your work | About 2 minutes a quarter (contract roll), and recreating the alert when the account phase changes |
 
+**Optional (22 Dec 2026): [`orb_bot/`](orb_bot/README.md)**, a web bot that sits between TradingView and TradersPost. It checks each order, has Pause and Close buttons and sends
+its own exit if TradingView's doesn't arrive. Not yet tried with the real services.
+
 ## Is it allowed?
 
 Lucid's rules, as summarised by several prop-firm review sites in 2026, **allow automated trading** on

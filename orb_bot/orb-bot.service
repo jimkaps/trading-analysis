@@ -1,0 +1,11 @@
+# Keeps the bot running on a Raspberry Pi or Linux server. Installed in README step 6.
+[Unit]
+Description=ORB funded-account bot
+After=network-online.target
+[Service]
+WorkingDirectory=%h/orb_bot
+ExecStart=/usr/bin/python3 -u %h/orb_bot/server.py
+Restart=always
+RestartSec=5
+[Install]
+WantedBy=default.target
