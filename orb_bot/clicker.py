@@ -13,12 +13,13 @@ if sys.platform == "win32":                                  # real pixels on sc
     except (AttributeError, OSError): pass
 from PIL import Image, ImageChops, ImageGrab
 import pyperclip
+if sys.platform.startswith("linux"): pyperclip.set_clipboard("xclip")      # Debian's version would otherwise look for Gtk
 from pynput.keyboard import Controller as Keyboard, Key
 from pynput.mouse import Button, Controller as Mouse
 
 # name: (kind, what to point at).  spot = one point; button = one point plus a picture; box = two corners plus a picture
 ITEMS = {
-    "park": ("spot", "an EMPTY part of the Tradovate page where a mouse pointer does nothing"),
+    "park": ("spot", "an EMPTY part of the Tradovate page where the mouse does nothing, not even when it clicks (not on the chart)"),
     "account": ("box", "the account name or number (it must be readable inside the box)"),
     "flat": ("box", "the position size, now showing 0 / flat. Tight around that number: no prices or P&L inside"),
     "contract": ("box", "the contract name in the order ticket, e.g. MNQH2027 or MNQH7 (only the name, no prices)"),
@@ -46,7 +47,7 @@ class Clicker:
     def __init__(self, folder, cfg):
         self.dir, self.cfg, self.file = os.path.join(folder, "screen"), cfg, os.path.join(folder, "screen", "places.json")
         os.makedirs(self.dir, exist_ok=True); self.mouse, self.keys = Mouse(), Keyboard()
-        self.wait_fill = cfg.get("wait_fill_seconds", 10); self.places = {}
+        self.wait_fill = cfg.get("wait_fill_seconds", 10); self.places = {}; self.filled = None
         if os.path.exists(self.file):
             with open(self.file, encoding="utf-8") as f: self.places = json.load(f)
         if sys.platform == "win32": ctypes.windll.kernel32.SetThreadExecutionState(0x80000003)     # keep the PC and screen awake while the bot runs
@@ -89,11 +90,11 @@ class Clicker:
         try:
             why = self.missing(phase)
             if why: return False, why
-            shot = self.grab(); flat = self.same("flat", shot)
+            self.mouse.position; shot = self.grab(); flat = self.same("flat", shot)      # the mouse too: its connection can die on its own
             why = self.problem(["account", "contract", "bracket_" + phase, "buy", "sell", "exit"] if flat else ["account"], shot)
-            return (False, why) if why else (True, "Tradovate is ready, no position" if flat else "Tradovate shows a position")
+            self.lost = 0; return (False, why) if why else (True, "Tradovate is ready, no position" if flat else "Tradovate shows a position")
         except Exception as e:
-            return False, f"can't read the screen ({type(e).__name__}). Is the computer locked?"
+            self.lost = getattr(self, "lost", 0) + 1; return False, f"can't read the screen ({type(e).__name__}). Is the computer locked?"
 
     # ---------------------------------------------------------------- moving
     def move(self, n):
@@ -135,7 +136,7 @@ class Clicker:
 
     def prepare(self, m):
         """Everything up to, but not including, the click on Buy or Sell."""
-        phase = m["extras"]["phase"]; t0 = time.monotonic(); side = "buy" if m["action"] == "buy" else "sell"
+        phase = m["extras"]["phase"]; t0 = time.monotonic(); side = {"buy": "buy", "sell": "sell"}.get(m["action"])
         why = self.missing(phase)
         if why: raise NotClicked(why)
         have = self.places["contract"].get("name")
@@ -143,14 +144,26 @@ class Clicker:
         names = ["account", "contract", "flat", "bracket_" + phase, "buy", "sell", "exit"]
         self.move("park"); time.sleep(0.3); why = self.problem(names)
         if why: raise NotClicked(why)
-        self.type_into("qty", str(m["quantity"])); self.type_into("stop", self.amount(m["signalPrice"], m["stopLoss"]["stopPrice"], m["quantity"]))
-        if phase == "Evaluation": self.type_into("target", self.amount(m["signalPrice"], m["takeProfit"]["limitPrice"], m["quantity"]))
-        self.move("park"); time.sleep(0.4); why = self.problem(names)
-        if why: raise NotClicked(why)
+        want = dict(qty=str(m["quantity"]), stop=self.amount(m["signalPrice"], m["stopLoss"]["stopPrice"], m["quantity"]))
+        if phase == "Evaluation": want["target"] = self.amount(m["signalPrice"], m["takeProfit"]["limitPrice"], m["quantity"])
+        shot = self.grab(); f = self.filled                  # already filled in at 08:30 and untouched since? Then nothing needs typing
+        if not (f and f[0] == want and all(self.changed(shot.crop(self.box(n)), p) <= 3 for n, p in f[1].items())):
+            self.filled = None
+            for n, v in want.items(): self.type_into(n, v)
+            self.move("park"); self.mouse.click(Button.left); time.sleep(0.4)      # on nothing: takes the focus ring off the fields and boxes
+            shot = self.grab(); why = self.problem(names, shot)
+            if why: raise NotClicked(why)
+            self.filled = (want, {n: shot.crop(self.box(n)) for n in want})
+        if side is None: return None
         if time.monotonic() - t0 > 25: raise NotClicked("filling in the ticket took too long")
         self.move(side); return side
 
     # ---------------------------------------------------------------- what the bot calls
+    def arm(self, m):
+        """08:30: fill in the ticket so that the breakout only needs a look and a click."""
+        try: self.prepare({**m, "action": "fill"}); return "ok", "the ticket is filled in and waiting"
+        except Exception as e: return "rejected", str(e) or type(e).__name__
+
     def rehearse(self, m):
         """Practice: the same steps, with the mouse ending on the button, not clicked."""
         try:

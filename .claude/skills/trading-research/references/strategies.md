@@ -131,7 +131,7 @@ case the user has changed something since this was written.
   Before going live: about 2 weeks on TradersPost's paper broker. Drop it if fills average more
   than about 2 points worse than the signal price over 20 entries.
 - **Click bot (built 22 Dec 2026, not live, never run on the real Tradovate or on Windows):** `orb_bot/`. The user doesn't want TradersPost. TradingView
-  alert → bot on their PC → mouse and keyboard in Tradovate. It checks the screen before and after each click, exits by itself if the alert
+  alert → bot on their Raspberry Pi (private screen, `pi_setup.sh`; not yet run on a real Pi) → mouse and keyboard in Tradovate. It checks the screen before and after each click, exits by itself if the alert
   doesn't come, and starts in practice mode. Next: calibration and practice runs; Lucid's written OK.
 - **Switching phases:** after passing, set the input to Funded and **recreate the alert**.
   After a bust, buy a new evaluation (≈ $88 with the coupon), set the input back to

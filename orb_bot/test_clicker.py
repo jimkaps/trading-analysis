@@ -1,5 +1,6 @@
 """Real mouse and keyboard against a stand-in trading page (NOT Tradovate) on a virtual screen. Linux only: needs Xvfb, xclip and Chromium.
-Run: python test_clicker.py"""
+Run: python test_clicker.py
+On the Pi's private screen: start pi_screen.sh with ORB_URL=http://127.0.0.1:8765, then DISPLAY=:5 CLICK_TEST=1 (and 2) TEST_PORT=8765 python3 test_clicker.py"""
 import json, os, subprocess, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 if __name__ == "__main__" and not os.environ.get("CLICK_TEST"):
@@ -13,35 +14,43 @@ PAGE = """<body style="margin:0;font:16px sans-serif;background:#1b2028;color:#e
 <button class=a id=buy style="left:40px;top:300px;background:#177a4c">Buy Market</button><button class=a id=sell style="left:220px;top:300px;background:#a33">Sell Market</button>
 <button class=a id=exit style="left:40px;top:360px;background:#555">Exit and Cancel</button></div>
 <div class=a id=pop hidden style="left:20px;top:280px;width:420px;height:140px;background:#fff;color:#000">Your session is about to expire</div><script>
-const $=i=>document.getElementById(i);let p=0,o={},log=(k)=>fetch('/log',{method:'POST',body:JSON.stringify({k,qty:$('qty').value,stop:$('stop').value,target:$('target').value})});
+const $=i=>document.getElementById(i);let p=0,o={},seen=0,log=(k)=>fetch('/log',{method:'POST',body:JSON.stringify({k,qty:$('qty').value,stop:$('stop').value,target:$('target').value})});
 function set(n){setTimeout(()=>{p=n;$('pos').textContent=n;$('exit').style.background=n?'#c60':'#555'},400)}
 $('buy').onclick=()=>{log('buy');if(!o.nofill)set(+$('qty').value)};$('sell').onclick=()=>{log('sell');if(!o.nofill)set(-$('qty').value)};$('exit').onclick=()=>{log('exit');if(!o.noexit)set(0)};
-setInterval(async()=>{$('pl').textContent=(Math.random()*999).toFixed(2);o=await(await fetch('/o')).json();$('pop').hidden=!o.pop;$('all').style.visibility=o.out?'hidden':'visible';$('all').style.top=(o.shift||0)+'px';
-$('acc').textContent=o.acc||'LFE-50K-00123';$('con').textContent=o.con||'MNQH7';$('cs').checked=!o.nostop;$('stop').readOnly=!!o.ro;if(o.pos!==undefined&&o.pos!=p)set(o.pos)},150)</script>"""
-O, LOG = {}, []
+async function tick(){try{$('pl').textContent=(Math.random()*999).toFixed(2);o=await(await fetch('/o?'+seen)).json();$('pop').hidden=!o.pop;$('all').style.visibility=o.out?'hidden':'visible';$('all').style.top=(o.shift||0)+'px';
+$('acc').textContent=o.acc||'LFE-50K-00123';$('con').textContent=o.con||'MNQH7';$('cs').checked=!o.nostop;if(o.ro&&!$('stop').readOnly)$('stop').value=20;$('stop').readOnly=!!o.ro;if(o.pos!==undefined&&o.pos!=p)set(o.pos);seen=o.v||0}catch(e){}setTimeout(tick,100)}tick()</script>"""
+O, LOG, SEEN = {}, [], [0]
 
 
 class Web(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def out(self, b, t="text/html"): self.send_response(200); self.send_header("Content-Type", t); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
-    def do_GET(self): self.out(json.dumps(O).encode(), "application/json") if self.path == "/o" else self.out(PAGE.encode())
+    def do_GET(self):
+        if not self.path.startswith("/o"): return self.out(PAGE.encode())
+        SEEN[0] = int(self.path.partition("?")[2] or 0); self.out(json.dumps(O).encode(), "application/json")
     def do_POST(self): LOG.append(json.loads(self.rfile.read(int(self.headers["Content-Length"])))); self.out(b"")
 
 
 def main():
     from clicker import Clicker
     from test_orb_bot import msg
-    w = ThreadingHTTPServer(("127.0.0.1", 0), Web); threading.Thread(target=w.serve_forever, daemon=True).start()
-    b = subprocess.Popen([os.environ.get("CHROMIUM", "/opt/pw-browsers/chromium"), "--no-sandbox", "--kiosk", "--no-first-run", "--test-type", "--enable-automation", "--disable-background-networking", "--disable-component-update", "--window-size=1280,800", "--window-position=0,0", "--disable-gpu",
+    w = ThreadingHTTPServer(("127.0.0.1", int(os.environ.get("TEST_PORT", 0))), Web); threading.Thread(target=w.serve_forever, daemon=True).start()
+    b = None if os.environ.get("TEST_PORT") else subprocess.Popen([os.environ.get("CHROMIUM", "/opt/pw-browsers/chromium"), "--no-sandbox", "--kiosk", "--no-first-run", "--test-type", "--enable-automation", "--disable-background-networking", "--disable-component-update", "--window-size=1280,800", "--window-position=0,0", "--disable-gpu",
                           "--user-data-dir=" + tempfile.mkdtemp(), f"http://127.0.0.1:{w.server_port}/"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     n = 0
     def ok(name, cond, *info):
         nonlocal n
         if not cond: c.grab().save(os.path.join(tempfile.gettempdir(), "click_test_failed" + os.environ["CLICK_TEST"] + ".png")); print("FAILED", name, info, LOG[-3:]); raise SystemExit(1)
         n += 1; print("ok", name)
-    def world(pause=0.8, **o): O.clear(); O.update(o); LOG.clear(); time.sleep(pause)
+    def world(**o):                                         # waits until the page says it shows the new situation: a slow page must not be tested in the old one
+        world.v += 1; O.clear(); O.update(o, v=world.v); LOG.clear(); end = time.time() + 15
+        while SEEN[0] != world.v and time.time() < end: time.sleep(0.05)
+        if SEEN[0] != world.v: raise SystemExit("FAILED the test page does not respond")
+        time.sleep(0.6)
+    world.v = int(time.time())
     try:
-        folder = tempfile.mkdtemp(); c = Clicker(folder, dict(wait_fill_seconds=4)); end = time.time() + 30
+        folder = tempfile.mkdtemp(); c = Clicker(folder, dict(wait_fill_seconds=4)); end = time.time() + 45
+        O["pos"] = 0; time.sleep(4 if not b else 0); O.clear()      # a page left over from an earlier run may still show a position
         Y = None                                            # height of the browser's own banner, if any
         while True:
             g = c.grab(); Y = next((y for y in range(200) if g.getpixel((900, y)) == (27, 32, 40)), None)
@@ -57,6 +66,7 @@ def main():
         world(); ok("screen check", c.check("Evaluation") == (True, "Tradovate is ready, no position"), c.check("Evaluation"))
         if os.environ["CLICK_TEST"] == "1":
             r = c.rehearse(msg()); ok("practice fills in but does not click", r[0] == "ok" and LOG == [] and c.rehearse({"action": "exit"})[0] == "ok" and LOG == [], r)
+            m = msg(); m.pop("action"); world(); r = c.arm(m); ok("ticket filled in early", r[0] == "ok" and not LOG, r); t0 = time.time(); r = c.prepare(msg()); quick = time.time() - t0; ok(f"then ready to click in {quick:.1f} s", quick < 2.5)
             r = c.send(msg()); ok("long: right numbers, one click", r[0] == "ok" and LOG == [dict(k="buy", qty="2", stop="1600", target="1208")], r)
             ok("sees the position", c.check("Evaluation") == (True, "Tradovate shows a position")); r = c.send(msg()); ok("no second entry while in a trade", r[0] == "rejected" and len(LOG) == 1, r)
             LOG.clear(); r = c.close(); ok("exit, button changed colour", r[0] == "ok" and [x["k"] for x in LOG] == ["exit"], r)
@@ -73,9 +83,9 @@ def main():
             ok("whole chain: backup exit clicks Exit by itself", [x["k"] for x in LOG] == ["buy", "exit"] and not bot.owes_exit(), bot.events(4)); [x.shutdown() for x in V]
         else:
             for name, o in dict(popup=dict(pop=1), logged_out=dict(out=1), page_moved=dict(shift=30), page_moved_3px=dict(shift=3), wrong_contract=dict(con="MNQM7"), wrong_account=dict(acc="LFE-50K-00124"), stop_box_off=dict(nostop=1), field_locked=dict(ro=1)).items():
-                world(**o); r = c.send(msg()); ok("no click: " + name, r[0] == "rejected" and not LOG, r)
+                world(**o); r = c.send(msg()); ok("no click: " + name, r[0] == "rejected" and not LOG and ("typed" in r[1]) == (name == "field_locked"), r)
                 if name != "field_locked": ok("  and the check says so", not c.check("Evaluation")[0])
-                else: world(); ok("  and the page is not left highlighted", c.check("Evaluation")[0])
+                else: world(); r = c.check("Evaluation"); ok("  and the page is not left highlighted", r[0], r)
             world(); r = c.send(msg(ticker="MNQM2027")); ok("no click: alert for another contract", r[0] == "rejected" and not LOG and "calibrated for" in r[1], r); O["nofill"] = 1; time.sleep(.4); r = c.send(msg()); ok("order without a fill: unknown, one click", r[0] == "unknown" and len(LOG) == 1, r)
             world(); stop = threading.Event()
             def shake():
@@ -85,7 +95,9 @@ def main():
             world(); m = msg(phase="Funded"); r = c.send(m); ok("funded needs its own calibration", r[0] == "rejected" and "bracket_Funded" in r[1], r)
             learn("bracket_Funded", [(36, 178), (66, 244)]); r = c.send(m); ok("funded: target left alone", r[0] == "ok" and LOG[0]["stop"] == "1600", r); ok("closed", c.close()[0] == "ok")
         c.cfg["bracket_unit"] = "dollars"; ok("units", c.amount(26600.0, 26200.0, 2) == "1600" and c.amount(26600.0, 26199.75, 1) == "800.50"); print("half", os.environ["CLICK_TEST"] + ":", n, "checks passed")
-    finally: b.kill(); w.shutdown()
+    finally:
+        if b: b.kill()
+        w.shutdown()
 
 
 if __name__ == "__main__": main()

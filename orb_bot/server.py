@@ -97,7 +97,7 @@ def panel_handler(bot, password, token):
 
 def start(c, data=DATA, clicker=None):
     """Start everything; returns (bot, servers, queue)."""
-    if clicker: bot = Bot(data, c, clicker.send, notifier(c["notify_url"]), rehearse=clicker.rehearse, not_ready=clicker.missing)
+    if clicker: bot = Bot(data, c, clicker.send, notifier(c["notify_url"]), rehearse=clicker.rehearse, not_ready=clicker.missing, arm=clicker.arm)
     else: bot = Bot(data, c, sender(c["traderspost_url"]), notifier(c["notify_url"]), not_ready=lambda p: None if c["traderspost_url"] else "Add your TradersPost webhook address to config.json, then restart.")
     q = queue.Queue(maxsize=200)
     def alerts():
@@ -114,7 +114,10 @@ def start(c, data=DATA, clicker=None):
     def watch():                                             # looks at Tradovate every half minute, never while an order is being placed
         while True:
             with bot.exit_lock: r = clicker.check(bot.s["phase"])
-            bot.saw_screen(*r); time.sleep(30)
+            bot.saw_screen(*r)
+            if getattr(clicker, "lost", 0) >= 2 and os.environ.get("INVOCATION_ID"):     # a service on the Pi: start again, connected to the new screen
+                bot.log("setting", "Lost the private screen: restarting the bot"); time.sleep(1); os._exit(3)
+            time.sleep(30 if r[0] else 10)
     S = [ThreadingHTTPServer(("127.0.0.1", c["hook_port"]), hook_handler(c["hook_secret"], q)),
          ThreadingHTTPServer((c["panel_host"], c["panel_port"]), panel_handler(bot, c["panel_password"], secrets.token_urlsafe(24)))]
     for t in (alerts, clock, *([watch] if clicker else []), *(s.serve_forever for s in S)): threading.Thread(target=t, daemon=True).start()
@@ -132,7 +135,7 @@ if __name__ == "__main__":
     except OSError as e: sys.exit(f"Could not start ({e}). Is the bot already running?")
     bot.log("setting", f"Bot started in {bot.s['mode']} mode")
     print(f"Control panel:  http://{'127.0.0.1' if c['panel_host'] == '127.0.0.1' else socket.gethostname()}:{S[1].server_port}   user: orb   password: in {os.path.join(DATA, 'config.json')}")
-    print(f"TradingView alerts arrive on port {S[0].server_port}; the secret address ending is in the same file (README step 4). Stop with Ctrl+C.", flush=True)
+    print(f"TradingView alerts arrive on port {S[0].server_port}; the secret address ending is in the same file (README step 9). Stop with Ctrl+C.", flush=True)
     try:
         while True: time.sleep(3600)
     except KeyboardInterrupt: bot.log("setting", "Bot stopped")

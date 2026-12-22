@@ -91,6 +91,13 @@ def test_practice_rehearses_and_screen_alarm():
     r = Rig("2026-12-22 03:10"); r.b.saw_screen(False, "logged out"); assert not r.told; r.at("2026-12-22 03:16"); [r.b.saw_screen(False, "logged out") for _ in range(3)]; assert len(r.told) == 1
     r.b.saw_screen(True, "ready"); r.b.saw_screen(False, "logged out"); assert len(r.told) == 2
 
+def test_ticket_filled_in_at_0830():
+    R = "INFO (automation ON: MNQH2027) ORB E prop (%s, 2 MNQ) | range set 26500.00 - 26600.00 | buy stop 26600.00 (SL 26200.00, TP %s) | sell stop 26500.00 (SL 26900.00, TP 26198.00)"
+    r, got = Rig(), []; r.b.arm = lambda m: (got.append(m), ("ok", "filled"))[1]; r.go(R % ("Evaluation", "26902.00"))
+    assert got == [dict(quantity=2, signalPrice=26600.0, stopLoss=dict(stopPrice=26200.0), takeProfit=dict(limitPrice=26902.0), extras=dict(phase="Evaluation"))] and not r.sent
+    r.go(R % ("Funded", "none")); r.go("AUTOMATION PAUSED (x) " + R % ("Evaluation", "26902.00")); assert len(got) == 1
+    r.b.command("phase", "Funded"); r.go(R % ("Funded", "none")); assert len(got) == 2 and "takeProfit" not in got[1]
+
 def test_close_button_waits_for_entry_in_flight():
     r = Rig(); inside, go, order = threading.Event(), threading.Event(), []
     def slow(m):

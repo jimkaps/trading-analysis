@@ -42,8 +42,8 @@ class Bot:
     """send(message dict) -> (result, text): 'ok' done, 'rejected' surely not placed, 'unknown' may or may not be placed.
     rehearse(message dict): the same steps without the final click, for practice mode. not_ready(phase) -> reason sending can't be on, or None."""
 
-    def __init__(self, folder, cfg, send, notify=lambda text: None, now=lambda: dt.datetime.now(dt.timezone.utc), rehearse=None, not_ready=lambda phase: None):
-        self.rehearse, self.not_ready, self.screen, self.told_screen = rehearse, not_ready, None, None
+    def __init__(self, folder, cfg, send, notify=lambda text: None, now=lambda: dt.datetime.now(dt.timezone.utc), rehearse=None, not_ready=lambda phase: None, arm=None):
+        self.arm, self.rehearse, self.not_ready, self.screen, self.told_screen = arm, rehearse, not_ready, None, None
         self.dir, self.cfg, self.send, self.notify, self.now = folder, cfg, send, notify, now
         self.lock, self.exit_lock = threading.RLock(), threading.Lock()
         self.s = dict(mode="practice", paused=False, phase="Evaluation", day=None)
@@ -137,6 +137,7 @@ class Bot:
                 if "range set" in raw:
                     self.today()["range"] = raw[:400]; self.save()
             self.log("alarm" if "AUTOMATION PAUSED" in raw else "info", raw[:400], "AUTOMATION PAUSED" in raw)
+            if self.arm and "range set" in raw and "AUTOMATION PAUSED" not in raw: self.fill_early(raw)
             return "info"
         if m.get("action") == "exit":
             return self.exit("TradingView's time exit", m.get("ticker"))
@@ -163,6 +164,17 @@ class Bot:
         elif r == "rejected": self.log("alarm", f"Entry NOT placed ({why}). No trade expected. Check Tradovate. {txt}", True)
         else: self.log("alarm", f"Entry may or may not be in ({why}). It will NOT be tried again. Check Tradovate now. {txt}", True)
         return r
+
+    def fill_early(self, raw):
+        """The 08:30 message already has the stop and target distances. A failure here is only a warning: the entry fills in the ticket itself."""
+        num = r"([\d.]+|none)"; a = re.search(r"\((Evaluation|Funded), (\d+) MNQ\)", raw); b = re.search(rf"buy stop {num} \(SL {num}, TP {num}\)", raw)
+        if not a or not b or "none" in (b[1], b[2]) or a[1] != self.s["phase"] or (b[3] == "none") != (a[1] == "Funded") or int(a[2]) > self.cfg["max_contracts"]: return
+        m = dict(quantity=int(a[2]), signalPrice=float(b[1]), stopLoss=dict(stopPrice=float(b[2])), extras=dict(phase=a[1]))
+        if b[3] != "none": m["takeProfit"] = dict(limitPrice=float(b[3]))
+        with self.exit_lock:
+            if self.owes_exit(): return
+            r, why = self.arm(m)
+        self.log("info" if r == "ok" else "alarm", why.capitalize() if r == "ok" else f"Could not fill in the ticket early: {why}", r != "ok")
 
     def exit(self, why, ticker=None):
         """Cancel working orders and close the position. Never blocked by Pause or the checks."""
