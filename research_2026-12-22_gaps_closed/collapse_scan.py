@@ -1,4 +1,4 @@
-"""Daily bars of every Binance USDT perp ever listed (monthly files) -> OUT.parquet.   Usage: python collapse_scan.py OUT.parquet"""
+"""Daily bars of every Binance USDT perp ever listed (monthly files) -> OUT.csv.   Usage: python collapse_scan.py OUT.csv"""
 import io, re, sys, time, zipfile, urllib.request, urllib.error
 from urllib.parse import quote
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
@@ -32,4 +32,4 @@ if __name__ == '__main__':
     with ProcessPoolExecutor(4) as ex:
         D = []
         for i, r in enumerate(ex.map(some, [S[i:i + 40] for i in range(0, len(S), 40)])): D += r; print(i, len(D), round(time.time() - t0), flush=True)
-    pd.concat(D).to_parquet(sys.argv[1])
+    pd.concat(D).to_csv(sys.argv[1], index=False)

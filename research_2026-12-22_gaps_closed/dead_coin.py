@@ -1,5 +1,5 @@
 """Dead-coin rule for the deep wick catcher (PREREG.md, A).
-Usage: python dead_coin.py DAILY.parquet CACHE_DIR design|test"""
+Usage: python dead_coin.py DAILY.csv CACHE_DIR design|test"""
 import io, os, sys, zipfile, numpy as np, pandas as pd
 from urllib.parse import quote
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
@@ -75,7 +75,7 @@ def table(D, names, c=False):
                       coins_losing=(d.groupby('coin').net.sum() < 0).sum(), worst_coin=d.groupby('coin').net.sum().min() / 10, **(dict(zip(('cap2_n', 'cap2_total', 'cap2_dd'), cap(d))) if c else {})))
     print(pd.DataFrame(r).round(1).to_string(index=False))
 def collapses(f):
-    d = pd.read_parquet(f); o = []
+    d = pd.read_csv(f); o = []
     for s, g in d.groupby('s'):
         g = g[g.v > 0]; c = g.c.values; day = g.t.values // 1000 // DAY
         for i in range(1, len(c)):
