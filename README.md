@@ -78,6 +78,7 @@ robust edges (IBS and BTC trend) in steps, and the T3 trend sleeve. No short-ter
 | Document | What it is |
 |---|---|
 | [STRATEGIES.md](STRATEGIES.md) | The live strategies: exact rules, sizes, alerts; candidates; retired list |
+| [FINDINGS_2026-12-23_1k_each.md](FINDINGS_2026-12-23_1k_each.md) | **£1,000 in each profitable strategy, combined (23 Dec):** 2023–26 P&L, by strategy and year, Lucid kept apart |
 | [FINDINGS_2026-12-22_gaps_closed.md](FINDINGS_2026-12-22_gaps_closed.md) | **Gaps closed (22 Dec):** dead-coin rule for the wick catcher, live bot trailing stop, BTC shared risk, T3 funds, IBS Fridays |
 | [FINDINGS_2026-12-22_gap_review.md](FINDINGS_2026-12-22_gap_review.md) | **Gaps in the research (22 Dec):** wick catcher on collapsed coins, BB-B overlap with SFP+VOL, missing live evidence, Lucid figures |
 | [HANDOFF_2026-12-09.md](HANDOFF_2026-12-09.md) | Where to pick up: state at the end of 9 Dec and what to do next |
