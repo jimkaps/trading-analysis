@@ -8,6 +8,15 @@ TradingView alert (nq_orb_prop.pine) -> this bot on your Pi -> mouse and keyboar
 
 It never asks for or stores your Tradovate or TradingView password: you log in yourself. No TradersPost needed.
 
+## Where we left off (23 Dec 2026): parked
+
+- **Built and tested on a Linux server with a stand-in page only.** Never run on a real Raspberry Pi, on Windows or on the real Tradovate; `pi_setup.sh` has never been run from start to finish.
+- **The code is on the branch `claude/clever-pascal-fwmby1`**, not in `main`.
+- **Still to do, in order:** (1) Lucid's written OK for a program that clicks in Tradovate; (2) which Pi it will run on (4 or 5, 4 GB or more, 64-bit system); (3) run `pi_setup.sh`;
+  (4) check from a screenshot that Tradovate's order ticket shows everything the bot needs, and which units its stop and target use; (5) calibrate, "Practice run", practice days, simulated account, then funded.
+- **Files:** `core.py` rules and timing, `clicker.py` mouse and screen checks, `calibrate.py` teaching it the screen, `server.py` alerts and control panel, `pi_setup.sh` / `pi_screen.sh` the Pi. The alerts come from `nq_orb_prop.pine` in the folder above.
+- `data/` (passwords, calibration, log) stays on the machine and is never uploaded, so a new machine needs its own setup and calibration.
+
 ## Read this first
 
 - **It has never run against the real Tradovate.** It was tested on a stand-in page (`test_clicker.py`). Your practice runs are the real test.
