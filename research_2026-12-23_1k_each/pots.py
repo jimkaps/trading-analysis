@@ -8,9 +8,11 @@ def day(s): s = s.copy(); s.index = pd.to_datetime(s.index); return s.groupby(le
 def cfd(gross):                       # £1,000 US Tech 100 CFD opened and closed the same day: 0.02% a round trip, 0.5% FX fee on the P&L
     g = 1000 * gross - 0.2; return g - 0.005 * g.abs()
 def cum(c): s = c.dropna(); s.index = pd.to_datetime(s.index); return s.diff().fillna(s.iloc[0])
+def held(c):                          # these files book a result on the day of the 15:50 decision; the money is made by 15:50 the next trading day
+    return cum(c).shift(1).fillna(0.0)
 P = {}
 c = pd.read_csv(R + "research_2026-12-10_scalping/pnl_curves.csv", index_col=0)
-P["IBS"] = day(cum(c["IBS app rule"]) / 2)                                   # saved at £2,000 a trade
+P["IBS"] = day(held(c["IBS app rule"]) / 2)                                   # saved at £2,000 a trade
 s = pd.read_csv(R + "sfp_vol_trades.csv"); P["BTC SFP+VOL"] = day(s.set_index("date").pnl / 10)   # saved on a $10k account
 t = pd.read_csv(R + "split_2018_2023/results/nq_orbE_trades.csv"); o = pd.Series((cfd((t.exit - t.entry) * t.dir / t.entry)).values, t.time)
 e = pd.read_csv(R + "research_2026-12-11_one_funded_account/results/e_trades.csv"); e = e[e.date > t.time.max()]
@@ -24,7 +26,7 @@ w = D["curves"][k]; ix = pd.date_range("2023-01-01", periods=len(w["c"])); P["Wi
 v = pd.read_csv(R + "research_2026-12-09_event_fade_vol_breakout/results/vb_trades_base.csv"); st = pd.read_csv(R + "research_2026-12-09_event_fade_vol_breakout/results/vb_streams.csv", index_col=0)["Branch + narrow filter"]
 v = v[v.day.isin(st.index[st != 0])]; P["NQ vol breakout"] = day(pd.Series(cfd((v.exit - v.entry) * v.side / v.entry).values, v.day))
 f = pd.read_csv(R + "research_2026-12-09_event_fade_vol_breakout/results/trades_eventfade.csv"); P["NQ event fade"] = day(pd.Series(cfd((f.pout - f.pin) * f.side / f.pin).values, f.date))
-P["Month-end"] = day(cum(c["IBS + month-end"] - c["IBS app rule"]) / 2)
+P["Month-end"] = day(held(c["IBS + month-end"] - c["IBS app rule"]) / 2)
 P = pd.DataFrame(P)
 def row(s):
     q = s.cumsum(); y = s.groupby(s.index.year).sum(); m = s.resample("MS").sum(); n = len(s) / 365.25

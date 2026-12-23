@@ -10,14 +10,18 @@ Lucid is kept apart: it is the same ORB trades, and its result is far less certa
 | ORB E | live | £742 | £190 | −£182 | 138 | 78 | 204 | 322 |
 | BTC BB-B | candidate | £624 | £159 | −£56 | 396 | 79 | −6 | 155 |
 | T3 trend (ISA) | candidate | £417 | £107 | −£120 | 79 | 128 | 210 | −1 |
-| IBS | live | £310 | £79 | −£83 | 112 | 36 | 184 | −21 |
+| IBS | live | £310 | £79 | −£83 | 112 | 42 | 181 | −24 |
 | NQ event fade | paper test | £135 | £35 | −£21 | 47 | 31 | 48 | 9 |
 | NQ volatility breakout | paper | £129 | £33 | −£66 | −13 | 98 | 14 | 30 |
 | Month-end rebalancing | paper, optional | £47 | £12 | −£41 | 17 | 19 | 13 | −3 |
-| **3 live (£3,000)** | | **£1,846** | **£471** | **−£145** | 489 | 304 | 469 | 583 |
-| **All 9 (£9,000)** | | **£4,533** | **£1,158** | **−£202** | 1,423 | 1,119 | 985 | 1,006 |
+| **3 live (£3,000)** | | **£1,846** | **£471** | **−£137** | 489 | 310 | 467 | 579 |
+| **All 9 (£9,000)** | | **£4,533** | **£1,158** | **−£205** | 1,423 | 1,125 | 983 | 1,002 |
 
 ![P&L curves](research_2026-12-23_1k_each/pnl_curves.png)
+
+*Corrected later the same day: IBS and month-end results were booked one trading day early. Totals are unchanged; some years and drops moved by a few £.*
+
+Best combination, correlations and patterns: [FINDINGS_2026-12-23_best_mix.md](FINDINGS_2026-12-23_best_mix.md).
 
 ## Lucid, £1,000 kept for evaluations (ORB E prop mode, `lucid.py`)
 

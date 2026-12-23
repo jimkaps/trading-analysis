@@ -410,3 +410,10 @@ combinations profitable in both halves. Trails often shrink losses; the weekend-
 but still loses in 2022–26. Random NQ entries: every trail worse than a plain stop. ORB E rules on the S&P 500 are
 positive anyway (+$2.39 / +$17 per MES trade); trails don't improve them. **An exit can't create an edge the entry
 doesn't have; don't try trailing stops on losing strategies again.**
+
+## Combination and cross-strategy patterns (23 Dec 2026, `FINDINGS_2026-12-23_best_mix.md`)
+
+204 tests of "does B do better or worse when A is in a trade / last lost / is down over 90 days", plus all 511 equal-money mixes. No pattern strong enough
+to trade; ORB E is not worse while IBS holds (£1.31 vs £0.42 a trade, luck 30%). Never filter one strategy by another. Suggested mix: IBS, SFP+VOL, ORB E, T3, wick mix.
+**Pitfall:** `research_2026-12-10_scalping/pnl_curves.csv` books IBS and month-end on the 15:50 decision day, one trading day before the money is made. Used as
+"IBS is holding" it gave ORB shorts a fake t of 7. Shift those columns by one trading day before any day-by-day comparison.
