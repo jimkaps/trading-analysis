@@ -17,7 +17,7 @@ Lucid is kept apart: it is the same ORB trades, and its result is far less certa
 | **3 live (£3,000)** | | **£1,846** | **£471** | **−£145** | 489 | 304 | 469 | 583 |
 | **All 9 (£9,000)** | | **£4,533** | **£1,158** | **−£202** | 1,423 | 1,119 | 985 | 1,006 |
 
-![Combined P&L](research_2026-12-23_1k_each/combined_pnl.png)
+![P&L curves](research_2026-12-23_1k_each/pnl_curves.png)
 
 ## Lucid, £1,000 kept for evaluations (ORB E prop mode, `lucid.py`)
 
