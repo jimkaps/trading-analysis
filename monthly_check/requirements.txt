@@ -1,0 +1,6 @@
+pandas
+numpy
+numba
+requests
+exchange-calendars
+pyyaml

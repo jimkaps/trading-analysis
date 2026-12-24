@@ -112,6 +112,11 @@ A trade that doesn't match points to a bug, a missed signal or a rule difference
 An example is the Nov 2026 check, where both bot trades matched and a 9 Nov VOL short was
 not taken.
 
+**Monthly check:** when the user says "run the monthly check" or sends broker exports, convert the exports to
+`monthly_check/my_trades.csv` (columns in `my_trades_example.csv`, UK times; ask which strategy a trade belongs to if unclear), run
+`python3 monthly_check/check.py`, report verdict first, then commit only `monthly_check/ledger/`. The repo is public: never commit their
+trades or the reports. See `monthly_check/README.md`.
+
 ## Where things live, and saving work
 
 | What | Where |

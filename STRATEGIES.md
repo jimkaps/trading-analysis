@@ -145,6 +145,9 @@ paper test, roll dates and what can go wrong: [LUCID_AUTOMATION.md](LUCID_AUTOMA
 
 ## Monthly stop check (all live strategies, 10 Dec 2026)
 
+**Automated since 24 Dec 2026:** `python3 monthly_check/check.py` keeps the ledgers and applies the rules below. On Phemex prices the BTC stop
+level is about 22 R (the 27 R below is from Binance prices).
+
 Keep a paper ledger of each strategy at a fixed size (ORB E 1 MNQ, IBS £2,000 a trade, BTC in R) and check it on
 the last trading day of each month:
 

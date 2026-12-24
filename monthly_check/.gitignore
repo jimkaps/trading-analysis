@@ -1,0 +1,5 @@
+# private: your real trades and the reports that contain them. The repo is public.
+my_trades.csv
+reports/
+cache/
+__pycache__/
