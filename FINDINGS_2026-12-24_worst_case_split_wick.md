@@ -35,6 +35,8 @@ Scripts in `research_2026-12-23_1k_each/`: `worst_case.py`, `stress.py`, `wick_f
 - **Caveat:** the wick catcher's bad day (10 Oct 2025) was known when these splits were written down, and it drives much of the 2025–26 drop.
 - Loading up on the wick catcher looked best in 2023–24 and then had by far the worst drops.
 
+![P&L of the recommended split](research_2026-12-23_1k_each/split_curve.png)
+
 ## 3. Is the wick catcher fading?
 
 Both rules rebuilt on Binance 1-minute bars with the 13 Dec simulator, 19 coins, no cap on open trades, 7 bp costs.
