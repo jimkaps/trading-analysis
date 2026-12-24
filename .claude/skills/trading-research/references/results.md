@@ -417,3 +417,9 @@ doesn't have; don't try trailing stops on losing strategies again.**
 to trade; ORB E is not worse while IBS holds (£1.31 vs £0.42 a trade, luck 30%). Never filter one strategy by another. Suggested mix: IBS, SFP+VOL, ORB E, T3, wick mix.
 **Pitfall:** `research_2026-12-10_scalping/pnl_curves.csv` books IBS and month-end on the 15:50 decision day, one trading day before the money is made. Used as
 "IBS is holding" it gave ORB shorts a fake t of 7. Shift those columns by one trading day before any day-by-day comparison.
+
+## Suggested five: worst case, split, wick fading (24 Dec 2026, `FINDINGS_2026-12-24_worst_case_split_wick.md`)
+
+Of £5,000: £1,125 each in IBS, SFP+VOL, ORB E, T3 and £500 in the wick mix cut the worst drop by a third in both halves. At half the backtest edge: 7% losing years, 1-in-20 worst drop −£420
+(equal money). 1,001 splits tried; loading the wick catcher won 2023–24 and had the worst drops after. Wick catcher: trades down 58% (deep) from 2023–24 to 2025–26, profit per trade
+not clearly changed.

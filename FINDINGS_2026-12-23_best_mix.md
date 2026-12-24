@@ -5,6 +5,8 @@
 
 ![Correlations and mixes](research_2026-12-23_1k_each/best_mix.png)
 
+**Update 24 Dec:** use half as much in the wick catcher as in the others: [FINDINGS_2026-12-24_worst_case_split_wick.md](FINDINGS_2026-12-24_worst_case_split_wick.md).
+
 ## 1. Correlation
 
 The average link between two strategies is 0.04 (weekly). Only one pair is close: BTC SFP+VOL with BB-B (0.55 weekly, 0.62 monthly). Mild: IBS with T3 (0.33), SFP+VOL with the
