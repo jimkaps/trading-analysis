@@ -19,6 +19,9 @@ the orders. A relay service (TradersPost) can.
 | Cost | Check current prices for both plans and compare them with the $3–7k a year the backtest gives this strategy |
 | Your work | About 2 minutes a quarter (contract roll), and recreating the alert when the account phase changes |
 
+**Another route (22 Dec 2026): [`orb_bot/`](orb_bot/README.md)**, a bot that moves the mouse and clicks in Tradovate on a Raspberry Pi (or PC), without TradersPost. Not yet tried
+on the real Tradovate.
+
 ## Is it allowed?
 
 Lucid's rules, as summarised by several prop-firm review sites in 2026, **allow automated trading** on

@@ -1,0 +1,205 @@
+strategy,condition,n_yes,n_no,yes,no,t,luck,diff_1st_half,diff_2nd_half,same_sign
+IBS,BTC BB-B's last result was a loss,138,96,5.748,-0.815,2.882,0.0,10.431,2.916,True
+Wick,BTC SFP+VOL is down over 90 days,62,138,3.214,7.627,-2.476,0.0,-3.061,-5.77,True
+BTC BB-B,Wick fired in the last 3 days,43,170,-1.756,4.911,-3.188,0.004,-7.026,-7.141,True
+BTC BB-B,Event fade's last result was a loss,92,121,-0.477,6.638,-2.684,0.006,-4.601,-9.578,True
+T3,Vol breakout traded yesterday,1037,1285,0.051,0.676,-2.445,0.01,-0.097,-1.155,True
+IBS,IBS's last result was a loss,136,216,6.214,1.327,2.535,0.015,4.212,5.389,True
+T3,IBS is in a trade,316,2007,1.256,0.256,2.464,0.017,1.26,0.807,True
+IBS,ORB is down over 90 days,131,212,1.13,4.576,-1.874,0.018,-5.542,-0.534,True
+Vol breakout,BTC SFP+VOL is in a trade,258,1139,-0.193,0.482,-2.083,0.02,,-1.156,False
+T3,IBS's last result was a loss,576,1745,0.9,0.228,2.195,0.022,1.232,0.423,True
+ORB,Event fade traded in the last 3 days,351,2171,1.938,0.315,2.345,0.027,1.824,1.389,True
+Event fade,Month-end's last result was a loss,98,137,-0.221,1.551,-2.194,0.03,-2.587,-0.771,True
+T3,Wick's last result was a loss,132,808,-0.67,0.626,-2.024,0.032,-0.2,-3.23,True
+IBS,BTC BB-B is down over 90 days,73,151,6.057,1.241,1.612,0.037,5.91,3.954,True
+T3,Event fade's last result was a loss,1040,1258,0.125,0.608,-1.846,0.037,-0.537,-0.459,True
+Month-end,Vol breakout traded yesterday,283,389,0.074,0.991,-2.067,0.042,-1.712,-0.124,True
+Wick,BTC BB-B's last result was a loss,134,82,4.631,8.713,-2.401,0.046,-5.075,-3.467,True
+Event fade,BTC BB-B is down over 90 days,54,104,2.868,0.652,1.888,0.048,0.971,3.461,True
+BTC BB-B,T3's last result was a loss,85,128,0.659,5.494,-1.869,0.055,-0.433,-9.176,True
+Wick,Vol breakout traded yesterday,80,136,4.178,7.358,-1.92,0.057,-2.166,-4.095,True
+Month-end,T3 is down over 90 days,223,441,1.243,0.288,1.863,0.069,0.511,1.4,True
+BTC SFP+VOL,Vol breakout is down over 90 days,80,176,0.804,3.228,-1.731,0.072,-4.527,-0.53,True
+BTC BB-B,BTC SFP+VOL's last result was a loss,91,47,6.653,-0.372,1.925,0.073,4.24,8.645,True
+Event fade,Month-end is down over 90 days,85,145,-0.083,1.386,-1.913,0.08,-2.184,-0.83,True
+T3,IBS is down over 90 days,435,1826,0.839,0.269,1.459,0.08,1.041,0.305,True
+T3,Wick fired in the last 3 days,328,1993,0.929,0.307,1.532,0.083,,0.878,False
+IBS,Month-end is down over 90 days,121,221,1.279,4.31,-1.492,0.084,-0.801,-5.297,True
+Vol breakout,Vol breakout's last result was a loss,1009,387,0.521,-0.078,1.874,0.085,0.958,0.294,True
+Event fade,BTC BB-B is in a trade,49,187,2.301,0.425,1.64,0.091,2.896,1.196,True
+Wick,Month-end is down over 90 days,83,133,4.199,7.417,-1.86,0.099,-1.956,-4.327,True
+Event fade,BTC SFP+VOL's last result was a loss,54,45,2.234,0.728,1.516,0.101,1.508,1.431,True
+IBS,IBS is down over 90 days,88,262,5.881,2.334,1.44,0.111,0.911,6.721,True
+BTC SFP+VOL,Event fade traded in the last 3 days,32,224,-0.554,2.903,-1.83,0.124,-2.768,-4.556,True
+ORB,Month-end is in a trade,640,1882,1.2,0.317,1.493,0.133,-0.008,1.585,False
+BTC SFP+VOL,BTC BB-B is down over 90 days,88,168,4.732,1.286,1.862,0.135,2.3,4.57,True
+ORB,BTC SFP+VOL is in a trade,480,2042,1.16,0.395,1.309,0.147,,0.467,False
+Month-end,BTC SFP+VOL is in a trade,127,545,0.002,0.745,-1.501,0.148,,-0.734,False
+Month-end,BTC SFP+VOL is down over 90 days,49,201,-0.641,0.34,-1.397,0.149,-0.525,-2.014,True
+BTC SFP+VOL,BTC SFP+VOL's last result was a loss,141,113,3.399,1.358,1.387,0.151,2.869,1.412,True
+BTC SFP+VOL,BTC SFP+VOL is down over 90 days,71,166,4.453,1.532,1.457,0.158,3.386,2.505,True
+Vol breakout,BTC BB-B is down over 90 days,258,577,0.792,0.312,1.084,0.162,0.781,0.306,True
+Wick,IBS is down over 90 days,42,174,8.47,5.628,1.366,0.165,6.356,-0.198,False
+BTC SFP+VOL,Vol breakout traded yesterday,103,153,3.683,1.654,1.33,0.169,-1.007,5.059,False
+Wick,T3 is down over 90 days,50,166,4.63,6.648,-1.424,0.172,-1.66,-2.202,True
+ORB,T3's last result was a loss,1031,1491,0.923,0.276,1.324,0.191,0.026,1.303,True
+ORB,IBS's last result was a loss,599,1923,1.099,0.367,1.266,0.195,0.298,0.792,True
+BTC BB-B,Vol breakout's last result was a loss,149,64,4.671,0.989,1.466,0.196,4.306,3.088,True
+Month-end,Wick fired in the last 3 days,104,568,0.078,0.701,-1.326,0.196,,-0.551,False
+BTC BB-B,Vol breakout traded yesterday,85,128,1.528,4.918,-1.285,0.202,-2.617,-4.173,True
+Vol breakout,Vol breakout is down over 90 days,426,933,0.649,0.264,1.174,0.203,0.695,0.102,True
+T3,Month-end is in a trade,572,1751,0.104,0.487,-1.25,0.203,0.169,-0.831,False
+BTC SFP+VOL,IBS is in a trade,25,231,0.327,2.702,-1.617,0.207,-2.114,-2.919,True
+T3,Month-end is down over 90 days,836,1386,0.562,0.263,1.079,0.211,0.541,0.137,True
+Event fade,Vol breakout traded yesterday,118,118,1.339,0.29,1.317,0.218,1.65,0.175,True
+Wick,Event fade traded in the last 3 days,45,171,8.933,5.456,1.428,0.222,0.591,7.136,True
+T3,BTC BB-B is in a trade,364,1959,0.019,0.462,-1.157,0.226,-0.659,-0.321,True
+Vol breakout,Event fade is down over 90 days,504,855,0.19,0.499,-1.04,0.227,0.14,-0.774,False
+ORB,T3 is down over 90 days,666,1829,1.016,0.379,1.025,0.227,0.046,0.984,True
+Wick,T3's last result was a loss,92,124,4.97,7.079,-1.18,0.227,-2.302,-2.104,True
+T3,BTC SFP+VOL's last result was a loss,584,356,0.241,0.775,-1.16,0.227,-0.388,-0.681,True
+BTC SFP+VOL,Event fade's last result was a loss,103,153,1.147,3.361,-1.533,0.233,-3.893,-0.449,True
+Event fade,Vol breakout's last result was a loss,162,74,0.559,1.373,-1.029,0.238,-1.011,-0.617,True
+T3,ORB is down over 90 days,824,1406,0.197,0.482,-1.107,0.244,-0.634,0.053,False
+Month-end,T3's last result was a loss,287,385,0.338,0.803,-1.057,0.25,-0.48,-0.474,True
+ORB,ORB's last result was a loss,1237,1284,0.814,0.278,1.153,0.261,1.155,-0.046,False
+Vol breakout,Wick fired in the last 3 days,171,1226,0.005,0.407,-1.072,0.264,,-0.703,False
+T3,Event fade is down over 90 days,847,1389,0.226,0.473,-0.894,0.265,-0.189,-0.49,True
+BTC BB-B,Month-end is in a trade,45,168,1.017,4.247,-1.237,0.265,-3.631,-2.793,True
+BTC BB-B,Month-end's last result was a loss,84,129,5.948,2.013,1.179,0.268,1.775,6.629,True
+ORB,Event fade's last result was a loss,1144,1378,0.281,0.756,-1.022,0.272,0.203,-1.114,False
+Event fade,ORB is down over 90 days,88,142,0.276,1.195,-1.075,0.274,0.136,-1.798,False
+T3,T3's last result was a loss,1005,1317,0.556,0.276,1.055,0.275,0.055,0.512,True
+T3,BTC SFP+VOL is in a trade,450,1873,0.105,0.461,-0.954,0.279,,-0.317,False
+ORB,IBS is in a trade,347,2175,1.314,0.417,1.055,0.295,-0.561,2.105,False
+IBS,BTC BB-B is in a trade,76,277,5.356,2.625,1.006,0.299,-3.437,4.743,False
+Event fade,Event fade is down over 90 days,91,140,1.316,0.513,0.977,0.304,-0.338,3.042,False
+Vol breakout,ORB's last result was a loss,687,704,0.505,0.221,0.953,0.314,0.193,0.391,True
+IBS,Month-end is in a trade,185,168,4.067,2.272,0.996,0.326,1.173,2.229,True
+BTC BB-B,BTC BB-B is down over 90 days,71,130,5.294,2.603,0.813,0.33,3.179,2.766,True
+BTC SFP+VOL,Vol breakout's last result was a loss,171,85,1.868,3.682,-0.994,0.332,-1.085,-2.465,True
+IBS,Event fade's last result was a loss,159,191,2.261,4.029,-0.971,0.336,0.297,-3.738,False
+Month-end,Event fade is down over 90 days,235,423,0.908,0.451,0.937,0.336,1.145,-0.586,False
+Vol breakout,BTC SFP+VOL's last result was a loss,348,206,0.092,0.533,-0.992,0.34,-0.034,-0.85,True
+ORB,ORB is down over 90 days,900,1563,0.792,0.409,0.805,0.355,0.693,0.58,True
+Vol breakout,Month-end is in a trade,327,1070,0.637,0.272,0.946,0.355,-0.06,0.661,False
+IBS,Vol breakout traded yesterday,181,172,2.424,4.042,-0.883,0.357,-1.408,-1.874,True
+IBS,Wick's last result was a loss,25,99,-0.357,3.321,-0.895,0.358,5.001,-16.814,False
+Event fade,T3 is down over 90 days,68,165,1.571,0.514,1.003,0.361,1.493,0.635,True
+Month-end,BTC BB-B is in a trade,137,535,0.204,0.707,-0.985,0.364,-0.284,-0.522,True
+ORB,Wick's last result was a loss,139,857,1.619,0.566,0.999,0.367,1.688,0.313,True
+Wick,IBS's last result was a loss,65,151,7.312,5.694,0.906,0.37,1.291,1.766,True
+Wick,ORB's last result was a loss,102,114,5.392,6.886,-0.879,0.372,-0.668,-1.95,True
+BTC BB-B,Month-end is down over 90 days,81,132,1.936,4.564,-0.885,0.376,-4.961,-0.812,True
+IBS,T3's last result was a loss,250,103,2.75,4.334,-0.82,0.379,0.997,-3.241,False
+Event fade,BTC SFP+VOL is in a trade,52,184,1.459,0.632,1.006,0.379,,0.346,False
+BTC BB-B,IBS's last result was a loss,67,146,5.81,2.535,0.883,0.39,0.688,5.809,True
+BTC BB-B,BTC BB-B's last result was a loss,138,74,2.522,5.63,-0.873,0.401,-3.966,-2.205,True
+Wick,Event fade's last result was a loss,89,127,7.239,5.439,1.069,0.411,3.615,0.535,True
+IBS,T3 is down over 90 days,141,209,3.893,2.776,0.556,0.435,-0.913,2.611,False
+Event fade,IBS's last result was a loss,62,174,1.251,0.659,0.735,0.438,0.595,0.451,True
+Vol breakout,T3 is down over 90 days,353,1019,0.565,0.305,0.655,0.439,0.383,0.113,True
+IBS,Event fade traded in the last 3 days,64,288,1.523,3.591,-0.88,0.444,-5.071,1.323,False
+BTC BB-B,BTC SFP+VOL is down over 90 days,47,83,1.218,4.142,-0.841,0.451,-5.733,-0.282,True
+T3,T3 is down over 90 days,555,1707,0.571,0.313,0.789,0.454,0.376,0.178,True
+ORB,Wick fired in the last 3 days,358,2164,0.956,0.472,0.693,0.475,,0.119,False
+Event fade,IBS is in a trade,54,182,0.134,1.016,-0.876,0.479,0.874,-2.866,False
+BTC SFP+VOL,Wick's last result was a loss,42,209,1.286,2.732,-0.802,0.494,-6.08,5.301,False
+Vol breakout,BTC BB-B is in a trade,223,1174,0.604,0.311,0.689,0.495,0.468,0.087,True
+Vol breakout,Event fade's last result was a loss,641,754,0.451,0.276,0.587,0.504,-0.023,0.4,False
+T3,Month-end's last result was a loss,1044,1240,0.476,0.31,0.629,0.504,0.488,-0.214,False
+BTC SFP+VOL,Month-end's last result was a loss,89,167,3.398,1.976,0.877,0.528,-1.072,3.913,False
+Month-end,BTC BB-B's last result was a loss,258,199,0.493,0.822,-0.604,0.533,-0.553,0.468,False
+IBS,ORB's last result was a loss,162,188,2.57,3.791,-0.655,0.535,-2.348,-0.204,True
+BTC BB-B,Wick's last result was a loss,26,110,2.441,4.76,-0.64,0.538,-6.381,2.353,False
+Event fade,IBS is down over 90 days,43,190,1.345,0.704,0.612,0.539,1.116,0.169,True
+ORB,BTC BB-B is in a trade,422,2100,0.853,0.478,0.54,0.544,-0.259,0.348,False
+Vol breakout,IBS is in a trade,122,1275,0.708,0.324,0.634,0.545,0.026,0.607,True
+Month-end,Month-end's last result was a loss,307,364,0.455,0.732,-0.617,0.546,-0.506,-0.088,True
+Vol breakout,Month-end is down over 90 days,475,872,0.273,0.444,-0.567,0.552,0.108,-0.483,False
+BTC SFP+VOL,BTC BB-B's last result was a loss,172,84,2.135,3.157,-0.631,0.574,-3.252,2.114,False
+ORB,IBS is down over 90 days,434,2060,0.865,0.481,0.521,0.574,0.514,0.201,True
+BTC BB-B,Vol breakout is down over 90 days,61,152,4.791,3.072,0.513,0.576,0.589,2.822,True
+Vol breakout,Month-end's last result was a loss,642,744,0.29,0.434,-0.481,0.581,0.114,-0.34,False
+Month-end,IBS is in a trade,185,487,0.449,0.664,-0.561,0.583,-0.374,-0.04,True
+BTC BB-B,Event fade is down over 90 days,54,159,5.168,3.02,0.58,0.584,5.394,-1.571,False
+IBS,BTC SFP+VOL is in a trade,64,289,2.129,3.453,-0.449,0.587,,-2.395,False
+IBS,Vol breakout is down over 90 days,104,243,3.816,2.971,0.491,0.604,3.292,-1.752,False
+T3,Vol breakout's last result was a loss,1618,681,0.43,0.288,0.515,0.616,0.027,0.227,True
+Event fade,T3's last result was a loss,114,122,1.01,0.631,0.476,0.625,0.471,0.35,True
+BTC BB-B,T3 is down over 90 days,52,161,4.719,3.192,0.435,0.631,-0.783,7.541,False
+Month-end,BTC SFP+VOL's last result was a loss,159,116,0.302,0.013,0.52,0.646,1.491,-0.877,False
+Month-end,Month-end is down over 90 days,224,427,0.746,0.541,0.447,0.649,-0.408,0.859,False
+Vol breakout,IBS is down over 90 days,226,1146,0.526,0.341,0.38,0.652,-0.088,0.473,False
+Wick,BTC BB-B is in a trade,75,141,6.86,5.819,0.54,0.656,1.008,0.927,True
+Month-end,IBS's last result was a loss,183,489,0.756,0.548,0.448,0.664,-0.196,0.599,False
+BTC SFP+VOL,Wick fired in the last 3 days,80,176,1.981,2.693,-0.477,0.667,-3.086,1.711,False
+Vol breakout,BTC SFP+VOL is down over 90 days,138,380,0.486,0.305,0.401,0.671,0.606,-0.38,False
+ORB,Event fade is down over 90 days,928,1541,0.42,0.611,-0.398,0.687,-0.37,0.731,False
+Vol breakout,IBS's last result was a loss,303,1094,0.468,0.327,0.384,0.691,-0.514,0.373,False
+ORB,Month-end's last result was a loss,1147,1366,0.633,0.468,0.353,0.698,0.14,0.418,True
+Event fade,Wick fired in the last 3 days,43,193,0.493,0.886,-0.471,0.699,,-1.216,False
+Wick,BTC SFP+VOL is in a trade,102,114,6.596,5.809,0.457,0.707,1.389,-0.212,False
+Vol breakout,ORB is down over 90 days,483,871,0.326,0.413,-0.288,0.714,-0.477,0.611,False
+T3,ORB's last result was a loss,1121,1171,0.425,0.341,0.322,0.717,0.317,-0.159,False
+IBS,Vol breakout's last result was a loss,237,113,3.453,2.75,0.377,0.72,-2.269,3.583,False
+IBS,BTC SFP+VOL's last result was a loss,79,47,2.143,3.852,-0.44,0.724,0.974,-4.513,False
+ORB,BTC BB-B is down over 90 days,473,1059,0.913,0.676,0.334,0.743,0.729,-0.17,False
+Wick,BTC SFP+VOL's last result was a loss,123,93,5.937,6.503,-0.331,0.746,-0.131,-1.031,True
+Vol breakout,Wick's last result was a loss,80,466,0.055,0.268,-0.336,0.757,0.107,-0.736,False
+BTC SFP+VOL,BTC BB-B is in a trade,36,220,1.926,2.56,-0.362,0.76,-0.567,-0.919,True
+Wick,Vol breakout's last result was a loss,148,68,6.363,5.783,0.315,0.761,0.324,1.057,True
+Month-end,IBS is down over 90 days,129,535,0.77,0.57,0.317,0.769,0.473,-0.317,False
+Wick,Vol breakout is down over 90 days,73,143,6.514,6.01,0.305,0.77,1.896,-0.969,False
+IBS,Wick fired in the last 3 days,55,297,3.884,3.091,0.24,0.771,,0.199,False
+IBS,Month-end's last result was a loss,163,187,3.501,2.986,0.276,0.771,2.019,-0.804,False
+Event fade,ORB's last result was a loss,118,117,0.95,0.674,0.344,0.785,1.296,-0.632,False
+Wick,BTC BB-B is down over 90 days,75,141,5.883,6.339,-0.263,0.786,-1.334,-0.337,True
+ORB,Vol breakout traded yesterday,1131,1391,0.461,0.605,-0.312,0.794,-0.613,0.306,False
+Vol breakout,BTC BB-B's last result was a loss,549,319,0.509,0.384,0.302,0.8,0.922,-0.714,False
+BTC BB-B,ORB is down over 90 days,63,150,2.817,3.879,-0.333,0.804,-4.735,2.809,False
+Month-end,BTC BB-B is down over 90 days,143,296,0.569,0.414,0.272,0.806,-0.117,0.545,False
+Wick,Month-end is in a trade,34,182,5.537,6.301,-0.311,0.811,-1.535,0.628,False
+Month-end,Vol breakout's last result was a loss,472,200,0.642,0.517,0.264,0.812,0.343,-0.1,False
+BTC SFP+VOL,IBS is down over 90 days,47,209,2.899,2.374,0.249,0.813,0.948,-1.323,False
+BTC SFP+VOL,Month-end is in a trade,58,198,2.095,2.58,-0.254,0.82,2.592,-4.013,False
+Event fade,Vol breakout is down over 90 days,63,168,0.955,0.783,0.22,0.824,-0.249,0.621,False
+IBS,Event fade is down over 90 days,124,222,3.003,3.362,-0.189,0.83,-0.877,1.203,False
+ORB,BTC SFP+VOL is down over 90 days,253,694,0.804,0.62,0.267,0.835,0.74,-0.323,False
+BTC SFP+VOL,Month-end is down over 90 days,108,148,2.266,2.62,-0.228,0.844,-1.247,0.576,False
+T3,Vol breakout is down over 90 days,738,1499,0.343,0.396,-0.185,0.856,0.15,-0.344,False
+Wick,ORB is down over 90 days,44,172,6.511,6.096,0.182,0.858,1.363,-0.642,False
+Month-end,Vol breakout is down over 90 days,204,455,0.666,0.589,0.162,0.863,-0.728,0.874,False
+BTC SFP+VOL,Event fade is down over 90 days,64,192,2.655,2.409,0.15,0.874,0.658,0.118,True
+Month-end,ORB's last result was a loss,335,337,0.649,0.56,0.2,0.877,-0.022,0.181,False
+BTC BB-B,BTC SFP+VOL is in a trade,59,154,3.312,3.662,-0.123,0.878,-2.477,0.24,False
+T3,BTC BB-B's last result was a loss,884,514,0.23,0.279,-0.138,0.878,0.179,-0.479,False
+ORB,Month-end is down over 90 days,876,1579,0.603,0.521,0.17,0.879,0.063,-0.015,False
+T3,BTC BB-B is down over 90 days,389,947,0.254,0.296,-0.104,0.881,-0.598,0.223,False
+BTC SFP+VOL,T3 is down over 90 days,41,215,2.083,2.544,-0.22,0.892,-0.818,-0.077,True
+Month-end,ORB is down over 90 days,239,417,0.574,0.64,-0.143,0.909,-0.202,-0.234,True
+Vol breakout,Event fade traded in the last 3 days,126,1271,0.3,0.363,-0.128,0.912,0.387,-0.441,False
+ORB,Vol breakout is down over 90 days,781,1689,0.571,0.522,0.101,0.915,0.873,-0.709,False
+Month-end,Event fade's last result was a loss,288,384,0.641,0.577,0.144,0.917,0.419,-0.312,False
+ORB,BTC BB-B's last result was a loss,983,612,0.756,0.702,0.087,0.924,-0.194,0.381,False
+BTC SFP+VOL,ORB is down over 90 days,70,186,2.683,2.391,0.189,0.925,-1.061,1.547,False
+ORB,Vol breakout's last result was a loss,1779,743,0.555,0.508,0.098,0.927,0.89,-0.708,False
+BTC BB-B,ORB's last result was a loss,100,113,3.768,3.385,0.127,0.927,1.265,-0.493,False
+BTC SFP+VOL,ORB's last result was a loss,116,140,2.344,2.575,-0.152,0.93,-4.406,3.883,False
+ORB,BTC SFP+VOL's last result was a loss,624,385,0.718,0.813,-0.133,0.932,0.49,-0.624,False
+Wick,Wick's last result was a loss,52,163,6.12,6.216,-0.044,0.946,-2.539,3.823,False
+Event fade,Month-end is in a trade,69,167,0.76,0.837,-0.087,0.952,-0.181,0.048,False
+T3,BTC SFP+VOL is down over 90 days,244,676,0.487,0.469,0.038,0.961,0.219,-0.239,False
+Wick,Event fade is down over 90 days,35,181,6.279,6.162,0.049,0.965,4.289,-5.239,False
+BTC SFP+VOL,T3's last result was a loss,96,160,2.514,2.444,0.044,0.971,0.71,-0.748,False
+Wick,Month-end's last result was a loss,85,131,6.209,6.162,0.026,0.973,-1.357,1.747,False
+Month-end,Event fade traded in the last 3 days,98,574,0.593,0.607,-0.022,0.978,0.374,-0.361,False
+Vol breakout,T3's last result was a loss,505,892,0.35,0.362,-0.041,0.979,0.357,-0.395,False
+T3,Event fade traded in the last 3 days,309,2012,0.4,0.394,0.014,0.985,-0.22,0.211,False
+BTC SFP+VOL,IBS's last result was a loss,72,184,2.493,2.462,0.017,0.985,0.916,-1.777,False
+Event fade,BTC BB-B's last result was a loss,89,71,1.38,1.394,-0.014,0.987,0.282,-0.185,False
+BTC BB-B,IBS is down over 90 days,41,172,3.663,3.541,0.03,0.989,-2.22,2.053,False
+Event fade,Event fade's last result was a loss,104,131,0.825,0.803,0.027,0.993,0.109,-0.026,False
+BTC BB-B,Event fade traded in the last 3 days,37,176,3.699,3.537,0.034,0.998,7.667,-7.653,False
+Month-end,Wick's last result was a loss,55,213,0.191,0.185,0.009,1.0,0.44,-0.54,False

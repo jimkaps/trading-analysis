@@ -78,6 +78,8 @@ robust edges (IBS and BTC trend) in steps, and the T3 trend sleeve. No short-ter
 | Document | What it is |
 |---|---|
 | [STRATEGIES.md](STRATEGIES.md) | The live strategies: exact rules, sizes, alerts; candidates; retired list |
+| [FINDINGS_2026-12-23_best_mix.md](FINDINGS_2026-12-23_best_mix.md) | **Best combination, correlations, "when A runs, B fails" (23 Dec):** 5-strategy mix; no usable pattern in 204 tests |
+| [FINDINGS_2026-12-23_1k_each.md](FINDINGS_2026-12-23_1k_each.md) | **£1,000 in each profitable strategy, combined (23 Dec):** 2023–26 P&L, by strategy and year, Lucid kept apart |
 | [FINDINGS_2026-12-22_gaps_closed.md](FINDINGS_2026-12-22_gaps_closed.md) | **Gaps closed (22 Dec):** dead-coin rule for the wick catcher, live bot trailing stop, BTC shared risk, T3 funds, IBS Fridays |
 | [FINDINGS_2026-12-22_gap_review.md](FINDINGS_2026-12-22_gap_review.md) | **Gaps in the research (22 Dec):** wick catcher on collapsed coins, BB-B overlap with SFP+VOL, missing live evidence, Lucid figures |
 | [HANDOFF_2026-12-09.md](HANDOFF_2026-12-09.md) | Where to pick up: state at the end of 9 Dec and what to do next |
@@ -127,6 +129,7 @@ robust edges (IBS and BTC trend) in steps, and the T3 trend sleeve. No short-ter
 |---|---|
 | `nq_orb_strategy.pine` | **Live** (strategy 1): ORB presets A–E (E default), NY, Custom; alerts and lines |
 | `nq_orb_prop.pine` | **Live** (strategy 4): E in Lucid prop mode; optional TradersPost automation, tested by `test_nq_orb_prop_json.py`; early-close exit tested by `test_early_close.py` |
+| `orb_bot/` | Click bot for strategy 4: takes the TradingView alert, checks it, then moves the mouse and clicks in Tradovate on a Raspberry Pi (or PC); backup exit, control panel. Practice mode by default; never run on the real Tradovate. Setup: [orb_bot/README.md](orb_bot/README.md) |
 | `btc_bbb_vol.pine` | **Candidate**: BB-B + VOL, half-size shorts; not yet run in TradingView |
 | `btc_bb_breakout.pine` | Reference: BTC 60-min Bollinger breakout |
 | `nq_vol_breakout.pine` | **Paper-track**: NQ intraday volatility breakout (band 0.3, stop 0.15 ADR, last entry 10:30); no alerts |
