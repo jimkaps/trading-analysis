@@ -14,6 +14,7 @@ Scripts in `research_2026-12-23_1k_each/`: `worst_case.py`, `stress.py`, `wick_f
 | a quarter | £218 | −£273 | 25% | −£303 | −£537 |
 | none | −£12 | −£506 | 52% | −£382 | −£685 |
 
+- **With the recommended split** (section 2), planning case: typical year £400, 1-in-20 bad year −£100, losing years 10%, 1-in-20 worst drop −£404. All at once: about −£800.
 - Blocks of 7 or 60 days give similar results (losing years 8% and 5% in the planning case).
 - **The simulation only knows 2023–26, a good stretch.** Worst drops over longer histories: IBS −£110 (2016–26), ORB E −£251 (2017–26), T3 −£129 (2016–26), BTC −£78 (since Dec 2022),
   wick −£312 with open trades. All at once: about −£880. IBS alone lost about 21% in 2001–02.
@@ -47,6 +48,6 @@ Both rules rebuilt on Binance 1-minute bars with the 13 Dec simulator, 19 coins,
 
 - **Fewer chances:** the deep rule went from 418 trades in 2023–24 to 177 in 2025–26 (−58%), the original from 167 to 95.
 - **Profit per trade has not clearly changed:** deep 2.02% → 1.40%, but the 90% range of the change is −2.5 to +0.9 points. 2025 is low because of one crash (worst open loss −73%).
-- It earns in bursts: the three best days made 24–69% of the deep rule's yearly profit, and in 2025 more than all of it.
+- It earns in bursts: the three best days made 33–69% of the deep rule's yearly profit, and in 2025 more than all of it.
 - **Plan on £100–120 a year from £500, not the £170 of 2023–26 as a whole.** Trades come back when markets get wild, together with the big open losses.
 - Stop looking for it to grow: raising the size to make up for fewer trades only raises the crash risk.
