@@ -11,7 +11,6 @@ It never asks for or stores your Tradovate or TradingView password: you log in y
 ## Where we left off (23 Dec 2026): parked
 
 - **Built and tested on a Linux server with a stand-in page only.** Never run on a real Raspberry Pi, on Windows or on the real Tradovate; `pi_setup.sh` has never been run from start to finish.
-- **The code is on the branch `claude/clever-pascal-fwmby1`**, not in `main`.
 - **Still to do, in order:** (1) Lucid's written OK for a program that clicks in Tradovate; (2) which Pi it will run on (4 or 5, 4 GB or more, 64-bit system); (3) run `pi_setup.sh`;
   (4) check from a screenshot that Tradovate's order ticket shows everything the bot needs, and which units its stop and target use; (5) calibrate, "Practice run", practice days, simulated account, then funded.
 - **Files:** `core.py` rules and timing, `clicker.py` mouse and screen checks, `calibrate.py` teaching it the screen, `server.py` alerts and control panel, `pi_setup.sh` / `pi_screen.sh` the Pi. The alerts come from `nq_orb_prop.pine` in the folder above.
@@ -40,7 +39,6 @@ It can't tell whether the stop order really reached the exchange. Check that in 
 Best on a Pi 4 or 5 with 4 GB or more and the 64-bit Raspberry Pi OS. The bot gets a **private screen** of its own, so nobody else's mouse, screen lock or desktop gets in the way.
 
 1. **Get the files** (on the Pi): `git clone https://github.com/jimkaps/trading-analysis.git`, then `cd trading-analysis/orb_bot`.
-   Until the bot is in `main`, add `-b claude/clever-pascal-fwmby1` after `clone`.
 2. **Install:** `bash pi_setup.sh`. It asks for your Pi password, then for a new password for the private screen. It starts two services that come back by themselves after a restart: `orb-screen` and `orb-bot`.
 3. **Look at the private screen.** On your PC run `ssh -L 5905:localhost:5905 yourname@the-pi`  (the setup prints the exact line) and leave it open, then open a VNC viewer (for example TigerVNC Viewer) at `localhost:5905`. You see Tradovate on the left and a small terminal on the right.
 4. **Set up Tradovate** there: log in yourself, first with a **simulated** account that isn't your Lucid one, if you have it. Show an order ticket for the MNQ contract you trade (e.g. MNQH2027) with, all visible at once: account name, contract name, position size, quantity,
